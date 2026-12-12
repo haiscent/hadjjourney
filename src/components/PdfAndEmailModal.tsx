@@ -37,7 +37,7 @@ export const PdfAndEmailModal: React.FC<PdfAndEmailModalProps> = ({
   const [activeTab, setActiveTab] = useState<'pdf' | 'email'>(initialMode);
   const [recipientEmail, setRecipientEmail] = useState('');
   const [subject, setSubject] = useState(
-    `Manasik al-Hajj Step-by-Step Guide (${entryCity === 'madinah' ? 'Madinah Route' : 'Jeddah Route'} • ${hajjType.toUpperCase()})`
+    `hadjjourney.com Step-by-Step Hajj Guide (${entryCity === 'madinah' ? 'Madinah Route' : 'Jeddah Route'} • ${hajjType.toUpperCase()})`
   );
   const [includeDuasInEmail, setIncludeDuasInEmail] = useState(true);
   const [autoDownloadPdfOnEmail, setAutoDownloadPdfOnEmail] = useState(true);
@@ -56,7 +56,7 @@ export const PdfAndEmailModal: React.FC<PdfAndEmailModalProps> = ({
 
   useEffect(() => {
     setSubject(
-      `Manasik al-Hajj Step-by-Step Guide (${entryCity === 'madinah' ? 'Madinah Route' : 'Jeddah Route'} • ${hajjType.toUpperCase()})`
+      `hadjjourney.com Step-by-Step Hajj Guide (${entryCity === 'madinah' ? 'Madinah Route' : 'Jeddah Route'} • ${hajjType.toUpperCase()})`
     );
     setLastGeneratedFile(null);
   }, [entryCity, hajjType]);

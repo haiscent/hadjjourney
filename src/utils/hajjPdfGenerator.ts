@@ -104,7 +104,7 @@ function buildCoverAndCalendarHtml(opts: PdfGenerationOptions): string {
       </div>
 
       <div style="border-top:1px solid #e3dbc8;padding-top:10px;display:flex;justify-content:space-between;font-size:10px;color:#5a655f;">
-        <span>Manasik al-Hajj Interactive Guide</span>
+        <span>hadjjourney.com — Interactive Hajj Guide</span>
         <span>Page 1 of ${HAJJ_STEPS.length + 1}</span>
       </div>
     </div>
@@ -262,7 +262,7 @@ function buildStepPageHtml(stepIndex: number, opts: PdfGenerationOptions): strin
       </div>
 
       <div style="border-top:1px solid #e3dbc8;padding-top:8px;display:flex;justify-content:space-between;font-size:10px;color:#5a655f;">
-        <span>Manasik al-Hajj • ${opts.entryCity === 'madinah' ? 'Madinah Entry' : 'Jeddah Entry'} • ${opts.hajjType.toUpperCase()}</span>
+        <span>hadjjourney.com • ${opts.entryCity === 'madinah' ? 'Madinah Entry' : 'Jeddah Entry'} • ${opts.hajjType.toUpperCase()}</span>
         <span>Page ${stepIndex + 2} of ${HAJJ_STEPS.length + 1}</span>
       </div>
     </div>
@@ -270,7 +270,7 @@ function buildStepPageHtml(stepIndex: number, opts: PdfGenerationOptions): strin
 }
 
 export async function generateHajjPdf(opts: PdfGenerationOptions): Promise<{ blob: Blob; filename: string }> {
-  const filename = `Manasik-al-Hajj-${opts.entryCity}-${opts.hajjType}.pdf`;
+  const filename = `hadjjourney-${opts.entryCity}-${opts.hajjType}.pdf`;
 
   const container = document.createElement('div');
   container.style.position = 'fixed';
@@ -334,7 +334,7 @@ export function buildPlainTextEmailGuide(
   includeDuas: boolean
 ): string {
   const lines: string[] = [];
-  lines.push('MANASIK AL-HAJJ — COMPLETE STEP-BY-STEP GUIDE');
+  lines.push('HADJJOURNEY.COM — COMPLETE STEP-BY-STEP HAJJ GUIDE');
   lines.push(`Route: ${entryCity === 'madinah' ? 'Landing in Madinah (MED) -> Miqat Dhul Hulayfah' : 'Landing in Jeddah (JED) -> In-Flight Miqat Before Landing'}`);
   lines.push(`Nusuk: ${hajjType === 'tamattu' ? "Hajj al-Tamattu'" : hajjType === 'qiran' ? 'Hajj al-Qiran' : 'Hajj al-Ifrad'}`);
   lines.push('=================================================');

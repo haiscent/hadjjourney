@@ -154,7 +154,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 marginBottom: '12px',
               }}
             >
-              The Fifth Pillar of Islam • Manasik al-Hajj
+              The Fifth Pillar of Islam • hadjjourney.com
             </span>
 
             <h1

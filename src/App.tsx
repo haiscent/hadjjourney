@@ -156,8 +156,8 @@ export function App() {
               🕋
             </div>
             <div>
-              <div className="font-serif-display" style={{ fontSize: '1.22rem', fontWeight: 700, lineHeight: 1.1 }}>
-                Manasik al-Hajj
+              <div className="font-serif-display" style={{ fontSize: '1.24rem', fontWeight: 700, lineHeight: 1.1 }}>
+                hadjjourney.com
               </div>
               <div style={{ fontSize: '0.68rem', color: 'var(--gold-bright)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                 Complete Pilgrimage Guide
@@ -703,7 +703,7 @@ export function App() {
       )}
 
       <footer style={{ borderTop: '1px solid var(--border)', background: 'var(--bg-sand)', padding: '18px 20px', textAlign: 'center', fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-        Manasik al-Hajj — Complete Hajj Educational Website • Kaaba photography sourced from Wikimedia Commons • Always confirm personal travel logistics or complex fiqh questions with a qualified scholar.
+        hadjjourney.com — Complete Hajj Educational Website • Kaaba photography sourced from Wikimedia Commons • Always confirm personal travel logistics or complex fiqh questions with a qualified scholar.
       </footer>
 
       <PdfAndEmailModal

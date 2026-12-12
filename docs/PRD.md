@@ -1,17 +1,17 @@
-# Product Requirements Document (PRD): Manasik al-Hajj
+# Product Requirements Document (PRD): hadjjourney.com
 
-**Product Name:** Manasik al-Hajj — Complete Interactive Hajj Demonstration  
+**Product Name:** hadjjourney.com — Complete Interactive Hajj Guide  
+**Production Domain:** `https://hadjjourney.com` (Deployed via Replit Static Deployment)  
 **Version:** 1.0.0  
-**Repository:** `hajj-demonstration`  
 **Document Date:** December 12, 2026  
 
 ---
 
 ## 1. Executive Summary & Vision
 
-**Manasik al-Hajj** is a client-side interactive educational website and visual pilgrimage simulator designed to teach how Hajj is performed from the moment a pilgrim prepares in their home country through every Hijri day of the pilgrimage (*Yawm al-Tarwiyah*, *Yawm al-Arafah*, *Muzdalifah*, *Yawm al-Nahr*, *Ayyam al-Tashriq*, and *Tawaf al-Wada‘*).
+**hadjjourney.com** is a client-side interactive educational website and visual pilgrimage simulator designed to teach how Hajj is performed from the moment a pilgrim prepares in their home country through every Hijri day of the pilgrimage (*Yawm al-Tarwiyah*, *Yawm al-Arafah*, *Muzdalifah*, *Yawm al-Nahr*, *Ayyam al-Tashriq*, and *Tawaf al-Wada‘*).
 
-Many Hajj guides are either dense text manuals or fragmented checklists that fail to show physical movements, spatial geography, Arabic recitations with diacritics, or the critical logistical and jurisprudential (*fiqh*) differences between **landing in Madinah (MED)** versus **landing in Jeddah (JED)**. Manasik al-Hajj unifies these into an interactive web application with:
+Many Hajj guides are either dense text manuals or fragmented checklists that fail to show physical movements, spatial geography, Arabic recitations with diacritics, or the critical logistical and jurisprudential (*fiqh*) differences between **landing in Madinah (MED)** versus **landing in Jeddah (JED)**. **hadjjourney.com** unifies these into an interactive web application with:
 - A welcoming editorial **Landing Page** explaining what Hajj is and why it is spiritually foundational.
 - A **9-stage Step-by-Step Simulator** with interactive SVG movement diagrams (Ihram, Tawaf, Sa‘i, Mashair, Jamarat).
 - An **Actual Geographic GPS Map** (Leaflet) of Makkah, the Mashair, Madinah, airports, and all 5 Miqat boundaries.
@@ -72,7 +72,7 @@ Must cover every stage sequentially with Hijri dates, Arabic day names, Ihram st
 - **FR-5.3 Du‘a & Dhikr Treasury:** 18 authentic du‘as filterable by 7 categories and keyword search, each with full Arabic script (with *tashkeel*), phonetic transliteration, English translation, recitation etiquette, copy-to-clipboard, and browser Arabic TTS playback (`speechSynthesis`).
 
 ### 3.6 On-Demand PDF Export & Direct Email (`PdfAndEmailModal`)
-- **FR-6.1 Dynamic 10-Page PDF Generation:** Client-side generation of `Manasik-al-Hajj-<entryCity>-<hajjType>.pdf` containing a cover page (selected route, Nusuk, Hijri matrix) plus 1 dedicated A4 page per stage, preserving Arabic script and layout without mid-card page splits.
+- **FR-6.1 Dynamic 10-Page PDF Generation:** Client-side generation of `hadjjourney-<entryCity>-<hajjType>.pdf` containing a cover page (selected route, Nusuk, Hijri matrix) plus 1 dedicated A4 page per stage, preserving Arabic script and layout without mid-card page splits.
 - **FR-6.2 Print View:** Clean `@media print` stylesheet for browser native printing/PDF saving.
 - **FR-6.3 Direct Email & Share Options:** Recipient email input, editable subject, toggles to include du‘as in body and auto-download the PDF, plus actions for **Email via Gmail** (Gmail Web compose), **Open in Mail App** (`mailto:`), **Share PDF Attachment** (`navigator.share` with `File` where supported), and **Copy Full Guide Text**.
 

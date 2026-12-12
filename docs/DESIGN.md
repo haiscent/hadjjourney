@@ -1,6 +1,6 @@
-# System Architecture & Design Document: Manasik al-Hajj
+# System Architecture & Design Document: hadjjourney.com
 
-**Project:** `hajj-demonstration`  
+**Project:** `hadjjourney` (`https://hadjjourney.com`)  
 **Version:** 1.0.0  
 **Tech Stack:** React 19 + TypeScript 5.7 + Vite 6 + Leaflet 1.9 + jsPDF 4.2 + html2canvas 1.4 + Lucide React  
 
@@ -8,7 +8,7 @@
 
 ## 1. High-Level Architecture
 
-**Manasik al-Hajj** is built as a single-page React + TypeScript web application bundled by Vite into static HTML/CSS/JS assets (`dist/`). All curriculum data, schematic SVG simulators, geographic map markers, PDF generation, and email composition run entirely client-side inside the browser.
+**hadjjourney.com** is built as a single-page React + TypeScript web application bundled by Vite into static HTML/CSS/JS assets (`dist/`) and configured for Replit Static Deployment. All curriculum data, schematic SVG simulators, geographic map markers, PDF generation, and email composition run entirely client-side inside the browser.
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -34,7 +34,9 @@
 
 | Path | Responsibility |
 | :--- | :--- |
-| `index.html` | Loads Google Fonts (`Amiri`, `Cormorant Garamond`, `Plus Jakarta Sans`) and mounts `#root`. |
+| `index.html` | Loads Google Fonts (`Amiri`, `Cormorant Garamond`, `Plus Jakarta Sans`), canonical/OG metadata for `hadjjourney.com`, SVG favicon, and mounts `#root`. |
+| `.replit` | Replit runtime & deployment configuration (`nodejs-20`, Static Deployment serving `dist/`). |
+| `vite.config.ts` | Vite config binding `0.0.0.0` with `allowedHosts: true` for Replit dev/preview & `hadjjourney.com`. |
 | `public/images/kaaba-hero.jpg` | High-resolution Kaaba photograph rendered with radial transparency masking on the Landing Page. |
 | `src/main.tsx` | React 19 `createRoot` entry point importing `src/index.css` and `App`. |
 | `src/index.css` | Design system CSS variables, `.sacred-pattern`, `.kaaba-transparent-edge`, `.card`, `.pill-btn`, pulse animation, and `@media print`. |
@@ -129,7 +131,9 @@ Standard `jsPDF` built-in fonts cannot shape Arabic RTL ligatures or vowel diacr
 
 ---
 
-## 7. Build & Verification
+## 7. Build, Replit Deployment & Verification
 
 - **Type Checking & Production Bundling:** `npm run build` executes `tsc -b && vite build`, emitting static assets into `dist/`.
-- **Local Preview:** `npm run preview -- --port 4173 --host 127.0.0.1` serves the production bundle locally for inspection.
+- **Replit Static Deployment (`.replit`):** Uses `modules = ["nodejs-20"]`, `deploymentTarget = "static"`, `build = ["npm", "run", "build"]`, and `publicDir = "dist"`.
+- **Replit Vite Host Compatibility (`vite.config.ts`):** Explicitly configures `host: '0.0.0.0'` and `allowedHosts: true` on both `server` and `preview` so Vite 6 accepts Replit preview URLs (`*.replit.dev`) and custom domain requests (`hadjjourney.com`).
+- **Local Preview:** `npm run preview` serves the production bundle on `0.0.0.0:4173`.
