@@ -82,7 +82,7 @@ export const JamaratSimulator: React.FC<JamaratSimulatorProps> = ({ dayMode }) =
           <text x="40" y="22" fontSize="9.5" fontWeight="700" fill="#5A655F">
             ◀ Coming from Mina
           </text>
-          <text x="560" y="22" textAnchor="end" fontSize="9.5" fontWeight="700" fill="#2A6F5E">
+          <text x="560" y="22" textAnchor="end" fontSize="9.5" fontWeight="700" fill="#256B94">
             Toward Makkah (Qiblah) ▶
           </text>
 
@@ -92,7 +92,7 @@ export const JamaratSimulator: React.FC<JamaratSimulatorProps> = ({ dayMode }) =
             style={{ cursor: dayMode === 'day10' ? 'not-allowed' : 'pointer', opacity: dayMode === 'day10' ? 0.35 : 1 }}
             onClick={() => dayMode !== 'day10' && setActivePillar('sughra')}
           >
-            <ellipse rx="46" ry="28" fill={activePillar === 'sughra' ? '#EAF4F0' : '#EFE7D4'} stroke={activePillar === 'sughra' ? '#2A6F5E' : '#B8A98E'} strokeWidth="2.5" />
+            <ellipse rx="46" ry="28" fill={activePillar === 'sughra' ? '#E4F2FA' : '#EFE7D4'} stroke={activePillar === 'sughra' ? '#256B94' : '#B8A98E'} strokeWidth="2.5" />
             <rect x="-18" y="-8" width="36" height="16" rx="6" fill="#5A655F" />
             <text x="0" y="42" textAnchor="middle" fontSize="10" fontWeight="800" fill="#181A18">1. Sughra ({counts.sughra}/7)</text>
             {/* Pebbles inside */}
@@ -110,7 +110,7 @@ export const JamaratSimulator: React.FC<JamaratSimulatorProps> = ({ dayMode }) =
             style={{ cursor: dayMode === 'day10' ? 'not-allowed' : 'pointer', opacity: dayMode === 'day10' ? 0.35 : 1 }}
             onClick={() => dayMode !== 'day10' && setActivePillar('wusta')}
           >
-            <ellipse rx="46" ry="28" fill={activePillar === 'wusta' ? '#EAF4F0' : '#EFE7D4'} stroke={activePillar === 'wusta' ? '#2A6F5E' : '#B8A98E'} strokeWidth="2.5" />
+            <ellipse rx="46" ry="28" fill={activePillar === 'wusta' ? '#E4F2FA' : '#EFE7D4'} stroke={activePillar === 'wusta' ? '#256B94' : '#B8A98E'} strokeWidth="2.5" />
             <rect x="-18" y="-8" width="36" height="16" rx="6" fill="#5A655F" />
             <text x="0" y="42" textAnchor="middle" fontSize="10" fontWeight="800" fill="#181A18">2. Wusta ({counts.wusta}/7)</text>
             {Array.from({ length: counts.wusta }).map((_, i) => (
@@ -127,9 +127,9 @@ export const JamaratSimulator: React.FC<JamaratSimulatorProps> = ({ dayMode }) =
             style={{ cursor: 'pointer' }}
             onClick={() => setActivePillar('kubra')}
           >
-            <ellipse rx="46" ry="28" fill={activePillar === 'kubra' ? '#EAF4F0' : '#EFE7D4'} stroke={activePillar === 'kubra' ? '#2A6F5E' : '#B8A98E'} strokeWidth="2.5" />
-            <rect x="-20" y="-8" width="40" height="16" rx="6" fill="#2A6F5E" />
-            <text x="0" y="42" textAnchor="middle" fontSize="10" fontWeight="800" fill="#2A6F5E">
+            <ellipse rx="46" ry="28" fill={activePillar === 'kubra' ? '#E4F2FA' : '#EFE7D4'} stroke={activePillar === 'kubra' ? '#256B94' : '#B8A98E'} strokeWidth="2.5" />
+            <rect x="-20" y="-8" width="40" height="16" rx="6" fill="#256B94" />
+            <text x="0" y="42" textAnchor="middle" fontSize="10" fontWeight="800" fill="#256B94">
               {dayMode === 'day10' ? `Aqabah (${counts.kubra}/7)` : `3. Kubra (${counts.kubra}/7)`}
             </text>
             {Array.from({ length: counts.kubra }).map((_, i) => (

@@ -95,16 +95,16 @@ export const IhramPostureGuide: React.FC<IhramPostureGuideProps> = ({ genderView
           <div style={{ background: 'var(--bg-sand)', borderRadius: '14px', padding: '14px', border: '1px solid var(--border)', display: 'flex', gap: '14px', alignItems: 'center' }}>
             <svg viewBox="0 0 144 175" style={{ width: '118px', flexShrink: 0 }}>
               {/* Hijab framing uncovered face */}
-              <path d="M 40,26 Q 60,4 80,26 L 88,68 Q 60,76 32,68 Z" fill="#3A6457" />
+              <path d="M 40,26 Q 60,4 80,26 L 88,68 Q 60,76 32,68 Z" fill="#356687" />
               {/* Uncovered face */}
               <ellipse cx="60" cy="28" rx="10" ry="12" fill="#E8C6A8" />
-              <text x="86" y="25" fontSize="8.2" fontWeight="700" fill="#2A6F5E">Face bare</text>
+              <text x="86" y="25" fontSize="8.2" fontWeight="700" fill="#256B94">Face bare</text>
               {/* Loose abaya / modest dress */}
-              <path d="M 35,54 L 85,54 L 94,154 L 26,154 Z" fill="#4C7A6C" stroke="#2A6F5E" strokeWidth="1.5" />
+              <path d="M 35,54 L 85,54 L 94,154 L 26,154 Z" fill="#4B7D9E" stroke="#256B94" strokeWidth="1.5" />
               {/* Bare hands */}
               <circle cx="30" cy="100" r="5" fill="#E8C6A8" />
               <circle cx="90" cy="100" r="5" fill="#E8C6A8" />
-              <text x="97" y="104" fontSize="8" fontWeight="700" fill="#2A6F5E">No gloves</text>
+              <text x="97" y="104" fontSize="8" fontWeight="700" fill="#256B94">No gloves</text>
               {/* Comfortable closed shoes + socks */}
               <rect x="44" y="154" width="13" height="11" rx="4" fill="#1E2421" />
               <rect x="63" y="154" width="13" height="11" rx="4" fill="#1E2421" />
@@ -139,8 +139,8 @@ export const IhramPostureGuide: React.FC<IhramPostureGuideProps> = ({ genderView
           </ul>
         </div>
 
-        <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-emerald-soft)', border: '1px solid #b7d8cb', fontSize: '0.82rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: '#2a6f5e', marginBottom: '6px' }}>
+        <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-emerald-soft)', border: '1px solid #add4ec', fontSize: '0.82rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, color: '#256b94', marginBottom: '6px' }}>
             <Check size={15} /> Permitted in Ihram (Common Misconceptions)
           </div>
           <ul style={{ margin: 0, paddingLeft: '16px', display: 'flex', flexDirection: 'column', gap: '3px' }}>

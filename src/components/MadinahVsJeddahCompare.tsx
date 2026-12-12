@@ -84,7 +84,7 @@ export const MadinahVsJeddahCompare: React.FC<MadinahVsJeddahCompareProps> = ({ 
                   </td>
                   <td style={{ padding: '12px 14px', verticalAlign: 'top', width: '38%' }}>
                     <div style={{ display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
-                      <CheckCircle2 size={15} color="#2a6f5e" style={{ flexShrink: 0, marginTop: '3px' }} />
+                      <CheckCircle2 size={15} color="#256b94" style={{ flexShrink: 0, marginTop: '3px' }} />
                       <span>{row.madinah}</span>
                     </div>
                   </td>

@@ -219,7 +219,7 @@ export const ContactFormView: React.FC<ContactFormViewProps> = ({ entryCity, haj
         </form>
 
         {submitted && (
-          <div style={{ marginTop: '14px', padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-emerald-soft)', border: '1px solid #b7d8cb', color: '#2a6f5e', fontSize: '0.85rem', display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+          <div style={{ marginTop: '14px', padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-emerald-soft)', border: '1px solid #add4ec', color: '#256b94', fontSize: '0.85rem', display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
             <CheckCircle2 size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
             <div>
               <strong>Message sent!</strong> Your details have been submitted to <strong>admin@hadjjourney.com</strong>.
@@ -234,7 +234,7 @@ export const ContactFormView: React.FC<ContactFormViewProps> = ({ entryCity, haj
               <span>{errorMsg}</span>
             </div>
             <button type="button" className="pill-btn" style={{ fontSize: '0.78rem' }} onClick={handleCopyFallback}>
-              {copiedFallback ? <Check size={14} color="#2a6f5e" /> : <Copy size={14} />}
+              {copiedFallback ? <Check size={14} color="#256b94" /> : <Copy size={14} />}
               {copiedFallback ? 'Copied Message' : 'Copy Message Details'}
             </button>
           </div>

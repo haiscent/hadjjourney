@@ -99,9 +99,10 @@ export function App() {
           position: 'sticky',
           top: 0,
           zIndex: 1100,
-          background: 'rgba(42, 111, 94, 0.95)',
-          backdropFilter: 'blur(10px)',
-          borderBottom: '1px solid rgba(226, 184, 98, 0.42)',
+          background: 'rgba(48, 120, 162, 0.78)',
+          backdropFilter: 'blur(16px)',
+          WebkitBackdropFilter: 'blur(16px)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.3)',
           color: '#fff',
           padding: '10px 20px',
         }}
@@ -350,7 +351,7 @@ export function App() {
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.7rem', fontWeight: 700, opacity: isActive ? 0.9 : 0.75 }}>
                         <span>STEP {idx + 1}</span>
-                        {isDone && <CheckCircle2 size={13} color={isActive ? '#e2b862' : '#2a6f5e'} />}
+                        {isDone && <CheckCircle2 size={13} color={isActive ? '#e2b862' : '#256b94'} />}
                       </div>
                       <div style={{ fontSize: '0.76rem', fontWeight: 700, color: isActive ? 'var(--gold-bright)' : 'var(--gold)', marginTop: '2px' }}>
                         {s.hijriDate.split(' (')[0]}
@@ -365,7 +366,7 @@ export function App() {
             </div>
 
             {/* Active Step Header Card */}
-            <div className="card" style={{ padding: '20px 22px', background: 'linear-gradient(135deg, #FFFFFF 0%, #F8F3E8 100%)' }}>
+            <div className="card" style={{ padding: '20px 22px', background: 'linear-gradient(135deg, rgba(255,255,255,0.82) 0%, rgba(232,244,252,0.74) 100%)' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '12px', alignItems: 'flex-start' }}>
                 <div style={{ flex: '1 1 500px' }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', marginBottom: '6px' }}>
@@ -410,7 +411,7 @@ export function App() {
                     style={{ fontSize: '0.78rem' }}
                     onClick={() => toggleCompleted(currentStep.id)}
                   >
-                    {completedSteps[currentStep.id] ? <CheckSquare size={15} color="#2a6f5e" /> : <Square size={15} />}
+                    {completedSteps[currentStep.id] ? <CheckSquare size={15} color="#256b94" /> : <Square size={15} />}
                     {completedSteps[currentStep.id] ? 'Stage Reviewed' : 'Mark Stage Reviewed'}
                   </button>
                 </div>
@@ -449,13 +450,13 @@ export function App() {
                 style={{
                   padding: '18px 20px',
                   background: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? 'var(--danger-soft)' : 'var(--bg-emerald-soft)',
-                  borderColor: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#e3a8a8' : '#b2d5c7',
+                  borderColor: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#e3a8a8' : '#add4ec',
                 }}
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    {entryCity === 'jeddah' ? <Plane size={18} color="#9e2a2b" /> : <Bus size={18} color="#2a6f5e" />}
-                    <strong style={{ fontSize: '1.02rem', color: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#7a1c1d' : '#2a6f5e' }}>
+                    {entryCity === 'jeddah' ? <Plane size={18} color="#9e2a2b" /> : <Bus size={18} color="#256b94" />}
+                    <strong style={{ fontSize: '1.02rem', color: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#7a1c1d' : '#256b94' }}>
                       {entryOverride.headline}
                     </strong>
                   </div>
@@ -468,7 +469,7 @@ export function App() {
                     <li key={i}>{d}</li>
                   ))}
                 </ul>
-                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#7a1c1d' : '#2a6f5e' }}>
+                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#7a1c1d' : '#256b94' }}>
                   {entryOverride.alert}
                 </div>
               </div>
@@ -604,7 +605,7 @@ export function App() {
                     </h3>
                     <div style={{ display: 'grid', gridTemplateColumns: showMen && showWomen ? 'repeat(auto-fit, minmax(220px, 1fr))' : '1fr', gap: '12px' }}>
                       {showMen && (
-                        <div style={{ padding: '12px 14px', borderRadius: '12px', background: '#F4F7F6', border: '1px solid #D5E2DD', fontSize: '0.84rem' }}>
+                        <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'rgba(232, 244, 252, 0.72)', border: '1px solid rgba(169, 207, 232, 0.7)', fontSize: '0.84rem' }}>
                           <strong style={{ display: 'block', color: 'var(--bg-emerald-deep)', marginBottom: '6px' }}>For Men (Rijal)</strong>
                           <ul style={{ margin: 0, paddingLeft: '16px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
                             {currentStep.menSpecific.map((item, i) => (
@@ -704,7 +705,7 @@ export function App() {
       </main>
       )}
 
-      <footer style={{ borderTop: '1px solid var(--border)', background: 'var(--bg-sand)', padding: '18px 20px', textAlign: 'center', fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+      <footer style={{ borderTop: '1px solid var(--border)', background: 'rgba(232, 244, 252, 0.78)', backdropFilter: 'blur(12px)', padding: '18px 20px', textAlign: 'center', fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
         hadjjourney.com — Complete Hajj Educational Website • Kaaba photography sourced from Wikimedia Commons •{' '}
         <button
           type="button"

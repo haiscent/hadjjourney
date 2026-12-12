@@ -170,10 +170,10 @@ export const HAJJ_GEO_PLACES: HajjGeoPlace[] = [
 
 const CATEGORY_COLORS: Record<HajjGeoPlace['category'], { bg: string; label: string }> = {
   haram: { bg: '#181A18', label: 'Masjid al-Haram' },
-  mashair: { bg: '#2A6F5E', label: 'Mashair (Hajj Plains)' },
+  mashair: { bg: '#256B94', label: 'Mashair (Hajj Plains)' },
   miqat: { bg: '#B88B3A', label: 'Miqat Station' },
   airport: { bg: '#9E2A2B', label: 'Airport' },
-  madinah: { bg: '#3A8774', label: 'Madinah' },
+  madinah: { bg: '#3986B2', label: 'Madinah' },
 };
 
 type ZoomPreset = 'hijaz' | 'mashair' | 'haram' | 'madinah';
@@ -227,7 +227,7 @@ export const RealHajjMap: React.FC<RealHajjMapProps> = ({ entryCity, onChangeEnt
       marker.bindPopup(
         `<div style="min-width:210px;font-family:sans-serif">
           <div style="font-size:11px;font-weight:700;color:#B88B3A;text-transform:uppercase">${CATEGORY_COLORS[place.category].label}</div>
-          <div style="font-size:14px;font-weight:800;color:#2A6F5E;margin:2px 0">${place.name}</div>
+          <div style="font-size:14px;font-weight:800;color:#256B94;margin:2px 0">${place.name}</div>
           <div style="font-size:15px;color:#181A18;direction:rtl;text-align:right;margin-bottom:4px">${place.arabic}</div>
           <div style="font-size:11px;color:#5A655F;margin-bottom:4px"><strong>Timing:</strong> ${place.dayOrStage}</div>
           <div style="font-size:12px;color:#1E2421">${place.description}</div>
@@ -313,7 +313,7 @@ export const RealHajjMap: React.FC<RealHajjMapProps> = ({ entryCity, onChangeEnt
       [21.4225, 39.8262], // Makkah (Ifadah/Wada)
     ];
     L.polyline(mashairCoords, {
-      color: '#2A6F5E',
+      color: '#256B94',
       weight: 4,
       opacity: 0.85,
     })
@@ -329,7 +329,7 @@ export const RealHajjMap: React.FC<RealHajjMapProps> = ({ entryCity, onChangeEnt
           [24.4142, 39.5425], // Dhul Hulayfah Miqat
           [21.4225, 39.8262], // Makkah
         ],
-        { color: '#3A8774', weight: 3.5, dashArray: '8 6' }
+        { color: '#3986B2', weight: 3.5, dashArray: '8 6' }
       )
         .bindTooltip('Madinah Entry Route: Land at MED → Visit Madinah → Ihram at Dhul Hulayfah → Makkah')
         .addTo(group);

@@ -82,10 +82,10 @@ All configuration state (`entryCity`, `hajjType`, `genderView`, `showMadhabNotes
 ### 4.1 Palette Tokens
 | Token | Hex | Usage |
 | :--- | :--- | :--- |
-| `--bg-parchment` | `#faf7f0` | Primary warm limestone/parchment page canvas |
-| `--bg-sand` | `#f3ede0` | Secondary surface panels, timeline track, and table stripes |
-| `--bg-emerald-deep` | `#2a6f5e` | Hero backdrop, sticky navbar, active pills, primary headings |
-| `--bg-emerald` | `#3a8774` | Secondary accents and links |
+| `--bg-parchment` | `#eef6fc` | Luminous sky-mist gradient page canvas |
+| `--bg-card` / `--bg-sand` | `rgba(255,255,255,0.72)` / `rgba(230,243,252,0.74)` | Frosted glass panels (`blur(16px)`), timeline track, and table stripes |
+| `--bg-emerald-deep` | `#256b94` | Cerulean hero backdrop, frosted navbar, active pills, primary headings |
+| `--bg-emerald` | `#3986b2` | Secondary cerulean-sky accents and links |
 | `--gold` / `--gold-bright` | `#b68936` / `#e2b862` | Sacred border highlights, badges, and primary action buttons |
 | `--obsidian` | `#181a18` | Kaaba representation and high-contrast Arabic text |
 | `--danger` | `#9e2a2b` | Jeddah Miqat warning, Wadi Uranah boundary, common mistakes |

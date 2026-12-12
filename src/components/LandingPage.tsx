@@ -197,7 +197,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 className="pill-btn"
-                style={{ background: 'rgba(255,255,255,0.95)', color: '#2a6f5e', padding: '11px 18px', fontSize: '0.9rem' }}
+                style={{ background: 'rgba(255,255,255,0.95)', color: '#256b94', padding: '11px 18px', fontSize: '0.9rem' }}
                 onClick={onOpenPdf}
               >
                 <FileDown size={16} /> Complete PDF
@@ -254,7 +254,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 width: '82%',
                 aspectRatio: '1 / 1',
                 borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(226,184,98,0.34) 0%, rgba(42,111,94,0) 70%)',
+                background: 'radial-gradient(circle, rgba(226,184,98,0.34) 0%, rgba(45,117,158,0) 70%)',
                 filter: 'blur(18px)',
                 pointerEvents: 'none',
               }}
@@ -330,9 +330,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         {/* Section 2: Why Is Hajj So Important? */}
         <section
           style={{
-            background: 'linear-gradient(180deg, #F3EDE0 0%, #FAF7F0 100%)',
+            background: 'rgba(255, 255, 255, 0.54)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
             borderRadius: '24px',
-            border: '1px solid var(--border)',
+            border: '1px solid rgba(169, 207, 232, 0.72)',
+            boxShadow: '0 10px 30px rgba(37, 107, 148, 0.08)',
             padding: '32px 26px',
           }}
         >
@@ -484,7 +487,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               type="button"
               className="pill-btn"
-              style={{ background: '#fff', color: '#2a6f5e' }}
+              style={{ background: '#fff', color: '#256b94' }}
               onClick={() => onNavigateTab('contact')}
             >
               <Mail size={15} /> Contact Us

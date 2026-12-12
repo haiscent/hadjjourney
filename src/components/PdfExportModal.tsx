@@ -110,7 +110,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
         position: 'fixed',
         inset: 0,
         zIndex: 9999,
-        background: 'rgba(42, 111, 94, 0.45)',
+        background: 'rgba(45, 117, 158, 0.45)',
         backdropFilter: 'blur(4px)',
         display: 'flex',
         alignItems: 'center',
@@ -194,7 +194,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
         )}
 
         {statusNotice && (
-          <div style={{ marginTop: '12px', padding: '10px 12px', borderRadius: '10px', background: 'var(--bg-emerald-soft)', border: '1px solid #b7d8cb', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '8px', color: '#2a6f5e' }}>
+          <div style={{ marginTop: '12px', padding: '10px 12px', borderRadius: '10px', background: 'var(--bg-emerald-soft)', border: '1px solid #add4ec', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '8px', color: '#256b94' }}>
             <CheckCircle2 size={16} style={{ flexShrink: 0 }} />
             <span>{statusNotice}</span>
           </div>

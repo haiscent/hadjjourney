@@ -131,7 +131,7 @@ export const MiqatMapVisualizer: React.FC<MiqatMapVisualizerProps> = ({ entryCit
                 <stop offset="100%" stopColor="#9AC8DC" />
               </linearGradient>
               <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#2a6f5e" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#256b94" />
               </marker>
               <marker id="arrowDanger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#9e2a2b" />
@@ -163,13 +163,13 @@ export const MiqatMapVisualizer: React.FC<MiqatMapVisualizerProps> = ({ entryCit
             </text>
 
             {/* Haram Boundary inside */}
-            <circle cx="268" cy="336" r="28" fill="rgba(42, 111, 94, 0.1)" stroke="#2A6F5E" strokeWidth="1.5" strokeDasharray="3 3" />
+            <circle cx="268" cy="336" r="28" fill="rgba(45, 117, 158, 0.1)" stroke="#256B94" strokeWidth="1.5" strokeDasharray="3 3" />
 
             {/* Makkah */}
             <g transform="translate(268, 336)">
               <circle r="10" fill="#181A18" stroke="#D4A853" strokeWidth="2.5" />
               <rect x="-4" y="-4" width="8" height="8" fill="#181A18" stroke="#D4A853" strokeWidth="1.2" />
-              <text x="0" y="23" textAnchor="middle" fill="#2A6F5E" fontSize="11.5" fontWeight="800">
+              <text x="0" y="23" textAnchor="middle" fill="#256B94" fontSize="11.5" fontWeight="800">
                 MAKKAH (Kaaba)
               </text>
             </g>
@@ -188,12 +188,12 @@ export const MiqatMapVisualizer: React.FC<MiqatMapVisualizerProps> = ({ entryCit
 
             {/* Madinah - clearly OUTSIDE Miqat ring! */}
             <g transform="translate(238, 88)">
-              <circle r="8" fill={entryCity === 'madinah' ? '#2a6f5e' : '#4a5550'} stroke="#fff" strokeWidth="2" />
-              {entryCity === 'madinah' && <circle r="15" fill="none" stroke="#2a6f5e" strokeWidth="2" className="animate-pulse-ring" />}
-              <text x="14" y="-2" fill="#2a6f5e" fontSize="12.5" fontWeight="800">
+              <circle r="8" fill={entryCity === 'madinah' ? '#256b94' : '#4a5550'} stroke="#fff" strokeWidth="2" />
+              {entryCity === 'madinah' && <circle r="15" fill="none" stroke="#256b94" strokeWidth="2" className="animate-pulse-ring" />}
+              <text x="14" y="-2" fill="#256b94" fontSize="12.5" fontWeight="800">
                 Madinah (MED)
               </text>
-              <text x="14" y="11" fill="#3A8774" fontSize="9.5" fontWeight="600">
+              <text x="14" y="11" fill="#3986B2" fontSize="9.5" fontWeight="600">
                 OUTSIDE Miqat (No Ihram on plane)
               </text>
             </g>
@@ -218,17 +218,17 @@ export const MiqatMapVisualizer: React.FC<MiqatMapVisualizerProps> = ({ entryCit
                 <path
                   d="M 238,97 L 235,114"
                   fill="none"
-                  stroke="#2a6f5e"
+                  stroke="#256b94"
                   strokeWidth="3"
                 />
                 <path
                   d="M 235,132 Q 222,225 262,324"
                   fill="none"
-                  stroke="#2a6f5e"
+                  stroke="#256b94"
                   strokeWidth="3.2"
                   markerEnd="url(#arrowEmerald)"
                 />
-                <rect x="86" y="168" width="136" height="32" rx="6" fill="#2a6f5e" />
+                <rect x="86" y="168" width="136" height="32" rx="6" fill="#256b94" />
                 <text x="154" y="182" textAnchor="middle" fill="#fff" fontSize="9.2" fontWeight="700">
                   In Ihram from Dhul Hulayfah
                 </text>
@@ -284,7 +284,7 @@ export const MiqatMapVisualizer: React.FC<MiqatMapVisualizerProps> = ({ entryCit
                   <circle
                     r={isSelected ? 9 : 6.5}
                     fill={isSelected ? '#B88B3A' : '#fff'}
-                    stroke="#2A6F5E"
+                    stroke="#256B94"
                     strokeWidth={isSelected ? 2.5 : 2}
                   />
                   <text
@@ -304,7 +304,7 @@ export const MiqatMapVisualizer: React.FC<MiqatMapVisualizerProps> = ({ entryCit
             {/* Compass */}
             <g transform="translate(415, 42)">
               <circle r="18" fill="#fff" stroke="#E3DBC8" strokeWidth="1.5" />
-              <text x="0" y="-5" textAnchor="middle" fontSize="9" fontWeight="800" fill="#2A6F5E">N</text>
+              <text x="0" y="-5" textAnchor="middle" fontSize="9" fontWeight="800" fill="#256B94">N</text>
               <path d="M 0,-3 L 4,7 L 0,4 L -4,7 Z" fill="#B88B3A" />
             </g>
           </svg>
@@ -321,16 +321,16 @@ export const MiqatMapVisualizer: React.FC<MiqatMapVisualizerProps> = ({ entryCit
               padding: '14px 16px',
               borderRadius: '14px',
               background: entryCity === 'jeddah' ? 'var(--danger-soft)' : 'var(--bg-emerald-soft)',
-              border: `1px solid ${entryCity === 'jeddah' ? '#e7b5b5' : '#b7d8cb'}`,
+              border: `1px solid ${entryCity === 'jeddah' ? '#e7b5b5' : '#add4ec'}`,
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
               {entryCity === 'jeddah' ? (
                 <AlertTriangle size={18} color="#9e2a2b" />
               ) : (
-                <CheckCircle2 size={18} color="#2a6f5e" />
+                <CheckCircle2 size={18} color="#256b94" />
               )}
-              <strong style={{ fontSize: '0.92rem', color: entryCity === 'jeddah' ? '#7a1c1d' : '#2a6f5e' }}>
+              <strong style={{ fontSize: '0.92rem', color: entryCity === 'jeddah' ? '#7a1c1d' : '#256b94' }}>
                 {entryCity === 'jeddah'
                   ? 'Jeddah Is INSIDE the Miqat!'
                   : 'Madinah Is OUTSIDE the Miqat!'}

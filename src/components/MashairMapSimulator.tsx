@@ -56,7 +56,7 @@ export const MashairMapSimulator: React.FC<MashairMapSimulatorProps> = ({ active
         <svg viewBox="0 0 660 250" style={{ width: '100%', height: 'auto', display: 'block' }}>
           <defs>
             <marker id="routeArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2a6f5e" />
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#256b94" />
             </marker>
             <marker id="routeArrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#B88B3A" />
@@ -78,11 +78,11 @@ export const MashairMapSimulator: React.FC<MashairMapSimulatorProps> = ({ active
 
           {/* Jamarat Bridge (West edge of Mina) */}
           <g transform="translate(178, 130)">
-            <rect x="-26" y="-22" width="52" height="44" rx="8" fill={activeStage === 'day10' || activeStage === 'tashriq' ? '#2A6F5E' : '#fff'} stroke="#2A6F5E" strokeWidth="2" />
+            <rect x="-26" y="-22" width="52" height="44" rx="8" fill={activeStage === 'day10' || activeStage === 'tashriq' ? '#256B94' : '#fff'} stroke="#256B94" strokeWidth="2" />
             <circle cx="-12" cy="0" r="4" fill="#D4A853" />
             <circle cx="0" cy="0" r="4" fill="#D4A853" />
             <circle cx="12" cy="0" r="4" fill="#D4A853" />
-            <text x="0" y="36" textAnchor="middle" fontSize="9.8" fontWeight="800" fill="#2A6F5E">JAMARAT</text>
+            <text x="0" y="36" textAnchor="middle" fontSize="9.8" fontWeight="800" fill="#256B94">JAMARAT</text>
             <text x="0" y="47" textAnchor="middle" fontSize="8" fill="#5A655F">3 Pillars</text>
           </g>
 
@@ -94,11 +94,11 @@ export const MashairMapSimulator: React.FC<MashairMapSimulatorProps> = ({ active
               width="88"
               height="72"
               rx="14"
-              fill={activeStage === 'mina8' || activeStage === 'tashriq' ? 'rgba(42,111,94,0.14)' : '#FDFBF5'}
-              stroke={activeStage === 'mina8' || activeStage === 'tashriq' ? '#2A6F5E' : '#B8A98E'}
+              fill={activeStage === 'mina8' || activeStage === 'tashriq' ? 'rgba(45,117,158,0.14)' : '#FDFBF5'}
+              stroke={activeStage === 'mina8' || activeStage === 'tashriq' ? '#256B94' : '#B8A98E'}
               strokeWidth={activeStage === 'mina8' || activeStage === 'tashriq' ? '2.8' : '1.8'}
             />
-            <text x="0" y="-6" textAnchor="middle" fontSize="12" fontWeight="800" fill="#2A6F5E">MINA</text>
+            <text x="0" y="-6" textAnchor="middle" fontSize="12" fontWeight="800" fill="#256B94">MINA</text>
             <text x="0" y="8" textAnchor="middle" fontSize="8.5" fill="#5A655F">8th, 10th–13th</text>
             <text x="0" y="20" textAnchor="middle" fontSize="8" fill="#8A621C">~8 km E of Makkah</text>
           </g>
@@ -115,11 +115,11 @@ export const MashairMapSimulator: React.FC<MashairMapSimulatorProps> = ({ active
               width="92"
               height="72"
               rx="14"
-              fill={activeStage === 'muzdalifah9' ? 'rgba(42,111,94,0.18)' : '#FDFBF5'}
-              stroke={activeStage === 'muzdalifah9' ? '#2A6F5E' : '#B8A98E'}
+              fill={activeStage === 'muzdalifah9' ? 'rgba(45,117,158,0.18)' : '#FDFBF5'}
+              stroke={activeStage === 'muzdalifah9' ? '#256B94' : '#B8A98E'}
               strokeWidth={activeStage === 'muzdalifah9' ? '2.8' : '1.8'}
             />
-            <text x="0" y="-6" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#2A6F5E">MUZDALIFAH</text>
+            <text x="0" y="-6" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#256B94">MUZDALIFAH</text>
             <text x="0" y="8" textAnchor="middle" fontSize="8.5" fill="#5A655F">9th Night → Fajr</text>
             <text x="0" y="20" textAnchor="middle" fontSize="8" fill="#8A621C">Mash‘ar al-Haram</text>
           </g>
@@ -145,30 +145,30 @@ export const MashairMapSimulator: React.FC<MashairMapSimulatorProps> = ({ active
             <path d="M 24,-22 L 36,-36 L 48,-22 Z" fill="#C4B497" />
             <text x="36" y="-12" textAnchor="middle" fontSize="7" fontWeight="700" fill="#5A4520">Jabal Rahmah</text>
 
-            <text x="-20" y="-2" textAnchor="middle" fontSize="12" fontWeight="800" fill="#2A6F5E">ARAFAH</text>
+            <text x="-20" y="-2" textAnchor="middle" fontSize="12" fontWeight="800" fill="#256B94">ARAFAH</text>
             <text x="-12" y="13" textAnchor="middle" fontSize="8.3" fill="#5A655F">9th Day until Sunset</text>
             <text x="-12" y="26" textAnchor="middle" fontSize="8" fontWeight="700" fill="#8A621C">◀ Face Qiblah (NW)</text>
           </g>
 
           {/* Route Arrows based on Active Stage */}
           {activeStage === 'mina8' && (
-            <path d="M 98,118 Q 160,82 222,115" fill="none" stroke="#2A6F5E" strokeWidth="3.2" markerEnd="url(#routeArrow)" />
+            <path d="M 98,118 Q 160,82 222,115" fill="none" stroke="#256B94" strokeWidth="3.2" markerEnd="url(#routeArrow)" />
           )}
           {activeStage === 'arafah9' && (
             <path d="M 314,104 Q 415,50 515,104" fill="none" stroke="#B88B3A" strokeWidth="3.5" markerEnd="url(#routeArrowGold)" />
           )}
           {activeStage === 'muzdalifah9' && (
-            <path d="M 516,130 L 465,130" fill="none" stroke="#2A6F5E" strokeWidth="3.5" markerEnd="url(#routeArrow)" />
+            <path d="M 516,130 L 465,130" fill="none" stroke="#256B94" strokeWidth="3.5" markerEnd="url(#routeArrow)" />
           )}
           {activeStage === 'day10' && (
             <>
-              <path d="M 368,125 L 208,125" fill="none" stroke="#2A6F5E" strokeWidth="3" markerEnd="url(#routeArrow)" />
+              <path d="M 368,125 L 208,125" fill="none" stroke="#256B94" strokeWidth="3" markerEnd="url(#routeArrow)" />
               <path d="M 150,118 Q 120,85 92,108" fill="none" stroke="#B88B3A" strokeWidth="2.8" markerEnd="url(#routeArrowGold)" />
-              <path d="M 92,162 Q 178,236 258,170" fill="none" stroke="#2A6F5E" strokeWidth="2.5" strokeDasharray="5 3" markerEnd="url(#routeArrow)" />
+              <path d="M 92,162 Q 178,236 258,170" fill="none" stroke="#256B94" strokeWidth="2.5" strokeDasharray="5 3" markerEnd="url(#routeArrow)" />
             </>
           )}
           {activeStage === 'tashriq' && (
-            <path d="M 224,130 L 206,130" fill="none" stroke="#2A6F5E" strokeWidth="3.5" markerEnd="url(#routeArrow)" />
+            <path d="M 224,130 L 206,130" fill="none" stroke="#256B94" strokeWidth="3.5" markerEnd="url(#routeArrow)" />
           )}
         </svg>
       </div>
