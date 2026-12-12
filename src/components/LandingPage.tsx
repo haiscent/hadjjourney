@@ -505,6 +505,48 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </button>
           </div>
         </section>
+
+        {/* Section 5: Common Pilgrimage Spellings & Sacred Terms Glossary */}
+        <section className="card" style={{ padding: '24px 26px' }}>
+          <div style={{ marginBottom: '14px' }}>
+            <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.09em', color: 'var(--gold)' }}>
+              Global Transliteration &amp; Terminology Guide
+            </span>
+            <h2 className="font-serif-display" style={{ margin: '4px 0 6px', fontSize: '1.65rem', color: 'var(--bg-emerald-deep)' }}>
+              Understanding Common Spellings Across the Muslim World
+            </h2>
+            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--ink-muted)' }}>
+              Because Arabic transliterations vary across English, French, South Asian, and Southeast Asian communities, <strong>hadjjourney.com</strong> covers every standard spelling for pilgrims worldwide:
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(235px, 1fr))', gap: '12px', fontSize: '0.84rem' }}>
+            <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-sand)', border: '1px solid var(--border)' }}>
+              <strong style={{ color: 'var(--bg-emerald-deep)', display: 'block', marginBottom: '3px' }}>
+                Hajj • Hadj • Haj • Hadjj
+              </strong>
+              The Fifth Pillar of Islam (<em>Al-Hajj</em> / الحج), the annual Islamic pilgrimage to Makkah in Dhul Hijjah.
+            </div>
+            <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-sand)', border: '1px solid var(--border)' }}>
+              <strong style={{ color: 'var(--bg-emerald-deep)', display: 'block', marginBottom: '3px' }}>
+                Makkah • Mecca • Makka • Mekka
+              </strong>
+              <em>Makkah al-Mukarramah</em>, the holiest city in Islam housing Masjid al-Haram and the Holy Kaaba (Ka‘bah / Kabah / Kaabah).
+            </div>
+            <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-sand)', border: '1px solid var(--border)' }}>
+              <strong style={{ color: 'var(--bg-emerald-deep)', display: 'block', marginBottom: '3px' }}>
+                Madinah • Medina • Madina • Madeena
+              </strong>
+              <em>Al-Madinah al-Munawwarah</em>, city of Prophet Muhammad ﷺ and Masjid an-Nabawi, outside the Miqat (Meeqat) boundary.
+            </div>
+            <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-sand)', border: '1px solid var(--border)' }}>
+              <strong style={{ color: 'var(--bg-emerald-deep)', display: 'block', marginBottom: '3px' }}>
+                Tawaf • Sa‘i • Arafat • Dhul Hijjah
+              </strong>
+              Key rites and dates: <em>Tawaf</em> (Tawaaf), <em>Sa‘i</em> (Saee), <em>Arafah</em> (Arafat / Arafa), <em>Muzdalifah</em>, <em>Mina</em>, <em>Jamarat</em>, and <em>Dhul Hijjah</em> (Zul Hijjah / Zil Hajj).
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

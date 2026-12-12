@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Plane,
   Bus,
@@ -47,8 +47,41 @@ import { KaabaLogo } from './components/KaabaLogo';
 
 type MainTab = 'home' | 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'contact';
 
+const HASH_TO_TAB: Record<string, MainTab> = {
+  '': 'home',
+  '#home': 'home',
+  '#simulator': 'simulator',
+  '#map': 'real-map',
+  '#madinah-vs-jeddah': 'entry-compare',
+  '#calendar': 'calendar',
+  '#duas': 'duas',
+  '#contact': 'contact',
+};
+
+const TAB_TO_HASH: Record<MainTab, string> = {
+  home: '#home',
+  simulator: '#simulator',
+  'real-map': '#map',
+  'entry-compare': '#madinah-vs-jeddah',
+  calendar: '#calendar',
+  duas: '#duas',
+  contact: '#contact',
+};
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+function getInitialTabFromHash(): MainTab {
+  if (typeof window === 'undefined') return 'home';
+  return HASH_TO_TAB[window.location.hash.toLowerCase()] || 'home';
+}
+
 export function App() {
-  const [mainTab, setMainTab] = useState<MainTab>('home');
+  const [mainTab, setMainTab] = useState<MainTab>(getInitialTabFromHash);
   const [entryCity, setEntryCity] = useState<EntryCity>('madinah');
   const [hajjType, setHajjType] = useState<HajjType>('tamattu');
   const [genderView, setGenderView] = useState<GenderView>('both');
@@ -83,6 +116,35 @@ export function App() {
   const showWomen = genderView === 'both' || genderView === 'women';
 
   const completedCount = Object.values(completedSteps).filter(Boolean).length;
+
+  useEffect(() => {
+    const hash = TAB_TO_HASH[mainTab];
+    if (window.location.hash !== hash && !(mainTab === 'home' && window.location.hash === '')) {
+      window.history.replaceState(null, '', hash);
+    }
+    const pagePath = `/${hash === '#home' ? '' : hash}`;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_title: `hadjjourney.com — ${mainTab}`,
+        page_path: pagePath,
+      });
+    } else if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({
+        event: 'virtual_pageview',
+        page_path: pagePath,
+        tab: mainTab,
+      });
+    }
+  }, [mainTab]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = HASH_TO_TAB[window.location.hash.toLowerCase()];
+      if (next) setMainTab(next);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   const handleNavigate = (tab: Exclude<MainTab, 'home'>, targetStep?: number) => {
     setMainTab(tab);

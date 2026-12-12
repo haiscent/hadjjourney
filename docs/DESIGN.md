@@ -35,7 +35,8 @@
 
 | Path | Responsibility |
 | :--- | :--- |
-| `index.html` | Loads Google Fonts (`Amiri`, `Cormorant Garamond`, `Plus Jakarta Sans`), canonical/OG metadata for `hadjjourney.com`, SVG favicon, and mounts `#root`. |
+| `index.html` | Loads Google Tag Manager (`GTM-PWBBZKLB`), Google Fonts, full multi-variant SEO meta tags & JSON-LD (`WebSite`, `HowTo`, `FAQPage`), and mounts `#root`. |
+| `public/robots.txt` & `public/sitemap.xml` | Search engine crawl directives and canonical URL map for `https://hadjjourney.com/`. |
 | `.replit` | Replit runtime & deployment configuration (`nodejs-20`, Static Deployment serving `dist/`). |
 | `vite.config.ts` | Vite config binding `0.0.0.0` with `allowedHosts: true` for Replit dev/preview & `hadjjourney.com`. |
 | `public/favicon.svg` | Vector Rub el-Hizb & isometric Kaaba emblem matching the site logo. |
