@@ -43,6 +43,7 @@ import { RealHajjMap } from './components/RealHajjMap';
 import { PdfExportModal } from './components/PdfExportModal';
 import { LandingPage } from './components/LandingPage';
 import { ContactFormView } from './components/ContactFormView';
+import { KaabaLogo } from './components/KaabaLogo';
 
 type MainTab = 'home' | 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'contact';
 
@@ -137,23 +138,7 @@ export function App() {
               textAlign: 'left',
             }}
           >
-            <div
-              style={{
-                width: '34px',
-                height: '34px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #181A18 0%, #2D2A24 100%)',
-                border: '1.5px solid var(--gold-bright)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: 800,
-                color: 'var(--gold-bright)',
-                fontSize: '0.9rem',
-              }}
-            >
-              🕋
-            </div>
+            <KaabaLogo size={42} />
             <div>
               <div className="font-serif-display" style={{ fontSize: '1.24rem', fontWeight: 700, lineHeight: 1.1 }}>
                 hadjjourney.com
@@ -705,8 +690,9 @@ export function App() {
       </main>
       )}
 
-      <footer style={{ borderTop: '1px solid var(--border)', background: 'rgba(232, 244, 252, 0.78)', backdropFilter: 'blur(12px)', padding: '18px 20px', textAlign: 'center', fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-        hadjjourney.com — Complete Hajj Educational Website • Kaaba photography sourced from Wikimedia Commons •{' '}
+      <footer style={{ borderTop: '1px solid var(--border)', background: 'rgba(232, 244, 252, 0.78)', backdropFilter: 'blur(12px)', padding: '18px 20px', textAlign: 'center', fontSize: '0.8rem', color: 'var(--ink-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
+        <KaabaLogo size={22} />
+        <span>hadjjourney.com — Complete Hajj Educational Website • Kaaba photography sourced from Wikimedia Commons •</span>
         <button
           type="button"
           onClick={() => handleNavigate('contact')}

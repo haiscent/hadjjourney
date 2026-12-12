@@ -52,16 +52,29 @@ function buildCoverAndCalendarHtml(opts: PdfGenerationOptions): string {
   return `
     <div style="width:794px;min-height:1123px;padding:34px 38px;box-sizing:border-box;background:#ffffff;color:#1e2421;font-family:'Plus Jakarta Sans',sans-serif;display:flex;flex-direction:column;justify-content:space-between;">
       <div>
-        <div style="background:#256b94;color:#fff;padding:24px 26px;border-radius:14px;border-bottom:4px solid #b88b3a;">
-          <div style="font-family:'Amiri',serif;font-size:22px;color:#d4a853;direction:rtl;text-align:right;margin-bottom:4px;">
-            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • مَنَاسِكُ الْحَجِّ
+        <div style="background:#256b94;color:#fff;padding:22px 26px;border-radius:14px;border-bottom:4px solid #b88b3a;display:flex;justify-content:space-between;align-items:center;gap:16px;">
+          <svg width="64" height="64" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+            <rect x="21" y="21" width="78" height="78" rx="10" fill="#1d587a" stroke="#e2b862" stroke-width="2.6"/>
+            <rect x="21" y="21" width="78" height="78" rx="10" transform="rotate(45 60 60)" fill="#1d587a" stroke="#e2b862" stroke-width="2.6"/>
+            <circle cx="60" cy="60" r="39" fill="rgba(18,52,74,0.42)" stroke="#e2b862" stroke-width="1.3"/>
+            <polygon points="60,31 87,43 60,55 33,43" fill="#efe6ce" stroke="#e2b862" stroke-width="1.2"/>
+            <polygon points="33,43 60,55 60,90 33,77" fill="#1c2024" stroke="#e2b862" stroke-width="1"/>
+            <polygon points="60,55 87,43 87,77 60,90" fill="#101215" stroke="#e2b862" stroke-width="1"/>
+            <polygon points="33,52 60,64 60,69.5 33,57.5" fill="#e2b862"/>
+            <polygon points="60,64 87,52 87,57.5 60,69.5" fill="#e2b862"/>
+            <polygon points="70,66 78,62.5 78,81.5 70,85" fill="#e2b862"/>
+          </svg>
+          <div style="flex:1;">
+            <div style="font-family:'Amiri',serif;font-size:21px;color:#d4a853;direction:rtl;text-align:right;margin-bottom:4px;">
+              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • مَنَاسِكُ الْحَجِّ
+            </div>
+            <h1 style="margin:0 0 6px;font-size:25px;font-family:'Cormorant Garamond',Georgia,serif;">
+              Complete Step-by-Step Hajj Demonstration Guide
+            </h1>
+            <p style="margin:0;font-size:12.5px;color:#e4f2fa;">
+              hadjjourney.com — Tailored Pilgrimage Blueprint From Departing Home Through Every Hijri Day
+            </p>
           </div>
-          <h1 style="margin:0 0 6px;font-size:26px;font-family:'Cormorant Garamond',Georgia,serif;">
-            Complete Step-by-Step Hajj Demonstration Guide
-          </h1>
-          <p style="margin:0;font-size:12.5px;color:#e4f2fa;">
-            Tailored Pilgrimage Blueprint — From Departing Home Through Every Hijri Day of Hajj
-          </p>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">

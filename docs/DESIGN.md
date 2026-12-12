@@ -38,11 +38,13 @@
 | `index.html` | Loads Google Fonts (`Amiri`, `Cormorant Garamond`, `Plus Jakarta Sans`), canonical/OG metadata for `hadjjourney.com`, SVG favicon, and mounts `#root`. |
 | `.replit` | Replit runtime & deployment configuration (`nodejs-20`, Static Deployment serving `dist/`). |
 | `vite.config.ts` | Vite config binding `0.0.0.0` with `allowedHosts: true` for Replit dev/preview & `hadjjourney.com`. |
+| `public/favicon.svg` | Vector Rub el-Hizb & isometric Kaaba emblem matching the site logo. |
 | `public/images/kaaba-hero.jpg` | High-resolution Kaaba photograph rendered with radial transparency masking on the Landing Page. |
 | `src/main.tsx` | React 19 `createRoot` entry point importing `src/index.css` and `App`. |
 | `src/index.css` | Design system CSS variables, `.sacred-pattern`, `.kaaba-transparent-edge`, `.card`, `.pill-btn`, pulse animation, and `@media print`. |
 | `src/data/hajjData.ts` | Authoritative structured curriculum: `DUAS` (18 items), `MIQAT_POINTS` (5), `HAJJ_STEPS` (9), `CALENDAR_MATRIX` (7 rows), and domain types. |
 | `src/App.tsx` | Sticky website header navigation, global pilgrim configuration bar, stage timeline strip, contextual visualizer router, and modal orchestration. |
+| `src/components/KaabaLogo.tsx` | Bespoke isometric 3D vector Kaaba emblem with Rub el-Hizb star, Mizab, Hatim, Hizam, Bab al-Ka‘bah, and Hajar al-Aswad. |
 | `src/components/LandingPage.tsx` | Editorial Home page with transparent-edge Kaaba hero, "What Is Hajj?", "Why Is Hajj So Important?", stage cards, and toolkit CTA. |
 | `src/components/MiqatMapVisualizer.tsx` | Interactive Hijaz SVG map comparing Madinah (`MED`) vs. Jeddah (`JED`) arrival and selectable flight corridors. |
 | `src/components/IhramPostureGuide.tsx` | SVG diagrams for Men’s Ihram (normal vs. *Idtiba‘*) and Women’s Ihram + *Mahzurat* vs. permitted checklist. |

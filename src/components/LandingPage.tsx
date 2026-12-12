@@ -15,6 +15,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { EntryCity } from '../data/hajjData';
+import { KaabaLogo } from './KaabaLogo';
 
 interface LandingPageProps {
   entryCity: EntryCity;
@@ -139,23 +140,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               “And [due] to Allah from the people is a pilgrimage to the House — for whoever is able to find thereto a way.” (Qur’an 3:97)
             </p>
 
-            <span
-              style={{
-                display: 'inline-block',
-                padding: '4px 12px',
-                borderRadius: '999px',
-                background: 'rgba(212, 168, 83, 0.18)',
-                border: '1px solid rgba(212, 168, 83, 0.45)',
-                color: 'var(--gold-bright)',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                letterSpacing: '0.07em',
-                textTransform: 'uppercase',
-                marginBottom: '12px',
-              }}
-            >
-              The Fifth Pillar of Islam • hadjjourney.com
-            </span>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+              <KaabaLogo size={36} />
+              <span
+                style={{
+                  display: 'inline-block',
+                  padding: '4px 12px',
+                  borderRadius: '999px',
+                  background: 'rgba(212, 168, 83, 0.18)',
+                  border: '1px solid rgba(212, 168, 83, 0.45)',
+                  color: 'var(--gold-bright)',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.07em',
+                  textTransform: 'uppercase',
+                }}
+              >
+                The Fifth Pillar of Islam • hadjjourney.com
+              </span>
+            </div>
 
             <h1
               className="font-serif-display"
