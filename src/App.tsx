@@ -1,0 +1,722 @@
+import { useState } from 'react';
+import {
+  Plane,
+  Bus,
+  Compass,
+  Calendar,
+  BookOpen,
+  Users,
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle2,
+  AlertTriangle,
+  Scale,
+  Footprints,
+  Sparkles,
+  CheckSquare,
+  Square,
+  MapPin,
+  Clock,
+  ShieldCheck,
+  Map as MapIcon,
+  FileDown,
+  Mail,
+  Home,
+} from 'lucide-react';
+import {
+  DUAS,
+  EntryCity,
+  GenderView,
+  HAJJ_STEPS,
+  HajjType,
+} from './data/hajjData';
+import { MiqatMapVisualizer } from './components/MiqatMapVisualizer';
+import { IhramPostureGuide } from './components/IhramPostureGuide';
+import { TawafSaiSimulator } from './components/TawafSaiSimulator';
+import { MashairMapSimulator } from './components/MashairMapSimulator';
+import { JamaratSimulator } from './components/JamaratSimulator';
+import { DuaCard } from './components/DuaCard';
+import { MadinahVsJeddahCompare } from './components/MadinahVsJeddahCompare';
+import { CalendarAndNusukView } from './components/CalendarAndNusukView';
+import { DuaTreasuryView } from './components/DuaTreasuryView';
+import { RealHajjMap } from './components/RealHajjMap';
+import { PdfAndEmailModal } from './components/PdfAndEmailModal';
+import { LandingPage } from './components/LandingPage';
+
+type MainTab = 'home' | 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas';
+
+export function App() {
+  const [mainTab, setMainTab] = useState<MainTab>('home');
+  const [entryCity, setEntryCity] = useState<EntryCity>('madinah');
+  const [hajjType, setHajjType] = useState<HajjType>('tamattu');
+  const [genderView, setGenderView] = useState<GenderView>('both');
+  const [showMadhabNotes, setShowMadhabNotes] = useState<boolean>(true);
+  const [stepIndex, setStepIndex] = useState<number>(0);
+  const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({});
+  const [exportModal, setExportModal] = useState<{ open: boolean; mode: 'pdf' | 'email' }>({
+    open: false,
+    mode: 'pdf',
+  });
+
+  const currentStep = HAJJ_STEPS[stepIndex];
+
+  const toggleCompleted = (id: string) => {
+    setCompletedSteps((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  // Filter Niyyah duas in Stage 1 so the active Nusuk Niyyah is highlighted/first
+  const stepDuas = currentStep.duaIds
+    .map((id) => DUAS[id])
+    .filter(Boolean)
+    .filter((d) => {
+      if (currentStep.id === 'arrival-miqat') {
+        if (d.id.startsWith('niyyah_')) {
+          return d.id === `niyyah_${hajjType}`;
+        }
+      }
+      return true;
+    });
+
+  const entryOverride = currentStep.entryOverrides?.[entryCity];
+  const nusukOverride = currentStep.nusukOverrides?.[hajjType];
+
+  const showMen = genderView === 'both' || genderView === 'men';
+  const showWomen = genderView === 'both' || genderView === 'women';
+
+  const completedCount = Object.values(completedSteps).filter(Boolean).length;
+
+  const handleNavigate = (tab: Exclude<MainTab, 'home'>, targetStep?: number) => {
+    setMainTab(tab);
+    if (typeof targetStep === 'number') {
+      setStepIndex(targetStep);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      {/* Sticky Website Navbar */}
+      <header
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 1100,
+          background: 'rgba(11, 59, 46, 0.96)',
+          backdropFilter: 'blur(10px)',
+          borderBottom: '1px solid rgba(212, 168, 83, 0.35)',
+          color: '#fff',
+          padding: '10px 20px',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '1260px',
+            margin: '0 auto',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px',
+          }}
+        >
+          {/* Website Brand */}
+          <button
+            type="button"
+            onClick={() => {
+              setMainTab('home');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            style={{
+              background: 'none',
+              border: 'none',
+              color: '#fff',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+              padding: 0,
+              textAlign: 'left',
+            }}
+          >
+            <div
+              style={{
+                width: '34px',
+                height: '34px',
+                borderRadius: '10px',
+                background: 'linear-gradient(135deg, #181A18 0%, #2D2A24 100%)',
+                border: '1.5px solid var(--gold-bright)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontWeight: 800,
+                color: 'var(--gold-bright)',
+                fontSize: '0.9rem',
+              }}
+            >
+              🕋
+            </div>
+            <div>
+              <div className="font-serif-display" style={{ fontSize: '1.22rem', fontWeight: 700, lineHeight: 1.1 }}>
+                Manasik al-Hajj
+              </div>
+              <div style={{ fontSize: '0.68rem', color: 'var(--gold-bright)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                Complete Pilgrimage Guide
+              </div>
+            </div>
+          </button>
+
+          {/* Primary Website Navigation Links */}
+          <nav style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <button
+              type="button"
+              className={`pill-btn ${mainTab === 'home' ? 'active-gold' : ''}`}
+              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              onClick={() => setMainTab('home')}
+            >
+              <Home size={14} /> Home
+            </button>
+            <button
+              type="button"
+              className={`pill-btn ${mainTab === 'simulator' ? 'active-gold' : ''}`}
+              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              onClick={() => setMainTab('simulator')}
+            >
+              <Compass size={14} /> Simulator
+            </button>
+            <button
+              type="button"
+              className={`pill-btn ${mainTab === 'real-map' ? 'active-gold' : ''}`}
+              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              onClick={() => setMainTab('real-map')}
+            >
+              <MapIcon size={14} /> Geographic Map
+            </button>
+            <button
+              type="button"
+              className={`pill-btn ${mainTab === 'entry-compare' ? 'active-gold' : ''}`}
+              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              onClick={() => setMainTab('entry-compare')}
+            >
+              <Plane size={14} /> Madinah vs. Jeddah
+            </button>
+            <button
+              type="button"
+              className={`pill-btn ${mainTab === 'calendar' ? 'active-gold' : ''}`}
+              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              onClick={() => setMainTab('calendar')}
+            >
+              <Calendar size={14} /> Calendar &amp; Nusuk
+            </button>
+            <button
+              type="button"
+              className={`pill-btn ${mainTab === 'duas' ? 'active-gold' : ''}`}
+              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              onClick={() => setMainTab('duas')}
+            >
+              <BookOpen size={14} /> Du‘as ({Object.keys(DUAS).length})
+            </button>
+          </nav>
+
+          {/* Export / Email Actions */}
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="pill-btn active-gold"
+              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              onClick={() => setExportModal({ open: true, mode: 'pdf' })}
+            >
+              <FileDown size={14} /> PDF
+            </button>
+            <button
+              type="button"
+              className="pill-btn"
+              style={{ padding: '6px 12px', fontSize: '0.8rem', background: '#fff', color: '#0b3b2e' }}
+              onClick={() => setExportModal({ open: true, mode: 'email' })}
+            >
+              <Mail size={14} /> Email
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Landing Page View */}
+      {mainTab === 'home' && (
+        <LandingPage
+          entryCity={entryCity}
+          onChangeEntryCity={setEntryCity}
+          onNavigateTab={handleNavigate}
+          onOpenModal={(mode) => setExportModal({ open: true, mode })}
+        />
+      )}
+
+      {/* Pilgrim Configuration Bar (Shown on Interactive Tool Pages) */}
+      {mainTab !== 'home' && (
+        <section className="sacred-pattern" style={{ color: '#fff', padding: '16px 20px', borderBottom: '2px solid var(--gold)' }}>
+          <div style={{ maxWidth: '1260px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <span style={{ fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--gold-bright)' }}>
+                Landing City:
+              </span>
+              <button
+                type="button"
+                className={`pill-btn ${entryCity === 'madinah' ? 'active-gold' : ''}`}
+                style={{ fontSize: '0.78rem', padding: '4px 11px' }}
+                onClick={() => setEntryCity('madinah')}
+              >
+                <Bus size={13} /> Madinah (MED)
+              </button>
+              <button
+                type="button"
+                className={`pill-btn ${entryCity === 'jeddah' ? 'active-gold' : ''}`}
+                style={{ fontSize: '0.78rem', padding: '4px 11px' }}
+                onClick={() => setEntryCity('jeddah')}
+              >
+                <Plane size={13} /> Jeddah (JED)
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              <span style={{ fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--gold-bright)' }}>
+                Nusuk:
+              </span>
+              {(['tamattu', 'qiran', 'ifrad'] as HajjType[]).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  className={`pill-btn ${hajjType === t ? 'active-gold' : ''}`}
+                  style={{ fontSize: '0.78rem', padding: '4px 10px' }}
+                  onClick={() => setHajjType(t)}
+                >
+                  {t === 'tamattu' ? 'Tamattu‘' : t === 'qiran' ? 'Qiran' : 'Ifrad'}
+                </button>
+              ))}
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              <Users size={14} color="var(--gold-bright)" />
+              {(['both', 'men', 'women'] as GenderView[]).map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  className={`pill-btn ${genderView === g ? 'active-gold' : ''}`}
+                  style={{ fontSize: '0.74rem', padding: '4px 9px' }}
+                  onClick={() => setGenderView(g)}
+                >
+                  {g === 'both' ? 'Men & Women' : g === 'men' ? 'Men' : 'Women'}
+                </button>
+              ))}
+              <button
+                type="button"
+                className={`pill-btn ${showMadhabNotes ? 'active-gold' : ''}`}
+                style={{ fontSize: '0.74rem', padding: '4px 9px' }}
+                onClick={() => setShowMadhabNotes((v) => !v)}
+              >
+                <Scale size={13} /> Madhab: {showMadhabNotes ? 'ON' : 'OFF'}
+              </button>
+              <span style={{ fontSize: '0.78rem', color: 'var(--gold-bright)', marginLeft: '4px' }}>
+                Reviewed: <strong>{completedCount}/{HAJJ_STEPS.length}</strong>
+              </span>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Main Content for Subpages */}
+      {mainTab !== 'home' && (
+      <main style={{ flex: 1, maxWidth: '1260px', width: '100%', margin: '0 auto', padding: '20px 18px 48px' }}>
+        {mainTab === 'simulator' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+            {/* Horizontal Hijri Day Timeline */}
+            <div className="card" style={{ padding: '12px 14px' }}>
+              <div className="timeline-scroll" style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '6px' }}>
+                {HAJJ_STEPS.map((s, idx) => {
+                  const isActive = idx === stepIndex;
+                  const isDone = !!completedSteps[s.id];
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setStepIndex(idx)}
+                      style={{
+                        minWidth: '158px',
+                        textAlign: 'left',
+                        padding: '9px 12px',
+                        borderRadius: '12px',
+                        border: isActive ? '2px solid var(--bg-emerald-deep)' : '1px solid var(--border)',
+                        background: isActive ? 'var(--bg-emerald-deep)' : isDone ? 'var(--bg-emerald-soft)' : 'var(--bg-parchment)',
+                        color: isActive ? '#fff' : 'var(--ink)',
+                        cursor: 'pointer',
+                        transition: 'all 0.15s ease',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.7rem', fontWeight: 700, opacity: isActive ? 0.9 : 0.75 }}>
+                        <span>STEP {idx + 1}</span>
+                        {isDone && <CheckCircle2 size={13} color={isActive ? '#d4a853' : '#0b3b2e'} />}
+                      </div>
+                      <div style={{ fontSize: '0.76rem', fontWeight: 700, color: isActive ? 'var(--gold-bright)' : 'var(--gold)', marginTop: '2px' }}>
+                        {s.hijriDate.split(' (')[0]}
+                      </div>
+                      <div style={{ fontSize: '0.82rem', fontWeight: 700, marginTop: '2px', lineHeight: 1.25 }}>
+                        {s.title.split(':')[0]}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Active Step Header Card */}
+            <div className="card" style={{ padding: '20px 22px', background: 'linear-gradient(135deg, #FFFFFF 0%, #F8F3E8 100%)' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '12px', alignItems: 'flex-start' }}>
+                <div style={{ flex: '1 1 500px' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', marginBottom: '6px' }}>
+                    <span style={{ background: 'var(--gold)', color: '#fff', fontSize: '0.75rem', fontWeight: 800, padding: '3px 10px', borderRadius: '999px' }}>
+                      {currentStep.hijriDate}
+                    </span>
+                    <span className="font-arabic" style={{ fontSize: '1.08rem', color: 'var(--bg-emerald-deep)', fontWeight: 700 }}>
+                      {currentStep.arabicDayName}
+                    </span>
+                  </div>
+                  <h2 className="font-serif-display" style={{ margin: '2px 0 6px', fontSize: '1.75rem', color: 'var(--bg-emerald-deep)', lineHeight: 1.2 }}>
+                    {currentStep.title}
+                  </h2>
+                  <p style={{ margin: 0, fontSize: '0.94rem', color: 'var(--ink)' }}>{currentStep.summary}</p>
+                </div>
+
+                {/* Step Navigation & Mark Done */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'flex-end' }}>
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    <button
+                      type="button"
+                      className="pill-btn"
+                      disabled={stepIndex === 0}
+                      style={{ opacity: stepIndex === 0 ? 0.45 : 1 }}
+                      onClick={() => setStepIndex((i) => Math.max(0, i - 1))}
+                    >
+                      <ChevronLeft size={16} /> Prev
+                    </button>
+                    <button
+                      type="button"
+                      className="pill-btn active"
+                      disabled={stepIndex === HAJJ_STEPS.length - 1}
+                      style={{ opacity: stepIndex === HAJJ_STEPS.length - 1 ? 0.45 : 1 }}
+                      onClick={() => setStepIndex((i) => Math.min(HAJJ_STEPS.length - 1, i + 1))}
+                    >
+                      Next Stage <ChevronRight size={16} />
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    className="pill-btn"
+                    style={{ fontSize: '0.78rem' }}
+                    onClick={() => toggleCompleted(currentStep.id)}
+                  >
+                    {completedSteps[currentStep.id] ? <CheckSquare size={15} color="#0b3b2e" /> : <Square size={15} />}
+                    {completedSteps[currentStep.id] ? 'Stage Reviewed' : 'Mark Stage Reviewed'}
+                  </button>
+                </div>
+              </div>
+
+              {/* Quick Meta Strip */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px', marginTop: '14px', paddingTop: '14px', borderTop: '1px solid var(--border)', fontSize: '0.82rem' }}>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+                  <MapPin size={16} color="var(--gold)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <div>
+                    <strong style={{ color: 'var(--ink-muted)', display: 'block', fontSize: '0.72rem', textTransform: 'uppercase' }}>Location</strong>
+                    {currentStep.location}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+                  <Sparkles size={16} color="var(--gold)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <div>
+                    <strong style={{ color: 'var(--ink-muted)', display: 'block', fontSize: '0.72rem', textTransform: 'uppercase' }}>Ihram Status</strong>
+                    {currentStep.ihramState}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+                  <Clock size={16} color="var(--gold)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <div>
+                    <strong style={{ color: 'var(--ink-muted)', display: 'block', fontSize: '0.72rem', textTransform: 'uppercase' }}>Prayer (Salah) Rule</strong>
+                    {currentStep.prayerRule}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Dynamic Entry City Banner (Madinah vs Jeddah) when relevant */}
+            {entryOverride && (
+              <div
+                className="card"
+                style={{
+                  padding: '18px 20px',
+                  background: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? 'var(--danger-soft)' : 'var(--bg-emerald-soft)',
+                  borderColor: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#e3a8a8' : '#b2d5c7',
+                }}
+              >
+                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    {entryCity === 'jeddah' ? <Plane size={18} color="#9e2a2b" /> : <Bus size={18} color="#0b3b2e" />}
+                    <strong style={{ fontSize: '1.02rem', color: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#7a1c1d' : '#0b3b2e' }}>
+                      {entryOverride.headline}
+                    </strong>
+                  </div>
+                  <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '999px', background: '#fff', border: '1px solid var(--border)' }}>
+                    Miqat: {entryOverride.miqatName}
+                  </span>
+                </div>
+                <ul style={{ margin: '0 0 10px', paddingLeft: '20px', fontSize: '0.88rem', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  {entryOverride.details.map((d, i) => (
+                    <li key={i}>{d}</li>
+                  ))}
+                </ul>
+                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#7a1c1d' : '#0b3b2e' }}>
+                  {entryOverride.alert}
+                </div>
+              </div>
+            )}
+
+            {/* Dynamic Nusuk Banner (Tamattu vs Qiran vs Ifrad) when relevant */}
+            {nusukOverride && (
+              <div className="card" style={{ padding: '16px 20px', background: 'var(--gold-soft)', borderColor: '#e6d19e' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                  <strong style={{ color: '#785313', fontSize: '0.98rem' }}>
+                    {nusukOverride.badge} — Specific Requirement for This Stage
+                  </strong>
+                  <span style={{ fontSize: '0.76rem', fontWeight: 700, padding: '3px 10px', borderRadius: '999px', background: '#fff', color: '#785313' }}>
+                    Hady Sacrifice: {nusukOverride.hadyRequired ? 'Obligatory' : 'Not Obligatory'}
+                  </span>
+                </div>
+                <p style={{ margin: '0 0 8px', fontSize: '0.88rem', fontWeight: 600 }}>{nusukOverride.summary}</p>
+                <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '0.85rem', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                  {nusukOverride.actions.map((a, i) => (
+                    <li key={i}>{a}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Interactive Visual Simulator Matching Current Stage */}
+            {currentStep.visualMode === 'departure' && (
+              <div className="card" style={{ padding: '20px' }}>
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--gold)' }}>
+                  Pre-Flight Route Readiness
+                </span>
+                <h3 className="font-serif-display" style={{ margin: '2px 0 10px', fontSize: '1.4rem', color: 'var(--bg-emerald-deep)' }}>
+                  Packing & Airport Preparation ({entryCity === 'madinah' ? 'Flying to Madinah (MED)' : 'Flying to Jeddah (JED)'})
+                </h3>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px', fontSize: '0.85rem' }}>
+                  <div style={{ padding: '14px', borderRadius: '12px', background: entryCity === 'jeddah' ? 'var(--danger-soft)' : 'var(--bg-emerald-soft)', border: '1px solid var(--border)' }}>
+                    <strong>Carry-On Bag Rule:</strong>{' '}
+                    {entryCity === 'jeddah'
+                      ? 'CRITICAL: Keep your Ihram garments and sandals in your CABIN carry-on (or wear them at the airport), because you MUST enter Ihram before the plane lands in Jeddah!'
+                      : 'Flying into Madinah means you wear normal travel clothes on the plane and pack Ihram cleanly in your suitcase for later when leaving Madinah.'}
+                  </div>
+                  <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--bg-sand)', border: '1px solid var(--border)' }}>
+                    <strong>Essential Kit Checklist:</strong> Unscented soap & deodorant, Vaseline/unscented balm for chafing, safety pins/waist pouch, drawstring pebble bag, power bank, refillable water bottle, and broken-in sandals/walking shoes.
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {currentStep.visualMode === 'miqat-map' && (
+              <>
+                <MiqatMapVisualizer entryCity={entryCity} onChangeEntryCity={setEntryCity} />
+                <IhramPostureGuide genderView={genderView} />
+              </>
+            )}
+
+            {currentStep.visualMode === 'tawaf-sai' && (
+              <>
+                <TawafSaiSimulator mode="arrival" genderView={genderView} />
+                <IhramPostureGuide genderView={genderView} />
+              </>
+            )}
+
+            {currentStep.visualMode === 'mashair-mina' && <MashairMapSimulator activeStage="mina8" />}
+            {currentStep.visualMode === 'arafah-wuquf' && <MashairMapSimulator activeStage="arafah9" />}
+            {currentStep.visualMode === 'muzdalifah' && <MashairMapSimulator activeStage="muzdalifah9" />}
+
+            {currentStep.visualMode === 'day10-nahr' && (
+              <>
+                <MashairMapSimulator activeStage="day10" />
+                <JamaratSimulator dayMode="day10" />
+                <TawafSaiSimulator mode="ifadah" genderView={genderView} />
+              </>
+            )}
+
+            {currentStep.visualMode === 'jamarat-tashriq' && (
+              <>
+                <MashairMapSimulator activeStage="tashriq" />
+                <JamaratSimulator dayMode="tashriq" />
+              </>
+            )}
+
+            {currentStep.visualMode === 'farewell' && (
+              <TawafSaiSimulator mode="wada" genderView={genderView} />
+            )}
+
+            {/* Main Two-Column Curriculum Details */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '16px', alignItems: 'start' }}>
+              {/* Left Column: Actions, Movements, Men & Women */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div className="card" style={{ padding: '20px' }}>
+                  <h3 className="font-serif-display" style={{ margin: '0 0 12px', fontSize: '1.38rem', color: 'var(--bg-emerald-deep)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <ShieldCheck size={19} color="var(--gold)" /> What to Do (Step-by-Step Actions)
+                  </h3>
+                  <ol style={{ margin: 0, paddingLeft: '20px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.9rem' }}>
+                    {currentStep.actions.map((act, idx) => (
+                      <li key={idx} style={{ paddingLeft: '4px' }}>{act}</li>
+                    ))}
+                  </ol>
+                </div>
+
+                {/* Movements & Postures */}
+                <div className="card" style={{ padding: '20px' }}>
+                  <h3 className="font-serif-display" style={{ margin: '0 0 12px', fontSize: '1.38rem', color: 'var(--bg-emerald-deep)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Footprints size={19} color="var(--gold)" /> Physical Movements, Postures & Directions
+                  </h3>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    {currentStep.movements.map((m, idx) => (
+                      <div key={idx} style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-sand)', border: '1px solid var(--border)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' }}>
+                          <strong style={{ color: 'var(--bg-emerald-deep)', fontSize: '0.92rem' }}>{m.title}</strong>
+                          {m.countOrDuration && (
+                            <span style={{ fontSize: '0.74rem', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', background: '#fff', color: '#8a621c' }}>
+                              {m.countOrDuration}
+                            </span>
+                          )}
+                        </div>
+                        <p style={{ margin: 0, fontSize: '0.85rem' }}>{m.postureOrMotion}</p>
+                        {m.direction && (
+                          <div style={{ fontSize: '0.78rem', color: 'var(--ink-muted)', marginTop: '4px' }}>
+                            <strong>Orientation:</strong> {m.direction}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Men & Women Specific Rulings */}
+                {(showMen || showWomen) && (
+                  <div className="card" style={{ padding: '20px' }}>
+                    <h3 className="font-serif-display" style={{ margin: '0 0 12px', fontSize: '1.38rem', color: 'var(--bg-emerald-deep)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <Users size={19} color="var(--gold)" /> Men’s & Women’s Specific Rulings
+                    </h3>
+                    <div style={{ display: 'grid', gridTemplateColumns: showMen && showWomen ? 'repeat(auto-fit, minmax(220px, 1fr))' : '1fr', gap: '12px' }}>
+                      {showMen && (
+                        <div style={{ padding: '12px 14px', borderRadius: '12px', background: '#F4F7F6', border: '1px solid #D5E2DD', fontSize: '0.84rem' }}>
+                          <strong style={{ display: 'block', color: 'var(--bg-emerald-deep)', marginBottom: '6px' }}>For Men (Rijal)</strong>
+                          <ul style={{ margin: 0, paddingLeft: '16px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                            {currentStep.menSpecific.map((item, i) => (
+                              <li key={i}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {showWomen && (
+                        <div style={{ padding: '12px 14px', borderRadius: '12px', background: '#FAF4F7', border: '1px solid #E8D5DE', fontSize: '0.84rem' }}>
+                          <strong style={{ display: 'block', color: '#5E2742', marginBottom: '6px' }}>For Women (Nisa)</strong>
+                          <ul style={{ margin: 0, paddingLeft: '16px', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                            {currentStep.womenSpecific.map((item, i) => (
+                              <li key={i}>{item}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Right Column: Recitations/Duas, Madhab Notes, Common Mistakes */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div className="card" style={{ padding: '20px' }}>
+                  <h3 className="font-serif-display" style={{ margin: '0 0 12px', fontSize: '1.38rem', color: 'var(--bg-emerald-deep)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <BookOpen size={19} color="var(--gold)" /> What to Recite & Make Du‘a
+                  </h3>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                    {stepDuas.map((d) => (
+                      <DuaCard
+                        key={d.id}
+                        dua={d}
+                        highlightBadge={
+                          currentStep.id === 'arrival-miqat' && d.id.startsWith('niyyah_')
+                            ? `Active: ${hajjType.toUpperCase()}`
+                            : undefined
+                        }
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Madhab & Scholarly Consensus Notes */}
+                {showMadhabNotes && currentStep.madhabNotes.length > 0 && (
+                  <div className="card" style={{ padding: '20px' }}>
+                    <h3 className="font-serif-display" style={{ margin: '0 0 12px', fontSize: '1.35rem', color: 'var(--bg-emerald-deep)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <Scale size={18} color="var(--gold)" /> Fiqh & Madhab Nuances
+                    </h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.84rem' }}>
+                      {currentStep.madhabNotes.map((note, idx) => (
+                        <div key={idx} style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-parchment)', border: '1px solid var(--border)' }}>
+                          <strong style={{ color: 'var(--bg-emerald-deep)', display: 'block', marginBottom: '4px' }}>{note.topic}</strong>
+                          <div>{note.majority}</div>
+                          {note.hanafi && <div style={{ marginTop: '4px' }}><strong>Hanafi:</strong> {note.hanafi}</div>}
+                          {note.shafii && <div style={{ marginTop: '4px' }}><strong>Shafi‘i:</strong> {note.shafii}</div>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Common Mistakes */}
+                <div className="card" style={{ padding: '20px', background: 'var(--danger-soft)', borderColor: '#e7b5b5' }}>
+                  <h3 className="font-serif-display" style={{ margin: '0 0 10px', fontSize: '1.3rem', color: '#8a1c1d', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <AlertTriangle size={18} color="#9e2a2b" /> Common Mistakes to Avoid
+                  </h3>
+                  <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.85rem', display: 'flex', flexDirection: 'column', gap: '6px', color: '#471516' }}>
+                    {currentStep.commonMistakes.map((m, idx) => (
+                      <li key={idx}>{m}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {mainTab === 'real-map' && (
+          <RealHajjMap entryCity={entryCity} onChangeEntryCity={setEntryCity} />
+        )}
+
+        {mainTab === 'entry-compare' && (
+          <MadinahVsJeddahCompare entryCity={entryCity} onChangeEntryCity={setEntryCity} />
+        )}
+
+        {mainTab === 'calendar' && (
+          <CalendarAndNusukView hajjType={hajjType} onChangeHajjType={setHajjType} />
+        )}
+
+        {mainTab === 'duas' && <DuaTreasuryView />}
+      </main>
+      )}
+
+      <footer style={{ borderTop: '1px solid var(--border)', background: 'var(--bg-sand)', padding: '18px 20px', textAlign: 'center', fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+        Manasik al-Hajj — Complete Hajj Educational Website • Kaaba photography sourced from Wikimedia Commons • Always confirm personal travel logistics or complex fiqh questions with a qualified scholar.
+      </footer>
+
+      <PdfAndEmailModal
+        isOpen={exportModal.open}
+        initialMode={exportModal.mode}
+        onClose={() => setExportModal((prev) => ({ ...prev, open: false }))}
+        entryCity={entryCity}
+        hajjType={hajjType}
+        genderView={genderView}
+        showMadhabNotes={showMadhabNotes}
+      />
+    </div>
+  );
+}
+
+export default App;

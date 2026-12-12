@@ -1,0 +1,135 @@
+# System Architecture & Design Document: Manasik al-Hajj
+
+**Project:** `hajj-demonstration`  
+**Version:** 1.0.0  
+**Tech Stack:** React 19 + TypeScript 5.7 + Vite 6 + Leaflet 1.9 + jsPDF 4.2 + html2canvas 1.4 + Lucide React  
+
+---
+
+## 1. High-Level Architecture
+
+**Manasik al-Hajj** is built as a single-page React + TypeScript web application bundled by Vite into static HTML/CSS/JS assets (`dist/`). All curriculum data, schematic SVG simulators, geographic map markers, PDF generation, and email composition run entirely client-side inside the browser.
+
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│                          App.tsx (Root Shell)                           │
+│  State: mainTab, entryCity, hajjType, genderView, showMadhabNotes,      │
+│         stepIndex, completedSteps, exportModal                          │
+├─────────────────┬───────────────────────────────────────────────────────┤
+│  Home Tab       │  Interactive Tool Pages (with Config Bar)             │
+│  LandingPage    │  ├── Simulator (9 Stages + Contextual Visualizers)    │
+│  - Kaaba Hero   │  ├── RealHajjMap (Leaflet GPS Map + 15 Places)        │
+│    (masked edge)│  ├── MadinahVsJeddahCompare (Map + 7-row Table)       │
+│  - What Is Hajj │  ├── CalendarAndNusukView (Hijri + 3 Nusuk Matrices)  │
+│  - Why Important│  └── DuaTreasuryView (18 Searchable DuaCards)         │
+├─────────────────┴───────────────────────────────────────────────────────┤
+│                    PdfAndEmailModal + hajjPdfGenerator                  │
+│  Off-screen A4 HTML → html2canvas (2x) → jsPDF (10 pages) → Blob/Share  │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 2. Directory & File Structure
+
+| Path | Responsibility |
+| :--- | :--- |
+| `index.html` | Loads Google Fonts (`Amiri`, `Cormorant Garamond`, `Plus Jakarta Sans`) and mounts `#root`. |
+| `public/images/kaaba-hero.jpg` | High-resolution Kaaba photograph rendered with radial transparency masking on the Landing Page. |
+| `src/main.tsx` | React 19 `createRoot` entry point importing `src/index.css` and `App`. |
+| `src/index.css` | Design system CSS variables, `.sacred-pattern`, `.kaaba-transparent-edge`, `.card`, `.pill-btn`, pulse animation, and `@media print`. |
+| `src/data/hajjData.ts` | Authoritative structured curriculum: `DUAS` (18 items), `MIQAT_POINTS` (5), `HAJJ_STEPS` (9), `CALENDAR_MATRIX` (7 rows), and domain types. |
+| `src/App.tsx` | Sticky website header navigation, global pilgrim configuration bar, stage timeline strip, contextual visualizer router, and modal orchestration. |
+| `src/components/LandingPage.tsx` | Editorial Home page with transparent-edge Kaaba hero, "What Is Hajj?", "Why Is Hajj So Important?", stage cards, and toolkit CTA. |
+| `src/components/MiqatMapVisualizer.tsx` | Interactive Hijaz SVG map comparing Madinah (`MED`) vs. Jeddah (`JED`) arrival and selectable flight corridors. |
+| `src/components/IhramPostureGuide.tsx` | SVG diagrams for Men’s Ihram (normal vs. *Idtiba‘*) and Women’s Ihram + *Mahzurat* vs. permitted checklist. |
+| `src/components/TawafSaiSimulator.tsx` | Interactive 7-circuit Kaaba Tawaf animator and 7-lap Safa/Marwah Sa‘i track simulator. |
+| `src/components/MashairMapSimulator.tsx` | Dynamic SVG route schematic across Makkah, Jamarat, Mina, Wadi Muhassir, Muzdalifah, Wadi Uranah, and Arafah. |
+| `src/components/JamaratSimulator.tsx` | Interactive pebble-throwing counter for 10th Dhul Hijjah (Aqabah only) and 11th–13th (*Sughra → Wusta → Kubra*) with 49/70 pebble toggle. |
+| `src/components/RealHajjMap.tsx` | Leaflet interactive GPS map with 15 locations, 3 tile layers, 4 zoom presets, Miqat polygon, and Mashair/entry route polylines. |
+| `src/components/DuaCard.tsx` | Reusable Arabic/transliteration/translation du‘a card with clipboard copy and Web Speech API (`ar-SA`) playback. |
+| `src/components/MadinahVsJeddahCompare.tsx` | Combined Miqat visualizer and 7-aspect comparison table for Madinah vs. Jeddah entry routes. |
+| `src/components/CalendarAndNusukView.tsx` | Hijri day-by-day blueprint table + *Tamattu‘ / Qiran / Ifrad* comparison matrix. |
+| `src/components/DuaTreasuryView.tsx` | Category-filterable and keyword-searchable directory of all 18 du‘as. |
+| `src/utils/hajjPdfGenerator.ts` | Client-side 10-page A4 PDF builder (`generateHajjPdf`) and plain-text email formatter (`buildPlainTextEmailGuide`). |
+| `src/components/PdfAndEmailModal.tsx` | Dual-tab export modal for PDF download/share/print and email composition (Gmail Web, `mailto:`, native share, copy). |
+
+---
+
+## 3. Data Model & State Architecture
+
+### 3.1 Core Domain Types (`src/data/hajjData.ts`)
+- `EntryCity`: `'madinah' | 'jeddah'`
+- `HajjType`: `'tamattu' | 'qiran' | 'ifrad'`
+- `GenderView`: `'both' | 'men' | 'women'`
+- `VisualMode`: `'departure' | 'miqat-map' | 'tawaf-sai' | 'mashair-mina' | 'arafah-wuquf' | 'muzdalifah' | 'day10-nahr' | 'jamarat-tashriq' | 'farewell'`
+- `HajjStep`: Encapsulates `hijriDate`, `arabicDayName`, `location`, `visualMode`, `ihramState`, `prayerRule`, `entryOverrides` (optional `madinah` / `jeddah` blocks), `nusukOverrides` (optional `tamattu` / `qiran` / `ifrad` blocks), `actions`, `movements`, `menSpecific`, `womenSpecific`, `duaIds`, `madhabNotes`, and `commonMistakes`.
+- `DuaItem`: Encapsulates `title`, `occasion`, `arabic` (with *tashkeel*), `transliteration`, `translation`, `howToRecite`, and `category`.
+
+### 3.2 Dynamic State Flow (`src/App.tsx`)
+All configuration state (`entryCity`, `hajjType`, `genderView`, `showMadhabNotes`) lives in `App.tsx` and flows down as props:
+- Changing `entryCity` updates `LandingPage` flight shortcuts, Stage 1 carry-on rules, Stage 2 & Stage 9 `entryOverrides`, `MiqatMapVisualizer`, `RealHajjMap` entry polylines, `MadinahVsJeddahCompare`, and the generated PDF/Email content.
+- Changing `hajjType` updates Stage 2–4 & Stage 7 `nusukOverrides`, filters Stage 2 Niyyah du‘as to show the active *Nusuk* intention, highlights the active column in `CalendarAndNusukView`, and updates PDF/Email outputs.
+
+---
+
+## 4. Visual & Sacred Design System (`src/index.css`)
+
+### 4.1 Palette Tokens
+| Token | Hex | Usage |
+| :--- | :--- | :--- |
+| `--bg-parchment` | `#faf7f0` | Primary warm limestone/parchment page canvas |
+| `--bg-sand` | `#f3ede0` | Secondary surface panels, timeline track, and table stripes |
+| `--bg-emerald-deep` | `#0b3b2e` | Hero backdrop, sticky navbar, active pills, primary headings |
+| `--bg-emerald` | `#115341` | Secondary accents and links |
+| `--gold` / `--gold-bright` | `#b88b3a` / `#d4a853` | Sacred border highlights, badges, and primary action buttons |
+| `--obsidian` | `#181a18` | Kaaba representation and high-contrast Arabic text |
+| `--danger` | `#9e2a2b` | Jeddah Miqat warning, Wadi Uranah boundary, common mistakes |
+
+### 4.2 Transparent-Edge Kaaba Hero Masking
+To integrate `/images/kaaba-hero.jpg` organically onto the `.sacred-pattern` deep emerald hero without a hard rectangular frame, `.kaaba-transparent-edge` applies a `circle closest-side` CSS alpha mask:
+```css
+mask-image: radial-gradient(
+  circle closest-side at 50% 50%,
+  rgba(0, 0, 0, 1) 46%,
+  rgba(0, 0, 0, 0.72) 68%,
+  rgba(0, 0, 0, 0.22) 86%,
+  rgba(0, 0, 0, 0) 99%
+);
+```
+Because `closest-side` guarantees the gradient reaches `0` opacity strictly inside the square image boundaries, all four borders dissolve cleanly over a subtle blurred golden halo.
+
+---
+
+## 5. Interactive Simulators & Geographic Map
+
+### 5.1 Schematic SVG Simulators
+- **Tawaf Simulator (`TawafSaiSimulator.tsx`):** Computes pilgrim `(px, py)` coordinates via polar parametric steps (`angleDeg` decrementing counter-clockwise from `45°` at Hajar al-Aswad). Evaluates angular quadrants to surface real-time cues (Green Line Takbir, Hatim warning, Rukn al-Yamani du‘a, *Raml* pace in rounds 1–3 vs. normal pace in rounds 4–7).
+- **Sa‘i Simulator (`TawafSaiSimulator.tsx`):** Reverses traversal direction between odd laps (`Safa → Marwah`) and even laps (`Marwah → Safa`), highlighting the `26%–52%` Green Lights jogging zone.
+- **Jamarat Simulator (`JamaratSimulator.tsx`):** Locks `sughra` and `wusta` in `dayMode="day10"` so only `kubra` (Aqabah) is active; unlocks strict sequential order in `dayMode="tashriq"` with Qiblah du‘a guidance after Small and Middle pillars only.
+
+### 5.2 Actual Geographic Map (`RealHajjMap.tsx`)
+- Uses **Leaflet** (`L.map`, `L.circleMarker`, `L.polyline`, `L.polygon`) mounted on a `useRef` container with cleanup on unmount.
+- Coordinates cover 15 real sites (`HAJJ_GEO_PLACES`) across Makkah (`21.4225, 39.8262`), Mina (`21.4133, 39.8933`), Jamarat (`21.4209, 39.8732`), Muzdalifah (`21.3917, 39.9275`), Arafah (`21.3549, 39.9841`), Jeddah Airport (`21.6796, 39.1565`), Madinah Airport (`24.5534, 39.7051`), Masjid an-Nabawi (`24.4672, 39.6112`), and the 5 Miqats.
+- Supports dynamic switching between **OpenStreetMap**, **Esri World Imagery (Satellite)**, and **CARTO Light** tile servers, plus `map.flyTo` region presets.
+
+---
+
+## 6. On-Demand PDF & Email Pipeline
+
+### 6.1 Client-Side 10-Page PDF Architecture (`src/utils/hajjPdfGenerator.ts`)
+Standard `jsPDF` built-in fonts cannot shape Arabic RTL ligatures or vowel diacritics (*tashkeel*). To achieve exact Arabic typography and predictable pagination:
+1. `generateHajjPdf` constructs 10 discrete A4-proportioned (`794px` wide) HTML page templates off-screen (Page 1: Cover + route warning + Hijri blueprint table; Pages 2–10: one dedicated page per `HAJJ_STEPS` stage).
+2. Each page node is rasterized sequentially at `scale: 2` using `html2canvas` with loaded web fonts (`Amiri`, `Cormorant Garamond`, `Plus Jakarta Sans`).
+3. Each resulting JPEG image is placed onto a `210mm × 297mm` A4 `jsPDF` page, reporting progress (`onProgress`) back to `PdfAndEmailModal`, and returning `{ blob, filename }`.
+
+### 6.2 Direct Email & Share Flow (`src/components/PdfAndEmailModal.tsx`)
+- **Gmail Web & Default Mail App:** `buildPlainTextEmailGuide` formats the user’s chosen route, *Nusuk*, all 9 steps, and optional du‘as into URL-encoded subject/body parameters for `https://mail.google.com/mail/?view=cm&fs=1...` and `mailto:...`, optionally auto-downloading the generated PDF beforehand so the user can attach it immediately.
+- **Native File Share:** Wraps the PDF `Blob` into a `File` object and invokes `navigator.share({ files: [file] })` on browsers supporting `navigator.canShare`.
+
+---
+
+## 7. Build & Verification
+
+- **Type Checking & Production Bundling:** `npm run build` executes `tsc -b && vite build`, emitting static assets into `dist/`.
+- **Local Preview:** `npm run preview -- --port 4173 --host 127.0.0.1` serves the production bundle locally for inspection.
