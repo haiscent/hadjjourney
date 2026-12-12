@@ -15,7 +15,7 @@ Many Hajj guides are either dense text manuals or fragmented checklists that fai
 - A welcoming editorial **Landing Page** explaining what Hajj is and why it is spiritually foundational.
 - A **9-stage Step-by-Step Simulator** with interactive SVG movement diagrams (Ihram, Tawaf, Sa‘i, Mashair, Jamarat).
 - An **Actual Geographic GPS Map** (Leaflet) of Makkah, the Mashair, Madinah, airports, and all 5 Miqat boundaries.
-- A **10-page On-Demand PDF Generator** and **Direct Email / Share** workflow tailored to the user’s selected route and *Nusuk*.
+- A **10-page On-Demand PDF Generator** tailored to the user’s selected route and *Nusuk*, plus a **Contact Form** routing inquiries to `admin@hadjjourney.com`.
 
 ---
 
@@ -26,7 +26,7 @@ Many Hajj guides are either dense text manuals or fragmented checklists that fai
 | **First-Time International Pilgrim** | Understand every action, prayer rule, posture, and du‘a from home departure to return. | Clarifies the in-flight Miqat requirement when flying into Jeddah vs. land Miqat when landing in Madinah. |
 | **Pilgrim Selecting a Hajj Type** | Compare *Tamattu‘*, *Qiran*, and *Ifrad* cleanly without losing track of Ihram state. | Dynamic *Nusuk* switcher updates Niyyah, arrival Tawaf/Sa‘i, 8th Dhul Hijjah re-Ihram, and 10th Dhul Hijjah Hady/Sa‘i rules. |
 | **Male & Female Pilgrims** | Know gender-specific rulings (e.g., *Idtiba‘*, *Raml*, *Niqab*/gloves, *Halq* vs. *Taqsir*, menstruation exemptions). | Dedicated **Men & Women / Men / Women** filter and side-by-side guidance cards on every stage. |
-| **Hajj Teachers & Group Leaders** | Share a printable, tailored guide or walk students visually through Kaaba circuits and Jamarat order. | Animated Tawaf/Sa‘i/Jamarat simulators, 10-page custom PDF export, and one-click email sharing. |
+| **Hajj Teachers & Group Leaders** | Share a printable, tailored guide or walk students visually through Kaaba circuits and Jamarat order. | Animated Tawaf/Sa‘i/Jamarat simulators, 10-page custom PDF export, and Contact inquiry support. |
 
 ---
 
@@ -36,7 +36,7 @@ Many Hajj guides are either dense text manuals or fragmented checklists that fai
 - **FR-1.1 Hero Showcase:** Display Qur’an 3:97 in Arabic and English, editorial introduction, primary CTAs (*Start Step-by-Step Simulator*, *Actual Geographic Map*, *Complete PDF*), quick *Landing in Madinah / Jeddah* flight shortcuts, and a high-resolution Kaaba photograph (`public/images/kaaba-hero.jpg`) with soft transparent feathered edges blending seamlessly into the hero canvas.
 - **FR-1.2 "What Is Hajj?" Education:** Explain the Fifth Pillar of Islam, *Istita‘ah* (physical/financial ability), the appointed dates of **8th–13th Dhul Hijjah**, and the Prophetic lineage.
 - **FR-1.3 "Why Is Hajj So Important?" Section:** Present four thematic cards with authentic Qur’anic and Hadith references (*Complete Spiritual Rebirth*, *Radical Equality & Global Unity*, *Rehearsal for the Hereafter*, *Living Legacy of Ibrahim, Hajar & Isma‘il*).
-- **FR-1.4 Stage Jump Cards & Toolkit CTA:** Six summary cards linking directly into corresponding stages of the Simulator, plus quick triggers for the PDF modal, Email modal, and Du‘a Treasury.
+- **FR-1.4 Stage Jump Cards & Toolkit CTA:** Six summary cards linking directly into corresponding stages of the Simulator, plus quick triggers for the PDF modal, Contact form, and Du‘a Treasury.
 
 ### 3.2 Global Pilgrim Configuration Controls
 Persistent controls on all interactive pages dynamically filter and adapt the curriculum:
@@ -71,10 +71,10 @@ Must cover every stage sequentially with Hijri dates, Arabic day names, Ihram st
 - **FR-5.2 Hijri Calendar & 3 Nusuk Matrix:** Complete Hijri timeline table + *Tamattu‘* vs. *Qiran* vs. *Ifrad* comparison matrix.
 - **FR-5.3 Du‘a & Dhikr Treasury:** 18 authentic du‘as filterable by 7 categories and keyword search, each with full Arabic script (with *tashkeel*), phonetic transliteration, English translation, recitation etiquette, copy-to-clipboard, and browser Arabic TTS playback (`speechSynthesis`).
 
-### 3.6 On-Demand PDF Export & Direct Email (`PdfAndEmailModal`)
+### 3.6 On-Demand PDF Export & Contact Form (`PdfExportModal`, `ContactFormView`)
 - **FR-6.1 Dynamic 10-Page PDF Generation:** Client-side generation of `hadjjourney-<entryCity>-<hajjType>.pdf` containing a cover page (selected route, Nusuk, Hijri matrix) plus 1 dedicated A4 page per stage, preserving Arabic script and layout without mid-card page splits.
-- **FR-6.2 Print View:** Clean `@media print` stylesheet for browser native printing/PDF saving.
-- **FR-6.3 Direct Email & Share Options:** Recipient email input, editable subject, toggles to include du‘as in body and auto-download the PDF, plus actions for **Email via Gmail** (Gmail Web compose), **Open in Mail App** (`mailto:`), **Share PDF Attachment** (`navigator.share` with `File` where supported), and **Copy Full Guide Text**.
+- **FR-6.2 Print View & File Share:** Clean `@media print` stylesheet for browser native printing/PDF saving plus native `navigator.share` file sharing where supported.
+- **FR-6.3 Direct Contact Form (`admin@hadjjourney.com`):** Contact tab and Landing Page CTA allowing visitors to submit inquiries (Name, Email, Topic, Arrival Route/Nusuk context, Message) directly to `admin@hadjjourney.com` via FormSubmit (`VITE_CONTACT_ENDPOINT` overridable).
 
 ---
 

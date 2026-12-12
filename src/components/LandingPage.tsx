@@ -19,8 +19,8 @@ import { EntryCity } from '../data/hajjData';
 interface LandingPageProps {
   entryCity: EntryCity;
   onChangeEntryCity: (city: EntryCity) => void;
-  onNavigateTab: (tab: 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas', stepIdx?: number) => void;
-  onOpenModal: (mode: 'pdf' | 'email') => void;
+  onNavigateTab: (tab: 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'contact', stepIdx?: number) => void;
+  onOpenPdf: () => void;
 }
 
 const IMPORTANCE_PILLARS = [
@@ -97,7 +97,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   entryCity,
   onChangeEntryCity,
   onNavigateTab,
-  onOpenModal,
+  onOpenPdf,
 }) => {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
@@ -198,7 +198,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 type="button"
                 className="pill-btn"
                 style={{ background: 'rgba(255,255,255,0.95)', color: '#0b3b2e', padding: '11px 18px', fontSize: '0.9rem' }}
-                onClick={() => onOpenModal('pdf')}
+                onClick={onOpenPdf}
               >
                 <FileDown size={16} /> Complete PDF
               </button>
@@ -469,7 +469,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               Take the Step-by-Step Guide With You
             </h2>
             <p style={{ margin: 0, fontSize: '0.92rem', color: 'rgba(255,255,255,0.86)' }}>
-              Explore the interactive Hijaz &amp; Mashair GPS map, review all 18 authentic Arabic du‘as with transliteration, download a formatted 10-page PDF, or email the full guide directly to yourself.
+              Explore the interactive Hijaz &amp; Mashair GPS map, review all 18 authentic Arabic du‘as with transliteration, download a formatted 10-page PDF, or contact our team directly.
             </p>
           </div>
 
@@ -477,7 +477,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               type="button"
               className="pill-btn active-gold"
-              onClick={() => onOpenModal('pdf')}
+              onClick={onOpenPdf}
             >
               <FileDown size={15} /> Download 10-Page PDF
             </button>
@@ -485,9 +485,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               type="button"
               className="pill-btn"
               style={{ background: '#fff', color: '#0b3b2e' }}
-              onClick={() => onOpenModal('email')}
+              onClick={() => onNavigateTab('contact')}
             >
-              <Mail size={15} /> Email Guide to Me
+              <Mail size={15} /> Contact Us
             </button>
             <button
               type="button"

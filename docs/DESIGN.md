@@ -8,22 +8,23 @@
 
 ## 1. High-Level Architecture
 
-**hadjjourney.com** is built as a single-page React + TypeScript web application bundled by Vite into static HTML/CSS/JS assets (`dist/`) and configured for Replit Static Deployment. All curriculum data, schematic SVG simulators, geographic map markers, PDF generation, and email composition run entirely client-side inside the browser.
+**hadjjourney.com** is built as a single-page React + TypeScript web application bundled by Vite into static HTML/CSS/JS assets (`dist/`) and configured for Replit Static Deployment. All curriculum data, schematic SVG simulators, geographic map markers, and PDF generation run client-side inside the browser, with a Contact Form posting inquiries to `admin@hadjjourney.com`.
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                          App.tsx (Root Shell)                           │
 │  State: mainTab, entryCity, hajjType, genderView, showMadhabNotes,      │
-│         stepIndex, completedSteps, exportModal                          │
+│         stepIndex, completedSteps, pdfModalOpen                         │
 ├─────────────────┬───────────────────────────────────────────────────────┤
 │  Home Tab       │  Interactive Tool Pages (with Config Bar)             │
 │  LandingPage    │  ├── Simulator (9 Stages + Contextual Visualizers)    │
 │  - Kaaba Hero   │  ├── RealHajjMap (Leaflet GPS Map + 15 Places)        │
 │    (masked edge)│  ├── MadinahVsJeddahCompare (Map + 7-row Table)       │
 │  - What Is Hajj │  ├── CalendarAndNusukView (Hijri + 3 Nusuk Matrices)  │
-│  - Why Important│  └── DuaTreasuryView (18 Searchable DuaCards)         │
+│  - Why Important│  ├── DuaTreasuryView (18 Searchable DuaCards)         │
+│                 │  └── ContactFormView (Inquiries → admin@hadjjourney)  │
 ├─────────────────┴───────────────────────────────────────────────────────┤
-│                    PdfAndEmailModal + hajjPdfGenerator                  │
+│                     PdfExportModal + hajjPdfGenerator                   │
 │  Off-screen A4 HTML → html2canvas (2x) → jsPDF (10 pages) → Blob/Share  │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
@@ -53,8 +54,9 @@
 | `src/components/MadinahVsJeddahCompare.tsx` | Combined Miqat visualizer and 7-aspect comparison table for Madinah vs. Jeddah entry routes. |
 | `src/components/CalendarAndNusukView.tsx` | Hijri day-by-day blueprint table + *Tamattu‘ / Qiran / Ifrad* comparison matrix. |
 | `src/components/DuaTreasuryView.tsx` | Category-filterable and keyword-searchable directory of all 18 du‘as. |
-| `src/utils/hajjPdfGenerator.ts` | Client-side 10-page A4 PDF builder (`generateHajjPdf`) and plain-text email formatter (`buildPlainTextEmailGuide`). |
-| `src/components/PdfAndEmailModal.tsx` | Dual-tab export modal for PDF download/share/print and email composition (Gmail Web, `mailto:`, native share, copy). |
+| `src/utils/hajjPdfGenerator.ts` | Client-side 10-page A4 PDF builder (`generateHajjPdf`). |
+| `src/components/PdfExportModal.tsx` | Printable PDF export modal (Download PDF, native Share, Print). |
+| `src/components/ContactFormView.tsx` | Contact form routing inquiries to `admin@hadjjourney.com` via FormSubmit (or `VITE_CONTACT_ENDPOINT`). |
 
 ---
 
@@ -70,8 +72,8 @@
 
 ### 3.2 Dynamic State Flow (`src/App.tsx`)
 All configuration state (`entryCity`, `hajjType`, `genderView`, `showMadhabNotes`) lives in `App.tsx` and flows down as props:
-- Changing `entryCity` updates `LandingPage` flight shortcuts, Stage 1 carry-on rules, Stage 2 & Stage 9 `entryOverrides`, `MiqatMapVisualizer`, `RealHajjMap` entry polylines, `MadinahVsJeddahCompare`, and the generated PDF/Email content.
-- Changing `hajjType` updates Stage 2–4 & Stage 7 `nusukOverrides`, filters Stage 2 Niyyah du‘as to show the active *Nusuk* intention, highlights the active column in `CalendarAndNusukView`, and updates PDF/Email outputs.
+- Changing `entryCity` updates `LandingPage` flight shortcuts, Stage 1 carry-on rules, Stage 2 & Stage 9 `entryOverrides`, `MiqatMapVisualizer`, `RealHajjMap` entry polylines, `MadinahVsJeddahCompare`, `ContactFormView` context, and the generated PDF content.
+- Changing `hajjType` updates Stage 2–4 & Stage 7 `nusukOverrides`, filters Stage 2 Niyyah du‘as to show the active *Nusuk* intention, highlights the active column in `CalendarAndNusukView`, and updates `ContactFormView` context and PDF outputs.
 
 ---
 
@@ -117,17 +119,17 @@ Because `closest-side` guarantees the gradient reaches `0` opacity strictly insi
 
 ---
 
-## 6. On-Demand PDF & Email Pipeline
+## 6. On-Demand PDF & Contact Delivery
 
 ### 6.1 Client-Side 10-Page PDF Architecture (`src/utils/hajjPdfGenerator.ts`)
 Standard `jsPDF` built-in fonts cannot shape Arabic RTL ligatures or vowel diacritics (*tashkeel*). To achieve exact Arabic typography and predictable pagination:
 1. `generateHajjPdf` constructs 10 discrete A4-proportioned (`794px` wide) HTML page templates off-screen (Page 1: Cover + route warning + Hijri blueprint table; Pages 2–10: one dedicated page per `HAJJ_STEPS` stage).
 2. Each page node is rasterized sequentially at `scale: 2` using `html2canvas` with loaded web fonts (`Amiri`, `Cormorant Garamond`, `Plus Jakarta Sans`).
-3. Each resulting JPEG image is placed onto a `210mm × 297mm` A4 `jsPDF` page, reporting progress (`onProgress`) back to `PdfAndEmailModal`, and returning `{ blob, filename }`.
+3. Each resulting JPEG image is placed onto a `210mm × 297mm` A4 `jsPDF` page, reporting progress (`onProgress`) back to `PdfExportModal`, and returning `{ blob, filename }`.
 
-### 6.2 Direct Email & Share Flow (`src/components/PdfAndEmailModal.tsx`)
-- **Gmail Web & Default Mail App:** `buildPlainTextEmailGuide` formats the user’s chosen route, *Nusuk*, all 9 steps, and optional du‘as into URL-encoded subject/body parameters for `https://mail.google.com/mail/?view=cm&fs=1...` and `mailto:...`, optionally auto-downloading the generated PDF beforehand so the user can attach it immediately.
-- **Native File Share:** Wraps the PDF `Blob` into a `File` object and invokes `navigator.share({ files: [file] })` on browsers supporting `navigator.canShare`.
+### 6.2 Contact Form Delivery (`src/components/ContactFormView.tsx`)
+- Posts JSON payloads (`name`, `email`, `topic`, `arrival_route`, `hajj_type`, `message`) to `VITE_CONTACT_ENDPOINT` or default `https://formsubmit.co/ajax/admin@hadjjourney.com` so static Replit deployments deliver inquiries to `admin@hadjjourney.com` without requiring a custom backend.
+- Includes validation, loading state, success confirmation, and clipboard fallback if offline.
 
 ---
 

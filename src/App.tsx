@@ -40,10 +40,11 @@ import { MadinahVsJeddahCompare } from './components/MadinahVsJeddahCompare';
 import { CalendarAndNusukView } from './components/CalendarAndNusukView';
 import { DuaTreasuryView } from './components/DuaTreasuryView';
 import { RealHajjMap } from './components/RealHajjMap';
-import { PdfAndEmailModal } from './components/PdfAndEmailModal';
+import { PdfExportModal } from './components/PdfExportModal';
 import { LandingPage } from './components/LandingPage';
+import { ContactFormView } from './components/ContactFormView';
 
-type MainTab = 'home' | 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas';
+type MainTab = 'home' | 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'contact';
 
 export function App() {
   const [mainTab, setMainTab] = useState<MainTab>('home');
@@ -53,10 +54,7 @@ export function App() {
   const [showMadhabNotes, setShowMadhabNotes] = useState<boolean>(true);
   const [stepIndex, setStepIndex] = useState<number>(0);
   const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({});
-  const [exportModal, setExportModal] = useState<{ open: boolean; mode: 'pdf' | 'email' }>({
-    open: false,
-    mode: 'pdf',
-  });
+  const [pdfModalOpen, setPdfModalOpen] = useState<boolean>(false);
 
   const currentStep = HAJJ_STEPS[stepIndex];
 
@@ -215,25 +213,25 @@ export function App() {
             >
               <BookOpen size={14} /> Du‘as ({Object.keys(DUAS).length})
             </button>
+            <button
+              type="button"
+              className={`pill-btn ${mainTab === 'contact' ? 'active-gold' : ''}`}
+              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              onClick={() => setMainTab('contact')}
+            >
+              <Mail size={14} /> Contact
+            </button>
           </nav>
 
-          {/* Export / Email Actions */}
+          {/* PDF Export Action */}
           <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
             <button
               type="button"
               className="pill-btn active-gold"
               style={{ padding: '6px 12px', fontSize: '0.8rem' }}
-              onClick={() => setExportModal({ open: true, mode: 'pdf' })}
+              onClick={() => setPdfModalOpen(true)}
             >
-              <FileDown size={14} /> PDF
-            </button>
-            <button
-              type="button"
-              className="pill-btn"
-              style={{ padding: '6px 12px', fontSize: '0.8rem', background: '#fff', color: '#0b3b2e' }}
-              onClick={() => setExportModal({ open: true, mode: 'email' })}
-            >
-              <Mail size={14} /> Email
+              <FileDown size={14} /> Step-by-Step PDF
             </button>
           </div>
         </div>
@@ -245,7 +243,7 @@ export function App() {
           entryCity={entryCity}
           onChangeEntryCity={setEntryCity}
           onNavigateTab={handleNavigate}
-          onOpenModal={(mode) => setExportModal({ open: true, mode })}
+          onOpenPdf={() => setPdfModalOpen(true)}
         />
       )}
 
@@ -699,17 +697,27 @@ export function App() {
         )}
 
         {mainTab === 'duas' && <DuaTreasuryView />}
+
+        {mainTab === 'contact' && (
+          <ContactFormView entryCity={entryCity} hajjType={hajjType} />
+        )}
       </main>
       )}
 
       <footer style={{ borderTop: '1px solid var(--border)', background: 'var(--bg-sand)', padding: '18px 20px', textAlign: 'center', fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-        hadjjourney.com — Complete Hajj Educational Website • Kaaba photography sourced from Wikimedia Commons • Always confirm personal travel logistics or complex fiqh questions with a qualified scholar.
+        hadjjourney.com — Complete Hajj Educational Website • Kaaba photography sourced from Wikimedia Commons •{' '}
+        <button
+          type="button"
+          onClick={() => handleNavigate('contact')}
+          style={{ background: 'none', border: 'none', color: 'var(--bg-emerald-deep)', fontWeight: 700, textDecoration: 'underline', cursor: 'pointer', padding: 0, fontSize: 'inherit' }}
+        >
+          Contact admin@hadjjourney.com
+        </button>
       </footer>
 
-      <PdfAndEmailModal
-        isOpen={exportModal.open}
-        initialMode={exportModal.mode}
-        onClose={() => setExportModal((prev) => ({ ...prev, open: false }))}
+      <PdfExportModal
+        isOpen={pdfModalOpen}
+        onClose={() => setPdfModalOpen(false)}
         entryCity={entryCity}
         hajjType={hajjType}
         genderView={genderView}

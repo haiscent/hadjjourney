@@ -1,6 +1,6 @@
 # hadjjourney.com — Complete Interactive Hajj Guide
 
-An interactive educational web application demonstrating how Hajj is performed step by step—from departing your home country through every Hijri day of Hajj—complete with Madinah vs. Jeddah Miqat routing, interactive Kaaba/Sa‘i/Mashair/Jamarat simulators, an actual Leaflet GPS map, 18 Arabic du‘as with transliteration, an on-demand 10-page PDF generator, and direct email sharing.
+An interactive educational web application demonstrating how Hajj is performed step by step—from departing your home country through every Hijri day of Hajj—complete with Madinah vs. Jeddah Miqat routing, interactive Kaaba/Sa‘i/Mashair/Jamarat simulators, an actual Leaflet GPS map, 18 Arabic du‘as with transliteration, an on-demand 10-page PDF generator, and a contact form routed to `admin@hadjjourney.com`.
 
 ## Local Development
 
@@ -27,10 +27,10 @@ This repository includes `.replit` and `vite.config.ts` pre-configured for Repli
    - Select **Static** deployment (configured automatically by `.replit`):
      - **Build command:** `npm run build`
      - **Public directory:** `dist`
-4. **Connect Custom Domain (`hadjjourney.com`):**
+4. **Connect Custom Domain (`hadjjourney.com`) & Contact Form:**
    - In Replit **Deployments → Settings → Custom Domains**, add `hadjjourney.com` (and optionally `www.hadjjourney.com`).
    - Copy the DNS records Replit gives you (`A` record and `TXT` verification record, plus `CNAME` if adding `www`) into your domain registrar’s DNS panel.
-   - Once DNS propagates, Replit automatically provisions HTTPS/TLS for `https://hadjjourney.com`.
+   - Once live, submit one test message in the **Contact** page and click FormSubmit’s one-time activation link sent to `admin@hadjjourney.com` (or set `VITE_CONTACT_ENDPOINT` in Replit Secrets to use Formspree or a custom endpoint).
 
 ## Documentation
 
