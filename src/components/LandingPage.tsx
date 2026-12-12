@@ -197,7 +197,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 type="button"
                 className="pill-btn"
-                style={{ background: 'rgba(255,255,255,0.95)', color: '#0b3b2e', padding: '11px 18px', fontSize: '0.9rem' }}
+                style={{ background: 'rgba(255,255,255,0.95)', color: '#2a6f5e', padding: '11px 18px', fontSize: '0.9rem' }}
                 onClick={onOpenPdf}
               >
                 <FileDown size={16} /> Complete PDF
@@ -254,7 +254,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 width: '82%',
                 aspectRatio: '1 / 1',
                 borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(212,168,83,0.28) 0%, rgba(11,59,46,0) 70%)',
+                background: 'radial-gradient(circle, rgba(226,184,98,0.34) 0%, rgba(42,111,94,0) 70%)',
                 filter: 'blur(18px)',
                 pointerEvents: 'none',
               }}
@@ -484,7 +484,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               type="button"
               className="pill-btn"
-              style={{ background: '#fff', color: '#0b3b2e' }}
+              style={{ background: '#fff', color: '#2a6f5e' }}
               onClick={() => onNavigateTab('contact')}
             >
               <Mail size={15} /> Contact Us

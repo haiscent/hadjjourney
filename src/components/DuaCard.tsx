@@ -44,7 +44,7 @@ export const DuaCard: React.FC<DuaCardProps> = ({ dua, highlightBadge }) => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <span style={{ fontWeight: 800, fontSize: '0.96rem', color: 'var(--bg-emerald-deep)' }}>{dua.title}</span>
             {highlightBadge && (
-              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', background: 'var(--bg-emerald-soft)', color: '#0b3b2e' }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', background: 'var(--bg-emerald-soft)', color: '#2a6f5e' }}>
                 {highlightBadge}
               </span>
             )}
@@ -68,7 +68,7 @@ export const DuaCard: React.FC<DuaCardProps> = ({ dua, highlightBadge }) => {
             style={{ padding: '4px 10px', fontSize: '0.74rem' }}
             onClick={handleCopy}
           >
-            {copied ? <Check size={13} color="#0b3b2e" /> : <Copy size={13} />}
+            {copied ? <Check size={13} color="#2a6f5e" /> : <Copy size={13} />}
             {copied ? 'Copied' : 'Copy'}
           </button>
         </div>
@@ -90,7 +90,7 @@ export const DuaCard: React.FC<DuaCardProps> = ({ dua, highlightBadge }) => {
       </div>
 
       {/* Transliteration */}
-      <div style={{ fontSize: '0.88rem', color: '#274C3E', fontStyle: 'italic', fontWeight: 600 }}>
+      <div style={{ fontSize: '0.88rem', color: '#2e7260', fontStyle: 'italic', fontWeight: 600 }}>
         {dua.transliteration}
       </div>
 

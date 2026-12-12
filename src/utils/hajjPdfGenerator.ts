@@ -40,7 +40,7 @@ function buildCoverAndCalendarHtml(opts: PdfGenerationOptions): string {
   const matrixRows = CALENDAR_MATRIX.map(
     (r, idx) => `
       <tr style="background:${idx % 2 === 0 ? '#ffffff' : '#faf7f0'};border-bottom:1px solid #e3dbc8;">
-        <td style="padding:7px 8px;font-weight:700;color:#0b3b2e;">${escapeHtml(r.day)}</td>
+        <td style="padding:7px 8px;font-weight:700;color:#2a6f5e;">${escapeHtml(r.day)}</td>
         <td style="padding:7px 8px;"><strong>${escapeHtml(r.title)}</strong><br/><span style="color:#5a655f;font-size:10px;">${escapeHtml(r.location)}</span></td>
         <td style="padding:7px 8px;">${escapeHtml(r.ihram)}</td>
         <td style="padding:7px 8px;">${escapeHtml(r.prayers)}</td>
@@ -52,14 +52,14 @@ function buildCoverAndCalendarHtml(opts: PdfGenerationOptions): string {
   return `
     <div style="width:794px;min-height:1123px;padding:34px 38px;box-sizing:border-box;background:#ffffff;color:#1e2421;font-family:'Plus Jakarta Sans',sans-serif;display:flex;flex-direction:column;justify-content:space-between;">
       <div>
-        <div style="background:#0b3b2e;color:#fff;padding:24px 26px;border-radius:14px;border-bottom:4px solid #b88b3a;">
+        <div style="background:#2a6f5e;color:#fff;padding:24px 26px;border-radius:14px;border-bottom:4px solid #b88b3a;">
           <div style="font-family:'Amiri',serif;font-size:22px;color:#d4a853;direction:rtl;text-align:right;margin-bottom:4px;">
             بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • مَنَاسِكُ الْحَجِّ
           </div>
           <h1 style="margin:0 0 6px;font-size:26px;font-family:'Cormorant Garamond',Georgia,serif;">
             Complete Step-by-Step Hajj Demonstration Guide
           </h1>
-          <p style="margin:0;font-size:12.5px;color:#e7f1ed;">
+          <p style="margin:0;font-size:12.5px;color:#eaf4f0;">
             Tailored Pilgrimage Blueprint — From Departing Home Through Every Hijri Day of Hajj
           </p>
         </div>
@@ -67,16 +67,16 @@ function buildCoverAndCalendarHtml(opts: PdfGenerationOptions): string {
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
           <div style="background:#faf7f0;border:1px solid #e3dbc8;border-radius:10px;padding:12px 14px;">
             <div style="font-size:10px;font-weight:800;color:#b88b3a;text-transform:uppercase;">Selected Arrival Route</div>
-            <div style="font-size:13px;font-weight:700;color:#0b3b2e;margin-top:3px;">${escapeHtml(entryLabel)}</div>
+            <div style="font-size:13px;font-weight:700;color:#2a6f5e;margin-top:3px;">${escapeHtml(entryLabel)}</div>
           </div>
           <div style="background:#faf7f0;border:1px solid #e3dbc8;border-radius:10px;padding:12px 14px;">
             <div style="font-size:10px;font-weight:800;color:#b88b3a;text-transform:uppercase;">Selected Hajj Type (Nusuk)</div>
-            <div style="font-size:13px;font-weight:700;color:#0b3b2e;margin-top:3px;">${escapeHtml(nusukLabel)}</div>
+            <div style="font-size:13px;font-weight:700;color:#2a6f5e;margin-top:3px;">${escapeHtml(nusukLabel)}</div>
           </div>
         </div>
 
-        <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:${opts.entryCity === 'jeddah' ? '#fdf0ef' : '#e7f1ed'};border:1px solid ${opts.entryCity === 'jeddah' ? '#e7b5b5' : '#b7d8cb'};font-size:12px;">
-          <strong style="color:${opts.entryCity === 'jeddah' ? '#9e2a2b' : '#0b3b2e'};">
+        <div style="margin-top:16px;padding:12px 14px;border-radius:10px;background:${opts.entryCity === 'jeddah' ? '#fdf0ef' : '#eaf4f0'};border:1px solid ${opts.entryCity === 'jeddah' ? '#e7b5b5' : '#b7d8cb'};font-size:12px;">
+          <strong style="color:${opts.entryCity === 'jeddah' ? '#9e2a2b' : '#2a6f5e'};">
             ${opts.entryCity === 'jeddah' ? 'CRITICAL JEDDAH ARRIVAL RULE:' : 'MADINAH ARRIVAL ROUTE:'}
           </strong>
           ${
@@ -86,12 +86,12 @@ function buildCoverAndCalendarHtml(opts: PdfGenerationOptions): string {
           }
         </div>
 
-        <h2 style="margin:20px 0 8px;font-size:17px;color:#0b3b2e;font-family:'Cormorant Garamond',Georgia,serif;">
+        <h2 style="margin:20px 0 8px;font-size:17px;color:#2a6f5e;font-family:'Cormorant Garamond',Georgia,serif;">
           Hijri Day-by-Day Blueprint & Prayer Rules
         </h2>
         <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
           <thead>
-            <tr style="background:#0b3b2e;color:#fff;">
+            <tr style="background:#2a6f5e;color:#fff;">
               <th style="text-align:left;padding:7px 8px;">Arabic Day</th>
               <th style="text-align:left;padding:7px 8px;">Stage & Location</th>
               <th style="text-align:left;padding:7px 8px;">Ihram</th>
@@ -135,7 +135,7 @@ function buildStepPageHtml(stepIndex: number, opts: PdfGenerationOptions): strin
     .map(
       (m) => `
       <div style="background:#faf7f0;border:1px solid #e3dbc8;border-radius:8px;padding:7px 10px;margin-bottom:5px;">
-        <strong style="color:#0b3b2e;font-size:11px;">${escapeHtml(m.title)}</strong>
+        <strong style="color:#2a6f5e;font-size:11px;">${escapeHtml(m.title)}</strong>
         ${m.countOrDuration ? `<span style="font-size:10px;color:#8a621c;font-weight:700;"> (${escapeHtml(m.countOrDuration)})</span>` : ''}
         <div style="font-size:10.5px;margin-top:2px;">${escapeHtml(m.postureOrMotion)}</div>
       </div>`
@@ -146,11 +146,11 @@ function buildStepPageHtml(stepIndex: number, opts: PdfGenerationOptions): strin
     .map(
       (d) => `
       <div style="background:#fbf8f1;border:1px solid #e3dbc8;border-left:3px solid #b88b3a;border-radius:8px;padding:8px 10px;margin-bottom:6px;">
-        <div style="font-weight:700;font-size:11px;color:#0b3b2e;">${escapeHtml(d.title)}</div>
+        <div style="font-weight:700;font-size:11px;color:#2a6f5e;">${escapeHtml(d.title)}</div>
         <div style="font-family:'Amiri',serif;font-size:15px;direction:rtl;text-align:right;background:#f4ede0;padding:5px 8px;border-radius:6px;margin:4px 0;line-height:1.8;">
           ${escapeHtml(d.arabic)}
         </div>
-        <div style="font-size:10px;font-style:italic;color:#274c3e;font-weight:600;">${escapeHtml(d.transliteration)}</div>
+        <div style="font-size:10px;font-style:italic;color:#2e7260;font-weight:600;">${escapeHtml(d.transliteration)}</div>
         <div style="font-size:10px;color:#1e2421;margin-top:2px;">“${escapeHtml(d.translation)}”</div>
       </div>`
     )
@@ -167,7 +167,7 @@ function buildStepPageHtml(stepIndex: number, opts: PdfGenerationOptions): strin
   const madhabHtml =
     opts.includeMadhabNotes && step.madhabNotes.length > 0
       ? `<div style="margin-top:6px;padding:7px 10px;border-radius:8px;background:#f4f7f6;border:1px solid #d5e2dd;font-size:10px;">
-           <strong style="color:#0b3b2e;">Fiqh Note (${escapeHtml(step.madhabNotes[0].topic)}):</strong>
+           <strong style="color:#2a6f5e;">Fiqh Note (${escapeHtml(step.madhabNotes[0].topic)}):</strong>
            ${escapeHtml(step.madhabNotes[0].majority)}
          </div>`
       : '';
@@ -180,11 +180,11 @@ function buildStepPageHtml(stepIndex: number, opts: PdfGenerationOptions): strin
             <span style="background:#b88b3a;color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;">
               STAGE ${stepIndex + 1} • ${escapeHtml(step.hijriDate)}
             </span>
-            <h2 style="margin:4px 0 0;font-size:19px;color:#0b3b2e;font-family:'Cormorant Garamond',Georgia,serif;">
+            <h2 style="margin:4px 0 0;font-size:19px;color:#2a6f5e;font-family:'Cormorant Garamond',Georgia,serif;">
               ${escapeHtml(step.title)}
             </h2>
           </div>
-          <div style="font-family:'Amiri',serif;font-size:16px;color:#0b3b2e;direction:rtl;text-align:right;font-weight:700;">
+          <div style="font-family:'Amiri',serif;font-size:16px;color:#2a6f5e;direction:rtl;text-align:right;font-weight:700;">
             ${escapeHtml(step.arabicDayName)}
           </div>
         </div>
@@ -197,7 +197,7 @@ function buildStepPageHtml(stepIndex: number, opts: PdfGenerationOptions): strin
 
         ${
           entryOverride
-            ? `<div style="padding:8px 10px;border-radius:8px;background:${opts.entryCity === 'jeddah' && step.id === 'arrival-miqat' ? '#fdf0ef' : '#e7f1ed'};border:1px solid #c9d9d2;margin-bottom:8px;font-size:10.5px;">
+            ? `<div style="padding:8px 10px;border-radius:8px;background:${opts.entryCity === 'jeddah' && step.id === 'arrival-miqat' ? '#fdf0ef' : '#eaf4f0'};border:1px solid #c9d9d2;margin-bottom:8px;font-size:10.5px;">
                 <strong>${escapeHtml(entryOverride.headline)}</strong><br/>
                 ${escapeHtml(entryOverride.alert)}
               </div>`
@@ -214,14 +214,14 @@ function buildStepPageHtml(stepIndex: number, opts: PdfGenerationOptions): strin
 
         <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:14px;align-items:start;">
           <div>
-            <h3 style="margin:0 0 5px;font-size:12.5px;color:#0b3b2e;text-transform:uppercase;letter-spacing:0.04em;">
+            <h3 style="margin:0 0 5px;font-size:12.5px;color:#2a6f5e;text-transform:uppercase;letter-spacing:0.04em;">
               What to Do (Step-by-Step)
             </h3>
             <ol style="margin:0 0 10px;padding-left:16px;font-size:10.6px;line-height:1.45;">
               ${actionsHtml}
             </ol>
 
-            <h3 style="margin:0 0 5px;font-size:12.5px;color:#0b3b2e;text-transform:uppercase;letter-spacing:0.04em;">
+            <h3 style="margin:0 0 5px;font-size:12.5px;color:#2a6f5e;text-transform:uppercase;letter-spacing:0.04em;">
               Movements & Postures
             </h3>
             ${movementsHtml}
@@ -230,7 +230,7 @@ function buildStepPageHtml(stepIndex: number, opts: PdfGenerationOptions): strin
               ${
                 showMen
                   ? `<div style="background:#f4f7f6;border-radius:8px;padding:7px 9px;font-size:10px;">
-                      <strong style="color:#0b3b2e;">Men:</strong> ${escapeHtml(step.menSpecific[0] || '')}
+                      <strong style="color:#2a6f5e;">Men:</strong> ${escapeHtml(step.menSpecific[0] || '')}
                     </div>`
                   : ''
               }
@@ -246,7 +246,7 @@ function buildStepPageHtml(stepIndex: number, opts: PdfGenerationOptions): strin
           </div>
 
           <div>
-            <h3 style="margin:0 0 5px;font-size:12.5px;color:#0b3b2e;text-transform:uppercase;letter-spacing:0.04em;">
+            <h3 style="margin:0 0 5px;font-size:12.5px;color:#2a6f5e;text-transform:uppercase;letter-spacing:0.04em;">
               What to Recite & Du‘as
             </h3>
             ${duasHtml}

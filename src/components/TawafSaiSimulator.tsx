@@ -126,8 +126,8 @@ export const TawafSaiSimulator: React.FC<TawafSaiSimulatorProps> = ({ mode = 'ar
               <circle cx="190" cy="175" r="106" fill="none" stroke="#D4A853" strokeWidth="1.5" strokeDasharray="5 4" />
 
               {/* Green Starting Line from Hajar al-Aswad */}
-              <line x1="224" y1="209" x2="302" y2="287" stroke="#147D5B" strokeWidth="3.5" strokeDasharray="6 3" />
-              <text x="366" y="306" textAnchor="end" fill="#0B3B2E" fontSize="9.2" fontWeight="800">
+              <line x1="224" y1="209" x2="302" y2="287" stroke="#3A8774" strokeWidth="3.5" strokeDasharray="6 3" />
+              <text x="366" y="306" textAnchor="end" fill="#2A6F5E" fontSize="9.2" fontWeight="800">
                 GREEN START/END LINE
               </text>
 
@@ -169,19 +169,19 @@ export const TawafSaiSimulator: React.FC<TawafSaiSimulatorProps> = ({ mode = 'ar
               </text>
 
               {/* Multazam */}
-              <text x="235" y="168" fill="#0B3B2E" fontSize="8" fontWeight="700">
+              <text x="235" y="168" fill="#2A6F5E" fontSize="8" fontWeight="700">
                 Multazam
               </text>
 
               {/* Counter-clockwise direction arrows */}
-              <text x="190" y="52" textAnchor="middle" fill="#0B3B2E" fontSize="10" fontWeight="700">
+              <text x="190" y="52" textAnchor="middle" fill="#2A6F5E" fontSize="10" fontWeight="700">
                 ↺ Walk Counter-Clockwise (Kaaba on Left)
               </text>
 
               {/* Animated Pilgrim Dot */}
               <g transform={`translate(${px}, ${py})`}>
-                <circle r="13" fill="rgba(11, 59, 46, 0.2)" className="animate-pulse-ring" />
-                <circle r="8.5" fill={isRamlActive ? '#B88B3A' : '#0B3B2E'} stroke="#fff" strokeWidth="2.5" />
+                <circle r="13" fill="rgba(42, 111, 94, 0.2)" className="animate-pulse-ring" />
+                <circle r="8.5" fill={isRamlActive ? '#B88B3A' : '#2A6F5E'} stroke="#fff" strokeWidth="2.5" />
                 <text x="0" y="3.5" textAnchor="middle" fill="#fff" fontSize="8.5" fontWeight="800">
                   {round}
                 </text>
@@ -309,11 +309,11 @@ export const TawafSaiSimulator: React.FC<TawafSaiSimulatorProps> = ({ mode = 'ar
               <line x1="55" y1="120" x2="365" y2="120" stroke="#D4CBB6" strokeWidth="1.5" strokeDasharray="5 5" />
 
               {/* Green Lights Jogging Zone */}
-              <rect x="135" y="70" width="90" height="100" fill="rgba(20, 125, 91, 0.14)" stroke="#147D5B" strokeWidth="1.8" strokeDasharray="4 3" />
-              <text x="180" y="60" textAnchor="middle" fill="#147D5B" fontSize="9.5" fontWeight="800">
+              <rect x="135" y="70" width="90" height="100" fill="rgba(58, 135, 116, 0.14)" stroke="#3A8774" strokeWidth="1.8" strokeDasharray="4 3" />
+              <text x="180" y="60" textAnchor="middle" fill="#3A8774" fontSize="9.5" fontWeight="800">
                 GREEN LIGHTS ZONE
               </text>
-              <text x="180" y="185" textAnchor="middle" fill="#147D5B" fontSize="8.8" fontWeight="700">
+              <text x="180" y="185" textAnchor="middle" fill="#3A8774" fontSize="8.8" fontWeight="700">
                 Men jog briskly • Women walk
               </text>
 
@@ -326,7 +326,7 @@ export const TawafSaiSimulator: React.FC<TawafSaiSimulatorProps> = ({ mode = 'ar
 
               {/* Mount Marwah (Right) */}
               <g transform="translate(380, 120)">
-                <circle r="28" fill="#0B3B2E" stroke="#fff" strokeWidth="2.5" />
+                <circle r="28" fill="#2A6F5E" stroke="#fff" strokeWidth="2.5" />
                 <text x="0" y="-3" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="800">MARWAH</text>
                 <text x="0" y="9" textAnchor="middle" fill="#D4A853" fontSize="7.4">End (7)</text>
               </g>
@@ -341,7 +341,7 @@ export const TawafSaiSimulator: React.FC<TawafSaiSimulatorProps> = ({ mode = 'ar
 
               {/* Pilgrim Marker */}
               <g transform={`translate(${saiX}, ${saiY})`}>
-                <circle r="11" fill={inGreenLights ? '#147D5B' : '#0B3B2E'} stroke="#fff" strokeWidth="2.5" />
+                <circle r="11" fill={inGreenLights ? '#3A8774' : '#2A6F5E'} stroke="#fff" strokeWidth="2.5" />
                 <text x="0" y="3.5" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="800">
                   {saiLap}
                 </text>
@@ -406,7 +406,7 @@ export const TawafSaiSimulator: React.FC<TawafSaiSimulatorProps> = ({ mode = 'ar
             <div style={{ padding: '12px 14px', borderRadius: '12px', background: inGreenLights ? 'var(--bg-emerald-soft)' : 'var(--gold-soft)', border: '1px solid var(--border)', fontSize: '0.84rem' }}>
               {inGreenLights ? (
                 <>
-                  <strong style={{ color: '#0b3b2e' }}>Between the Green Lights:</strong> Men jog lightly (avoiding harm to others); women walk at a normal pace. Recite: <em>"Rabbighfir warham innaka Antal-A‘azzul-Akram."</em>
+                  <strong style={{ color: '#2a6f5e' }}>Between the Green Lights:</strong> Men jog lightly (avoiding harm to others); women walk at a normal pace. Recite: <em>"Rabbighfir warham innaka Antal-A‘azzul-Akram."</em>
                 </>
               ) : saiProgress < 10 ? (
                 <>

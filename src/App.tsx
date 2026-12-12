@@ -99,9 +99,9 @@ export function App() {
           position: 'sticky',
           top: 0,
           zIndex: 1100,
-          background: 'rgba(11, 59, 46, 0.96)',
+          background: 'rgba(42, 111, 94, 0.95)',
           backdropFilter: 'blur(10px)',
-          borderBottom: '1px solid rgba(212, 168, 83, 0.35)',
+          borderBottom: '1px solid rgba(226, 184, 98, 0.42)',
           color: '#fff',
           padding: '10px 20px',
         }}
@@ -164,62 +164,62 @@ export function App() {
           </button>
 
           {/* Primary Website Navigation Links */}
-          <nav style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+          <nav style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', alignItems: 'center' }}>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'home' ? 'active-gold' : ''}`}
-              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
               onClick={() => setMainTab('home')}
             >
-              <Home size={14} /> Home
+              <Home size={13} /> Home
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'simulator' ? 'active-gold' : ''}`}
-              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
               onClick={() => setMainTab('simulator')}
             >
-              <Compass size={14} /> Simulator
+              <Compass size={13} /> Simulator
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'real-map' ? 'active-gold' : ''}`}
-              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
               onClick={() => setMainTab('real-map')}
             >
-              <MapIcon size={14} /> Geographic Map
+              <MapIcon size={13} /> Geographic Map
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'entry-compare' ? 'active-gold' : ''}`}
-              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
               onClick={() => setMainTab('entry-compare')}
             >
-              <Plane size={14} /> Madinah vs. Jeddah
+              <Plane size={13} /> Madinah vs. Jeddah
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'calendar' ? 'active-gold' : ''}`}
-              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
               onClick={() => setMainTab('calendar')}
             >
-              <Calendar size={14} /> Calendar &amp; Nusuk
+              <Calendar size={13} /> Calendar &amp; Nusuk
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'duas' ? 'active-gold' : ''}`}
-              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
               onClick={() => setMainTab('duas')}
             >
-              <BookOpen size={14} /> Du‘as ({Object.keys(DUAS).length})
+              <BookOpen size={13} /> Du‘as ({Object.keys(DUAS).length})
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'contact' ? 'active-gold' : ''}`}
-              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
               onClick={() => setMainTab('contact')}
             >
-              <Mail size={14} /> Contact
+              <Mail size={13} /> Contact
             </button>
           </nav>
 
@@ -228,10 +228,10 @@ export function App() {
             <button
               type="button"
               className="pill-btn active-gold"
-              style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+              style={{ padding: '5px 12px', fontSize: '0.78rem' }}
               onClick={() => setPdfModalOpen(true)}
             >
-              <FileDown size={14} /> Step-by-Step PDF
+              <FileDown size={14} /> PDF Guide
             </button>
           </div>
         </div>
@@ -350,7 +350,7 @@ export function App() {
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.7rem', fontWeight: 700, opacity: isActive ? 0.9 : 0.75 }}>
                         <span>STEP {idx + 1}</span>
-                        {isDone && <CheckCircle2 size={13} color={isActive ? '#d4a853' : '#0b3b2e'} />}
+                        {isDone && <CheckCircle2 size={13} color={isActive ? '#e2b862' : '#2a6f5e'} />}
                       </div>
                       <div style={{ fontSize: '0.76rem', fontWeight: 700, color: isActive ? 'var(--gold-bright)' : 'var(--gold)', marginTop: '2px' }}>
                         {s.hijriDate.split(' (')[0]}
@@ -410,7 +410,7 @@ export function App() {
                     style={{ fontSize: '0.78rem' }}
                     onClick={() => toggleCompleted(currentStep.id)}
                   >
-                    {completedSteps[currentStep.id] ? <CheckSquare size={15} color="#0b3b2e" /> : <Square size={15} />}
+                    {completedSteps[currentStep.id] ? <CheckSquare size={15} color="#2a6f5e" /> : <Square size={15} />}
                     {completedSteps[currentStep.id] ? 'Stage Reviewed' : 'Mark Stage Reviewed'}
                   </button>
                 </div>
@@ -454,8 +454,8 @@ export function App() {
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    {entryCity === 'jeddah' ? <Plane size={18} color="#9e2a2b" /> : <Bus size={18} color="#0b3b2e" />}
-                    <strong style={{ fontSize: '1.02rem', color: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#7a1c1d' : '#0b3b2e' }}>
+                    {entryCity === 'jeddah' ? <Plane size={18} color="#9e2a2b" /> : <Bus size={18} color="#2a6f5e" />}
+                    <strong style={{ fontSize: '1.02rem', color: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#7a1c1d' : '#2a6f5e' }}>
                       {entryOverride.headline}
                     </strong>
                   </div>
@@ -468,7 +468,7 @@ export function App() {
                     <li key={i}>{d}</li>
                   ))}
                 </ul>
-                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#7a1c1d' : '#0b3b2e' }}>
+                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: entryCity === 'jeddah' && currentStep.id === 'arrival-miqat' ? '#7a1c1d' : '#2a6f5e' }}>
                   {entryOverride.alert}
                 </div>
               </div>

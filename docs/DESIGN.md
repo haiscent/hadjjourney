@@ -84,9 +84,9 @@ All configuration state (`entryCity`, `hajjType`, `genderView`, `showMadhabNotes
 | :--- | :--- | :--- |
 | `--bg-parchment` | `#faf7f0` | Primary warm limestone/parchment page canvas |
 | `--bg-sand` | `#f3ede0` | Secondary surface panels, timeline track, and table stripes |
-| `--bg-emerald-deep` | `#0b3b2e` | Hero backdrop, sticky navbar, active pills, primary headings |
-| `--bg-emerald` | `#115341` | Secondary accents and links |
-| `--gold` / `--gold-bright` | `#b88b3a` / `#d4a853` | Sacred border highlights, badges, and primary action buttons |
+| `--bg-emerald-deep` | `#2a6f5e` | Hero backdrop, sticky navbar, active pills, primary headings |
+| `--bg-emerald` | `#3a8774` | Secondary accents and links |
+| `--gold` / `--gold-bright` | `#b68936` / `#e2b862` | Sacred border highlights, badges, and primary action buttons |
 | `--obsidian` | `#181a18` | Kaaba representation and high-contrast Arabic text |
 | `--danger` | `#9e2a2b` | Jeddah Miqat warning, Wadi Uranah boundary, common mistakes |
 
