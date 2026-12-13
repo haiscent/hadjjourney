@@ -22,11 +22,12 @@ interface ScenePhotoConfig {
   motion: 'dolly-in' | 'pan-right' | 'pan-left' | 'ascend' | 'glide-window' | 'serene-hold';
 }
 
+// Every scene mapped to verified high-resolution (1800px-3840px) clean real-life photography
 const SCENE_PHOTO_MAP: Record<Scene3DKey, ScenePhotoConfig> = {
   'home-pack': {
-    imageUrl: '/images/places/ihram-gear.jpg',
-    skyTop: '#cbe0ee',
-    skyBottom: '#f0ece1',
+    imageUrl: '/images/places/zamzam.jpg',
+    skyTop: '#d7e7f2',
+    skyBottom: '#f2ede1',
     motion: 'serene-hold',
   },
   'plane-cabin': {
@@ -36,83 +37,83 @@ const SCENE_PHOTO_MAP: Record<Scene3DKey, ScenePhotoConfig> = {
     motion: 'glide-window',
   },
   'plane-miqat-jeddah': {
-    imageUrl: '/images/places/plane-clouds.jpg',
-    skyTop: '#4c8fb8',
-    skyBottom: '#e9d3a3',
+    imageUrl: '/images/places/red-sea-aerial.jpg',
+    skyTop: '#3e7da6',
+    skyBottom: '#d6ba8e',
     dustMotes: true,
     motion: 'glide-window',
   },
   'madinah-nabawi': {
-    imageUrl: '/images/places/masjid-nabawi.jpg',
-    skyTop: '#6aa4cc',
-    skyBottom: '#dcebf5',
+    imageUrl: '/images/places/nabawi-wide.jpg',
+    skyTop: '#c4dcee',
+    skyBottom: '#e9e4d8',
     dustMotes: true,
-    motion: 'ascend',
+    motion: 'pan-right',
   },
   'dhul-hulayfah': {
-    imageUrl: '/images/places/dhul-hulayfah.jpg',
-    skyTop: '#7eb2d6',
-    skyBottom: '#e8e2d4',
+    imageUrl: '/images/places/abiar-ali.jpg',
+    skyTop: '#9fc3dc',
+    skyBottom: '#e5dfd3',
     dustMotes: true,
     motion: 'dolly-in',
   },
   'haram-entry': {
     imageUrl: '/images/places/haram-gate.jpg',
-    skyTop: '#77add2',
-    skyBottom: '#e5e0d5',
+    skyTop: '#7eb2d6',
+    skyBottom: '#e6e1d7',
     dustMotes: true,
     motion: 'dolly-in',
   },
   'kaaba-first-sight': {
-    imageUrl: '/images/places/kaaba-close.jpg',
-    skyTop: '#d7e6f0',
-    skyBottom: '#efe7d6',
+    imageUrl: '/images/places/haram-wide.jpg',
+    skyTop: '#c9d7e2',
+    skyBottom: '#eae4d7',
     dustMotes: true,
     motion: 'dolly-in',
   },
   'tawaf-active': {
-    imageUrl: '/images/kaaba-hero.jpg',
-    skyTop: '#e8e1d1',
-    skyBottom: '#f2ede0',
+    imageUrl: '/images/places/kaaba-mataf.jpg',
+    skyTop: '#dde5ec',
+    skyBottom: '#efe9dc',
     dustMotes: true,
     motion: 'pan-left',
   },
   'maqam-zamzam': {
-    imageUrl: '/images/places/maqam-ibrahim.jpg',
-    skyTop: '#e3dac7',
-    skyBottom: '#f0e9db',
+    imageUrl: '/images/places/kaaba-close.jpg',
+    skyTop: '#dde6ed',
+    skyBottom: '#efe9dc',
     dustMotes: true,
     motion: 'dolly-in',
   },
   'sai-corridor': {
-    imageUrl: '/images/places/sai-green-lights.jpg',
-    skyTop: '#cde8da',
-    skyBottom: '#eef4ef',
+    imageUrl: '/images/places/safa-marwah.jpg',
+    skyTop: '#dbe7ee',
+    skyBottom: '#efece3',
     dustMotes: true,
-    motion: 'dolly-in',
+    motion: 'pan-left',
   },
   'mina-valley': {
     imageUrl: '/images/places/mina-tents.jpg',
-    skyTop: '#9fc0d6',
-    skyBottom: '#e4d8c3',
+    skyTop: '#a9c6d9',
+    skyBottom: '#e6dcc9',
     motion: 'pan-right',
   },
   'mina-tent-qasr': {
     imageUrl: '/images/places/mina-tents.jpg',
-    skyTop: '#90afc4',
-    skyBottom: '#dfd2bc',
+    skyTop: '#97b5c9',
+    skyBottom: '#dfd4bf',
     motion: 'dolly-in',
   },
   'arafah-arrival': {
     imageUrl: '/images/places/arafah.jpg',
-    skyTop: '#81b6db',
+    skyTop: '#89bce0',
     skyBottom: '#e8d7bd',
     dustMotes: true,
     motion: 'dolly-in',
   },
   'arafah-wuquf-sunset': {
     imageUrl: '/images/places/arafah.jpg',
-    skyTop: '#cf7d4a',
+    skyTop: '#cc7a48',
     skyBottom: '#f0b878',
     sunsetShift: true,
     dustMotes: true,
@@ -120,14 +121,14 @@ const SCENE_PHOTO_MAP: Record<Scene3DKey, ScenePhotoConfig> = {
   },
   'muzdalifah-night': {
     imageUrl: '/images/places/muzdalifah.jpg',
-    skyTop: '#182442',
-    skyBottom: '#434b73',
+    skyTop: '#242f52',
+    skyBottom: '#4e5680',
     nightStars: true,
     motion: 'serene-hold',
   },
   'muzdalifah-dawn-pebbles': {
     imageUrl: '/images/places/muzdalifah.jpg',
-    skyTop: '#515e91',
+    skyTop: '#4e5d91',
     skyBottom: '#c99482',
     nightStars: true,
     motion: 'ascend',
@@ -140,23 +141,23 @@ const SCENE_PHOTO_MAP: Record<Scene3DKey, ScenePhotoConfig> = {
     motion: 'dolly-in',
   },
   'halq-tahallul': {
-    imageUrl: '/images/places/madinah-umbrellas.jpg',
-    skyTop: '#dae7f0',
-    skyBottom: '#ece5d6',
+    imageUrl: '/images/places/mina-tents.jpg',
+    skyTop: '#c9ddeb',
+    skyBottom: '#ebe3d3',
     dustMotes: true,
-    motion: 'pan-right',
+    motion: 'pan-left',
   },
   'tawaf-ifadah': {
-    imageUrl: '/images/places/kaaba-close.jpg',
-    skyTop: '#d7e6f0',
-    skyBottom: '#efe7d6',
+    imageUrl: '/images/places/kaaba-mataf.jpg',
+    skyTop: '#dce5ec',
+    skyBottom: '#efe9dc',
     dustMotes: true,
     motion: 'pan-left',
   },
   'jamarat-sughra': {
-    imageUrl: '/images/places/jamarat.jpg',
-    skyTop: '#b7cedb',
-    skyBottom: '#e3dfd5',
+    imageUrl: '/images/places/jamarat-bridge.jpg',
+    skyTop: '#90b4cc',
+    skyBottom: '#dfd9cc',
     pebbleThrow: true,
     motion: 'dolly-in',
   },
@@ -168,17 +169,16 @@ const SCENE_PHOTO_MAP: Record<Scene3DKey, ScenePhotoConfig> = {
     motion: 'pan-right',
   },
   'jamarat-kubra': {
-    imageUrl: '/images/places/jamarat.jpg',
+    imageUrl: '/images/places/jamarat-basin.jpg',
     skyTop: '#b7cedb',
     skyBottom: '#e3dfd5',
     pebbleThrow: true,
     motion: 'pan-left',
   },
   'tawaf-wada': {
-    imageUrl: '/images/places/haram-night.jpg',
-    skyTop: '#1b2c40',
-    skyBottom: '#3e5975',
-    nightStars: true,
+    imageUrl: '/images/places/haram-wide.jpg',
+    skyTop: '#46617d',
+    skyBottom: '#8295a8',
     dustMotes: true,
     motion: 'pan-left',
   },
@@ -196,13 +196,15 @@ const textureCache = new Map<string, THREE.Texture>();
 
 function loadCachedTexture(url: string, maxAniso: number, onReady?: (tex: THREE.Texture) => void): THREE.Texture {
   const existing = textureCache.get(url);
-  if (existing) {
+  if (existing && (existing.image as { width?: number } | undefined)?.width) {
     onReady?.(existing);
     return existing;
   }
   const tex = textureLoader.load(url, (loaded) => {
     loaded.colorSpace = THREE.SRGBColorSpace;
     loaded.anisotropy = Math.min(8, maxAniso);
+    loaded.minFilter = THREE.LinearMipmapLinearFilter;
+    loaded.magFilter = THREE.LinearFilter;
     loaded.needsUpdate = true;
     onReady?.(loaded);
   });
@@ -218,7 +220,7 @@ function createSkyBackdropTexture(topHex: string, bottomHex: string): THREE.Canv
   const ctx = canvas.getContext('2d')!;
   const grad = ctx.createLinearGradient(0, 0, 0, 256);
   grad.addColorStop(0, topHex);
-  grad.addColorStop(0.6, bottomHex);
+  grad.addColorStop(0.55, bottomHex);
   grad.addColorStop(1, bottomHex);
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 16, 256);
@@ -263,21 +265,21 @@ export function buildHajjScene(
     return item;
   };
 
-  // Atmospheric gradient background
   const skyTex = track(createSkyBackdropTexture(cfg.skyTop, cfg.skyBottom));
   scene.background = skyTex;
 
   const hemi = new THREE.HemisphereLight(0xffffff, 0xd9cbb3, 1.0);
   root.add(hemi);
 
-  // Curved 3D Panoramic Backdrop displaying the real-life high-res photograph
-  const radius = 26;
-  const arcTheta = Math.PI * 0.92; // Wide curved wraparound cinema screen
+  // Curved 3D Panoramic Backdrop sized smoothly to prevent image cutoff or edge gaps
+  const radius = 32;
+  const arcTheta = Math.PI * 0.78;
+  const baseHeight = 22;
   const cylGeo = track(
     new THREE.CylinderGeometry(
       radius,
       radius,
-      25,
+      baseHeight,
       64,
       1,
       true,
@@ -285,29 +287,34 @@ export function buildHajjScene(
       arcTheta
     )
   );
-  // Flip X inside cylinder so texture reads naturally left-to-right from center POV
   cylGeo.scale(-1, 1, 1);
 
   const photoMat = track(
     new THREE.MeshBasicMaterial({
-      color: cfg.sunsetShift ? new THREE.Color('#ffd3a6') : new THREE.Color('#ffffff'),
+      color: cfg.sunsetShift ? new THREE.Color('#ffdbb5') : new THREE.Color('#ffffff'),
       side: THREE.FrontSide,
       transparent: true,
-      opacity: 0.98,
+      opacity: 0.0, // Smooth fade-in upon mount
     })
   );
 
   const panoramaMesh = new THREE.Mesh(cylGeo, photoMat);
-  panoramaMesh.position.set(0, 0.4, 0);
+  panoramaMesh.position.set(0, 0, 0);
   root.add(panoramaMesh);
+
+  let safeMaxYaw = 0.24;
+  let safeMaxPitch = 0.08;
 
   const updateAspectRatio = (tex: THREE.Texture) => {
     const img = tex.image as { width?: number; height?: number } | undefined;
     if (img?.width && img?.height) {
       const aspect = img.width / img.height;
       const arcLen = radius * arcTheta;
-      const idealHeight = THREE.MathUtils.clamp(arcLen / aspect, 18, 38);
-      panoramaMesh.scale.y = idealHeight / 25;
+      const idealHeight = THREE.MathUtils.clamp(arcLen / aspect, 18, 42);
+      panoramaMesh.scale.y = idealHeight / baseHeight;
+      // Keep camera look bounds inside the photo edges
+      safeMaxYaw = 0.26;
+      safeMaxPitch = aspect < 1.25 ? 0.16 : 0.09;
     }
   };
 
@@ -315,37 +322,24 @@ export function buildHajjScene(
   photoMat.map = photoTex;
   photoMat.needsUpdate = true;
 
-  // Subtle top/bottom soft horizon mist planes to feather top/bottom borders into sky
-  const mistMat = track(
-    new THREE.MeshBasicMaterial({
-      color: cfg.skyTop,
-      transparent: true,
-      opacity: 0.22,
-      depthWrite: false,
-    })
-  );
-  const topGlow = new THREE.Mesh(track(new THREE.PlaneGeometry(70, 10)), mistMat);
-  topGlow.position.set(0, 14, -18);
-  root.add(topGlow);
-
-  // Optional atmospheric floating golden light motes (Haram, Madinah, Arafah)
+  // Atmospheric golden light motes
   let motes: THREE.Points | null = null;
   if (cfg.dustMotes) {
-    const count = 90;
+    const count = 75;
     const pos = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 24;
+      pos[i * 3] = (Math.random() - 0.5) * 26;
       pos[i * 3 + 1] = (Math.random() - 0.5) * 12;
-      pos[i * 3 + 2] = -4 - Math.random() * 14;
+      pos[i * 3 + 2] = -6 - Math.random() * 14;
     }
     const mGeo = track(new THREE.BufferGeometry());
     mGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     const mMat = track(
       new THREE.PointsMaterial({
         map: track(createSoftParticleTexture()),
-        size: 0.36,
+        size: 0.34,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.48,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
       })
@@ -354,22 +348,22 @@ export function buildHajjScene(
     root.add(motes);
   }
 
-  // Optional twinkling starfield (Muzdalifah night / Tawaf al-Wada dusk)
+  // Twinkling stars
   let stars: THREE.Points | null = null;
   if (cfg.nightStars) {
-    const count = 240;
+    const count = 200;
     const pos = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 46;
-      pos[i * 3 + 1] = 4 + Math.random() * 14;
-      pos[i * 3 + 2] = -12 - Math.random() * 16;
+      pos[i * 3] = (Math.random() - 0.5) * 44;
+      pos[i * 3 + 1] = 4 + Math.random() * 12;
+      pos[i * 3 + 2] = -14 - Math.random() * 14;
     }
     const sGeo = track(new THREE.BufferGeometry());
     sGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     const sMat = track(
       new THREE.PointsMaterial({
         color: 0xfff8e6,
-        size: 0.18,
+        size: 0.17,
         transparent: true,
         opacity: 0.85,
       })
@@ -378,7 +372,7 @@ export function buildHajjScene(
     root.add(stars);
   }
 
-  // Realistic stone pebble trajectory for Jamarat throwing sub-steps
+  // Pebble arc for Jamarat throwing sub-steps
   let pebbleMesh: THREE.Mesh | null = null;
   if (cfg.pebbleThrow) {
     pebbleMesh = new THREE.Mesh(
@@ -388,66 +382,70 @@ export function buildHajjScene(
     root.add(pebbleMesh);
   }
 
-  // Reset camera FOV for crisp photographic perspective without distortion
-  camera.fov = 52;
+  // Calibrated FOV so full photo architecture fits cleanly with zero vertical cutoff
+  camera.fov = 44;
   camera.updateProjectionMatrix();
+
+  const mountTime = performance.now();
 
   return {
     update: (progress, elapsed, yawOffset, pitchOffset) => {
-      // Smooth sunset warm tint progression for Arafah Wuquf
+      // Smooth 400ms crossfade reveal on scene load
+      const ageSec = (performance.now() - mountTime) / 1000;
+      photoMat.opacity = Math.min(1, ageSec / 0.42);
+
       if (cfg.sunsetShift) {
-        const sunColor = new THREE.Color('#fff1dc').lerp(new THREE.Color('#ffad69'), progress * 0.78);
+        const sunColor = new THREE.Color('#fff2df').lerp(new THREE.Color('#ffad69'), progress * 0.72);
         photoMat.color.copy(sunColor);
       }
 
       if (motes) {
-        motes.position.y = Math.sin(elapsed * 0.45) * 0.35;
-        motes.position.x = Math.cos(elapsed * 0.3) * 0.25;
+        motes.position.y = Math.sin(elapsed * 0.45) * 0.3;
+        motes.position.x = Math.cos(elapsed * 0.3) * 0.22;
       }
       if (stars) {
         (stars.material as THREE.PointsMaterial).opacity = 0.65 + Math.sin(elapsed * 2.2) * 0.25;
       }
 
-      // Compute smooth eye-level 3D dolly/pan motion
+      // Gentle cinematic motion strictly inside safe bounds (no cutoff!)
       const ease = progress * progress * (3 - 2 * progress);
-      const pos = new THREE.Vector3(0, 0, 0);
+      const pos = new THREE.Vector3(0, 0, 2.5);
       let baseYaw = 0;
       let basePitch = 0;
 
       if (cfg.motion === 'dolly-in') {
-        pos.z = -ease * 4.8;
-        pos.y = Math.sin(elapsed * 2.4) * 0.03;
+        pos.z = 3.0 - ease * 3.8;
       } else if (cfg.motion === 'pan-left') {
-        pos.z = -1.2 - ease * 1.8;
-        baseYaw = 0.22 - ease * 0.44;
+        pos.z = 1.6 - ease * 1.4;
+        baseYaw = 0.14 - ease * 0.28;
       } else if (cfg.motion === 'pan-right') {
-        pos.z = -1.2 - ease * 1.8;
-        baseYaw = -0.22 + ease * 0.44;
+        pos.z = 1.6 - ease * 1.4;
+        baseYaw = -0.14 + ease * 0.28;
       } else if (cfg.motion === 'ascend') {
-        pos.z = -1.0 - ease * 2.2;
-        basePitch = -0.06 + ease * 0.16;
+        pos.z = 1.8 - ease * 1.6;
+        basePitch = -0.05 + ease * 0.1;
       } else if (cfg.motion === 'glide-window') {
-        pos.z = -1.4 - ease * 1.4;
-        pos.y = Math.sin(elapsed * 1.1) * 0.08;
-        baseYaw = Math.sin(progress * Math.PI) * 0.08;
+        pos.z = 1.8 - ease * 1.4;
+        pos.y = Math.sin(elapsed * 0.9) * 0.06;
+        baseYaw = Math.sin(progress * Math.PI) * 0.06;
       } else {
-        pos.z = -0.6 - ease * 1.5;
+        pos.z = 2.4 - ease * 1.2;
       }
 
       if (pebbleMesh) {
         const throwCycle = (progress * 7) % 1;
         pebbleMesh.visible = progress < 0.92;
         pebbleMesh.position.set(
-          THREE.MathUtils.lerp(0.65, 0.05, throwCycle),
-          THREE.MathUtils.lerp(-0.4, 0.85, throwCycle) + Math.sin(throwCycle * Math.PI) * 1.4,
-          pos.z - THREE.MathUtils.lerp(1.5, 16.0, throwCycle)
+          THREE.MathUtils.lerp(0.55, 0.05, throwCycle),
+          THREE.MathUtils.lerp(-0.35, 0.75, throwCycle) + Math.sin(throwCycle * Math.PI) * 1.25,
+          pos.z - THREE.MathUtils.lerp(1.8, 17.5, throwCycle)
         );
         pebbleMesh.rotation.x += 0.14;
         pebbleMesh.rotation.y += 0.1;
       }
 
-      const finalYaw = THREE.MathUtils.clamp(baseYaw + yawOffset, -0.78, 0.78);
-      const finalPitch = THREE.MathUtils.clamp(basePitch + pitchOffset, -0.32, 0.32);
+      const finalYaw = THREE.MathUtils.clamp(baseYaw + yawOffset, -safeMaxYaw, safeMaxYaw);
+      const finalPitch = THREE.MathUtils.clamp(basePitch + pitchOffset, -safeMaxPitch, safeMaxPitch);
 
       camera.position.copy(pos);
       const lookDir = new THREE.Vector3(

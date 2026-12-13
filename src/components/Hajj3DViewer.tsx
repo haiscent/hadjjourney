@@ -186,9 +186,17 @@ export const Hajj3DViewer: React.FC<Hajj3DViewerProps> = ({
       const activeCue = activeCues[idx];
 
       if (playingRef.current && activeCue) {
+        const audioStillPlaying = !!(
+          audioRef.current &&
+          !audioRef.current.paused &&
+          !audioRef.current.ended
+        );
         const nextProg = progressRef.current + dt / activeCue.durationSec;
         if (nextProg >= 1) {
-          if (idx < activeCues.length - 1) {
+          if (audioStillPlaying) {
+            progressRef.current = 0.99;
+            setProgress(0.99);
+          } else if (idx < activeCues.length - 1) {
             progressRef.current = 0;
             setProgress(0);
             setCueIndex(idx + 1);
@@ -199,7 +207,6 @@ export const Hajj3DViewer: React.FC<Hajj3DViewerProps> = ({
           }
         } else {
           progressRef.current = nextProg;
-          // Update React progress slider gently (~15fps via state or direct CSS width)
           setProgress(nextProg);
         }
       }
@@ -371,13 +378,13 @@ export const Hajj3DViewer: React.FC<Hajj3DViewerProps> = ({
         </div>
       </div>
 
-      {/* 3D WebGL Viewport + Overlay Subtitles */}
+      {/* 3D WebGL Viewport (Unobstructed Panoramic View) */}
       <div
         style={{
           position: 'relative',
           width: '100%',
-          height: isCinema ? 'calc(100vh - 185px)' : '445px',
-          minHeight: '360px',
+          height: isCinema ? 'calc(100vh - 280px)' : '440px',
+          minHeight: '340px',
           cursor: 'grab',
           userSelect: 'none',
           touchAction: 'none',
@@ -395,7 +402,7 @@ export const Hajj3DViewer: React.FC<Hajj3DViewerProps> = ({
           <div ref={mountRef} style={{ width: '100%', height: '100%' }} />
         )}
 
-        {/* Top-Left Sub-Step Badge */}
+        {/* Top-Left Subtle Sub-Step Pill (only minimal overlay so nothing is cut off!) */}
         {currentCue && (
           <div
             style={{
@@ -403,105 +410,97 @@ export const Hajj3DViewer: React.FC<Hajj3DViewerProps> = ({
               top: '12px',
               left: '12px',
               pointerEvents: 'none',
-              background: 'rgba(18, 42, 60, 0.72)',
+              background: 'rgba(18, 42, 60, 0.65)',
               backdropFilter: 'blur(10px)',
               border: '1px solid rgba(255, 255, 255, 0.22)',
-              borderRadius: '12px',
-              padding: '7px 12px',
+              borderRadius: '10px',
+              padding: '6px 12px',
               color: '#fff',
               maxWidth: 'calc(100% - 24px)',
             }}
           >
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--gold-bright)', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--gold-bright)', textTransform: 'uppercase' }}>
               Vantage Point {cueIndex + 1} of {cues.length}
             </div>
-            <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>{currentCue.title}</div>
-          </div>
-        )}
-
-        {/* Bottom HUD: What You See, Do & Recite */}
-        {currentCue && (
-          <div
-            style={{
-              position: 'absolute',
-              left: '12px',
-              right: '12px',
-              bottom: '12px',
-              background: 'rgba(16, 40, 58, 0.78)',
-              backdropFilter: 'blur(14px)',
-              WebkitBackdropFilter: 'blur(14px)',
-              border: '1px solid rgba(255, 255, 255, 0.22)',
-              borderRadius: '16px',
-              padding: '12px 15px',
-              color: '#fff',
-              display: 'grid',
-              gridTemplateColumns: currentDua ? 'repeat(auto-fit, minmax(260px, 1fr))' : '1fr',
-              gap: '12px',
-              alignItems: 'center',
-            }}
-            onPointerDown={(e) => e.stopPropagation()}
-          >
-            <div style={{ fontSize: '0.82rem', display: 'flex', flexDirection: 'column', gap: '5px' }}>
-              <div>
-                <span style={{ color: 'var(--gold-bright)', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase' }}>
-                  What You See:{' '}
-                </span>
-                <span style={{ color: 'rgba(255,255,255,0.94)' }}>{currentCue.vantageText}</span>
-              </div>
-              <div>
-                <span style={{ color: '#9ed9f7', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase' }}>
-                  What You Do:{' '}
-                </span>
-                <span style={{ color: 'rgba(255,255,255,0.92)' }}>{currentCue.actionText}</span>
-              </div>
-            </div>
-
-            {currentDua && (
-              <div
-                style={{
-                  background: 'rgba(255, 255, 255, 0.1)',
-                  borderLeft: '3px solid var(--gold-bright)',
-                  borderRadius: '10px',
-                  padding: '8px 12px',
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
-                  <span style={{ fontSize: '0.73rem', fontWeight: 800, color: 'var(--gold-bright)' }}>
-                    RECITE: {currentDua.title}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => playAudioFile(`/audio/duas/${currentDua.id}.mp3`)}
-                    style={{
-                      background: 'rgba(255,255,255,0.16)',
-                      border: '1px solid rgba(255,255,255,0.28)',
-                      color: '#fff',
-                      borderRadius: '999px',
-                      padding: '2px 8px',
-                      fontSize: '0.7rem',
-                      cursor: 'pointer',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                    }}
-                  >
-                    <Volume2 size={11} /> Recite Arabic
-                  </button>
-                </div>
-                <div className="font-arabic" style={{ fontSize: '1.18rem', lineHeight: 1.75, color: '#fff' }}>
-                  {currentDua.arabic}
-                </div>
-                <div style={{ fontSize: '0.76rem', color: '#cfeafc', fontStyle: 'italic' }}>
-                  {currentDua.transliteration}
-                </div>
-                <div style={{ fontSize: '0.74rem', color: 'rgba(255,255,255,0.82)', marginTop: '2px' }}>
-                  “{currentDua.translation}”
-                </div>
-              </div>
-            )}
+            <div style={{ fontSize: '0.86rem', fontWeight: 700 }}>{currentCue.title}</div>
           </div>
         )}
       </div>
+
+      {/* Dedicated Below-Canvas Narration & Recitation Deck (Zero Scene Obstruction!) */}
+      {currentCue && (
+        <div
+          style={{
+            background: 'rgba(20, 48, 70, 0.94)',
+            borderTop: '1px solid rgba(255, 255, 255, 0.16)',
+            padding: '13px 16px',
+            color: '#fff',
+            display: 'grid',
+            gridTemplateColumns: currentDua ? 'repeat(auto-fit, minmax(275px, 1fr))' : '1fr',
+            gap: '12px',
+            alignItems: 'center',
+          }}
+        >
+          <div style={{ fontSize: '0.83rem', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+            <div>
+              <span style={{ color: 'var(--gold-bright)', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase' }}>
+                What You See:{' '}
+              </span>
+              <span style={{ color: 'rgba(255,255,255,0.95)' }}>{currentCue.vantageText}</span>
+            </div>
+            <div>
+              <span style={{ color: '#9ed9f7', fontWeight: 800, fontSize: '0.72rem', textTransform: 'uppercase' }}>
+                What You Do:{' '}
+              </span>
+              <span style={{ color: 'rgba(255,255,255,0.92)' }}>{currentCue.actionText}</span>
+            </div>
+          </div>
+
+          {currentDua && (
+            <div
+              style={{
+                background: 'rgba(255, 255, 255, 0.09)',
+                borderLeft: '3px solid var(--gold-bright)',
+                borderRadius: '10px',
+                padding: '9px 12px',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
+                <span style={{ fontSize: '0.73rem', fontWeight: 800, color: 'var(--gold-bright)' }}>
+                  RECITE: {currentDua.title}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => playAudioFile(`/audio/duas/${currentDua.id}.mp3`)}
+                  style={{
+                    background: 'rgba(255,255,255,0.16)',
+                    border: '1px solid rgba(255,255,255,0.28)',
+                    color: '#fff',
+                    borderRadius: '999px',
+                    padding: '3px 9px',
+                    fontSize: '0.72rem',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                  }}
+                >
+                  <Volume2 size={11} /> Recite Arabic
+                </button>
+              </div>
+              <div className="font-arabic" style={{ fontSize: '1.2rem', lineHeight: 1.8, color: '#fff' }}>
+                {currentDua.arabic}
+              </div>
+              <div style={{ fontSize: '0.77rem', color: '#cfeafc', fontStyle: 'italic' }}>
+                {currentDua.transliteration}
+              </div>
+              <div style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.84)', marginTop: '2px' }}>
+                “{currentDua.translation}”
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Playback Controls & Sub-Step Scrubber Bar */}
       <div
