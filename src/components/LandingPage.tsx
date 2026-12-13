@@ -185,7 +185,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 style={{ padding: '11px 20px', fontSize: '0.92rem' }}
                 onClick={() => onNavigateTab('simulator', 0)}
               >
-                <Compass size={17} /> Start Step-by-Step Simulator <ArrowRight size={16} />
+                <Compass size={17} /> Launch 3D POV Simulator <ArrowRight size={16} />
               </button>
 
               <button

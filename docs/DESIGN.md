@@ -2,7 +2,7 @@
 
 **Project:** `hadjjourney` (`https://hadjjourney.com`)  
 **Version:** 1.0.0  
-**Tech Stack:** React 19 + TypeScript 5.7 + Vite 6 + Leaflet 1.9 + jsPDF 4.2 + html2canvas 1.4 + Lucide React  
+**Tech Stack:** React 19 + TypeScript 5.7 + Vite 6 + Three.js + Leaflet 1.9 + jsPDF 4.2 + html2canvas 1.4 + Lucide React  
 
 ---
 
@@ -47,6 +47,9 @@
 | `src/App.tsx` | Sticky website header navigation, global pilgrim configuration bar, stage timeline strip, contextual visualizer router, and modal orchestration. |
 | `src/components/KaabaLogo.tsx` | Bespoke isometric 3D vector Kaaba emblem with Rub el-Hizb star, Mizab, Hatim, Hizam, Bab al-Ka‘bah, and Hajar al-Aswad. |
 | `src/components/LandingPage.tsx` | Editorial Home page with transparent-edge Kaaba hero, "What Is Hajj?", "Why Is Hajj So Important?", stage cards, and toolkit CTA. |
+| `src/data/hajj3dScript.ts` | Stage-by-stage 3D POV sub-step choreography (`getPovCuesForStep`), vantage descriptions, actions, and synced du‘a mappings. |
+| `src/three/hajjScenes.ts` | Procedural Three.js 3D scene builders (Kiswah/marble/starfield textures, instanced pilgrim crowds, Jamarat pebble trajectories, POV camera rig). |
+| `src/components/Hajj3DViewer.tsx` | WebGL 3D POV canvas with drag-to-look-around, playback scrubber, fullscreen cinema mode, synced Arabic/transliteration HUD, and TTS voice toggle. |
 | `src/components/MiqatMapVisualizer.tsx` | Interactive Hijaz SVG map comparing Madinah (`MED`) vs. Jeddah (`JED`) arrival and selectable flight corridors. |
 | `src/components/IhramPostureGuide.tsx` | SVG diagrams for Men’s Ihram (normal vs. *Idtiba‘*) and Women’s Ihram + *Mahzurat* vs. permitted checklist. |
 | `src/components/TawafSaiSimulator.tsx` | Interactive 7-circuit Kaaba Tawaf animator and 7-lap Safa/Marwah Sa‘i track simulator. |

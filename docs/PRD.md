@@ -13,7 +13,7 @@
 
 Many Hajj guides are either dense text manuals or fragmented checklists that fail to show physical movements, spatial geography, Arabic recitations with diacritics, or the critical logistical and jurisprudential (*fiqh*) differences between **landing in Madinah (MED)** versus **landing in Jeddah (JED)**. **hadjjourney.com** unifies these into an interactive web application with:
 - A welcoming editorial **Landing Page** explaining what Hajj is and why it is spiritually foundational.
-- A **9-stage Step-by-Step Simulator** with interactive SVG movement diagrams (Ihram, Tawaf, Sa‘i, Mashair, Jamarat).
+- A **9-stage Step-by-Step Simulator** featuring an interactive **First-Person (POV) 3D Animated Journey** (Three.js/WebGL with fullscreen cinema mode, drag look-around, synced Arabic/transliteration/translation HUD, and optional voice narration) alongside 2D movement diagrams (Ihram, Tawaf, Sa‘i, Mashair, Jamarat).
 - An **Actual Geographic GPS Map** (Leaflet) of Makkah, the Mashair, Madinah, airports, and all 5 Miqat boundaries.
 - A **10-page On-Demand PDF Generator** tailored to the user’s selected route and *Nusuk*, plus a **Contact Form** routing inquiries to `admin@hadjjourney.com`.
 
@@ -58,7 +58,8 @@ Must cover every stage sequentially with Hijri dates, Arabic day names, Ihram st
 8. **Stage 8 (`days-11-13-tashriq`):** 11th–13th Dhul Hijjah (*Ayyam al-Tashriq*) — overnight *Mabit* in Mina, post-*Zawal* stoning in strict order (*Sughra* + long du‘a → *Wusta* + long du‘a → *Kubra* without du‘a), 12th before sunset (49 pebbles) vs. 13th (70 pebbles).
 9. **Stage 9 (`farewell-wada`):** *Tawaf al-Wada‘* & Departure — 7 farewell circuits (no Sa‘i/Raml/Idtiba‘), menstruation exemption, post-Hajj Madinah visit for Jeddah arrivals.
 
-### 3.4 Interactive Visualizers & Maps
+### 3.4 Interactive Visualizers, 3D POV & Maps
+- **FR-4.0 First-Person (POV) 3D Hajj Journey (`Hajj3DViewer`):** Interactive Three.js WebGL 3D experience embedded in every stage of the Simulator (with Fullscreen Cinema Mode, guided eye-level camera choreography, drag-to-look-around, progress scrubber, synchronized Arabic/transliteration/translation HUD, and optional Voice/TTS narration toggle). Supports all 9 stages including Madinah vs. Jeddah flights/Miqat, Haram entry, Kaaba first sight, Tawaf, Maqam Ibrahim/Zamzam, Sa‘i green lights, Mina tents, Arafah Wuquf sunset, Muzdalifah starry night & pebble pickup, 10th Aqabah, and 11th–13th 3-Jamarat stoning.
 - **FR-4.1 Schematic Miqat Map (`MiqatMapVisualizer`):** Visualizes the 5 classical Miqats, Jeddah inside the Miqat perimeter, Madinah outside it, and selectable flight origin corridors (*West/North*, *South/SE Asia*, *East/GCC*, *Northeast*).
 - **FR-4.2 Ihram Posture Guide (`IhramPostureGuide`):** SVG diagrams comparing Men’s normal Ihram vs. *Idtiba‘* (Tawaf only) and Women’s Ihram (face & hands uncovered), plus prohibited vs. permitted checklists.
 - **FR-4.3 Haram Simulator (`TawafSaiSimulator`):** Play/pause/step animation of 7 counter-clockwise Tawaf circuits (Hajar al-Aswad green line, Hatim exclusion, Rukn al-Yamani, Maqam Ibrahim, Raml rounds 1–3) and 7 Sa‘i laps (Safa ↔ Marwah + Green Lights jogging zone).

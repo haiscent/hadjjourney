@@ -22,6 +22,8 @@ import {
   FileDown,
   Mail,
   Home,
+  Eye,
+  Layers,
 } from 'lucide-react';
 import {
   DUAS,
@@ -44,6 +46,7 @@ import { PdfExportModal } from './components/PdfExportModal';
 import { LandingPage } from './components/LandingPage';
 import { ContactFormView } from './components/ContactFormView';
 import { KaabaLogo } from './components/KaabaLogo';
+import { Hajj3DViewer } from './components/Hajj3DViewer';
 
 type MainTab = 'home' | 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'contact';
 
@@ -89,6 +92,7 @@ export function App() {
   const [stepIndex, setStepIndex] = useState<number>(0);
   const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({});
   const [pdfModalOpen, setPdfModalOpen] = useState<boolean>(false);
+  const [visualPerspective, setVisualPerspective] = useState<'3d' | '2d' | 'both'>('3d');
 
   const currentStep = HAJJ_STEPS[stepIndex];
 
@@ -542,8 +546,67 @@ export function App() {
               </div>
             )}
 
-            {/* Interactive Visual Simulator Matching Current Stage */}
-            {currentStep.visualMode === 'departure' && (
+            {/* Perspective Mode Switcher (3D First-Person POV vs 2D Diagrams) */}
+            <div
+              className="card"
+              style={{
+                padding: '10px 14px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '10px',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '0.76rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--gold)' }}>
+                  Demonstration Mode:
+                </span>
+                <button
+                  type="button"
+                  className={`pill-btn ${visualPerspective === '3d' ? 'active' : ''}`}
+                  style={{ padding: '5px 12px', fontSize: '0.8rem' }}
+                  onClick={() => setVisualPerspective('3d')}
+                >
+                  <Eye size={14} /> 3D First-Person POV
+                </button>
+                <button
+                  type="button"
+                  className={`pill-btn ${visualPerspective === '2d' ? 'active' : ''}`}
+                  style={{ padding: '5px 12px', fontSize: '0.8rem' }}
+                  onClick={() => setVisualPerspective('2d')}
+                >
+                  <Layers size={14} /> 2D Interactive Diagrams
+                </button>
+                <button
+                  type="button"
+                  className={`pill-btn ${visualPerspective === 'both' ? 'active-gold' : ''}`}
+                  style={{ padding: '5px 12px', fontSize: '0.8rem' }}
+                  onClick={() => setVisualPerspective('both')}
+                >
+                  Show Both
+                </button>
+              </div>
+              <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+                Experience every rite from the Hajji’s own vantage point with synced Arabic &amp; transliteration.
+              </span>
+            </div>
+
+            {(visualPerspective === '3d' || visualPerspective === 'both') && (
+              <Hajj3DViewer
+                stepId={currentStep.id}
+                stepTitle={currentStep.title}
+                hijriDate={currentStep.hijriDate}
+                entryCity={entryCity}
+                hajjType={hajjType}
+                genderView={genderView}
+                hasNextStage={stepIndex < HAJJ_STEPS.length - 1}
+                onNextStage={() => setStepIndex((i) => Math.min(HAJJ_STEPS.length - 1, i + 1))}
+              />
+            )}
+
+            {/* Interactive 2D Diagrams Matching Current Stage */}
+            {(visualPerspective === '2d' || visualPerspective === 'both') && currentStep.visualMode === 'departure' && (
               <div className="card" style={{ padding: '20px' }}>
                 <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--gold)' }}>
                   Pre-Flight Route Readiness
@@ -565,25 +628,25 @@ export function App() {
               </div>
             )}
 
-            {currentStep.visualMode === 'miqat-map' && (
+            {(visualPerspective === '2d' || visualPerspective === 'both') && currentStep.visualMode === 'miqat-map' && (
               <>
                 <MiqatMapVisualizer entryCity={entryCity} onChangeEntryCity={setEntryCity} />
                 <IhramPostureGuide genderView={genderView} />
               </>
             )}
 
-            {currentStep.visualMode === 'tawaf-sai' && (
+            {(visualPerspective === '2d' || visualPerspective === 'both') && currentStep.visualMode === 'tawaf-sai' && (
               <>
                 <TawafSaiSimulator mode="arrival" genderView={genderView} />
                 <IhramPostureGuide genderView={genderView} />
               </>
             )}
 
-            {currentStep.visualMode === 'mashair-mina' && <MashairMapSimulator activeStage="mina8" />}
-            {currentStep.visualMode === 'arafah-wuquf' && <MashairMapSimulator activeStage="arafah9" />}
-            {currentStep.visualMode === 'muzdalifah' && <MashairMapSimulator activeStage="muzdalifah9" />}
+            {(visualPerspective === '2d' || visualPerspective === 'both') && currentStep.visualMode === 'mashair-mina' && <MashairMapSimulator activeStage="mina8" />}
+            {(visualPerspective === '2d' || visualPerspective === 'both') && currentStep.visualMode === 'arafah-wuquf' && <MashairMapSimulator activeStage="arafah9" />}
+            {(visualPerspective === '2d' || visualPerspective === 'both') && currentStep.visualMode === 'muzdalifah' && <MashairMapSimulator activeStage="muzdalifah9" />}
 
-            {currentStep.visualMode === 'day10-nahr' && (
+            {(visualPerspective === '2d' || visualPerspective === 'both') && currentStep.visualMode === 'day10-nahr' && (
               <>
                 <MashairMapSimulator activeStage="day10" />
                 <JamaratSimulator dayMode="day10" />
@@ -591,14 +654,14 @@ export function App() {
               </>
             )}
 
-            {currentStep.visualMode === 'jamarat-tashriq' && (
+            {(visualPerspective === '2d' || visualPerspective === 'both') && currentStep.visualMode === 'jamarat-tashriq' && (
               <>
                 <MashairMapSimulator activeStage="tashriq" />
                 <JamaratSimulator dayMode="tashriq" />
               </>
             )}
 
-            {currentStep.visualMode === 'farewell' && (
+            {(visualPerspective === '2d' || visualPerspective === 'both') && currentStep.visualMode === 'farewell' && (
               <TawafSaiSimulator mode="wada" genderView={genderView} />
             )}
 
