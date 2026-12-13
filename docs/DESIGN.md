@@ -40,6 +40,9 @@
 | `.replit` | Replit runtime & deployment configuration (`nodejs-20`, Static Deployment serving `dist/`). |
 | `vite.config.ts` | Vite config binding `0.0.0.0` with `allowedHosts: true` for Replit dev/preview & `hadjjourney.com`. |
 | `public/favicon.svg` | Vector Rub el-Hizb & isometric Kaaba emblem matching the site logo. |
+| `public/images/places/*.jpg` | 15 real-life Wikimedia Commons photographs of Makkah, Madinah, Kaaba, Maqam Ibrahim, Safa/Marwah, Mina, Arafah, Muzdalifah, and Jamarat. |
+| `public/audio/duas/*.mp3` | 18 pre-generated studio-grade neural Arabic recitation tracks (`ar-SA-HamedNeural`). |
+| `public/audio/pov/*.mp3` | 25 pre-generated warm English first-person POV narration tracks (`en-US-AndrewMultilingualNeural`). |
 | `public/images/kaaba-hero.jpg` | High-resolution Kaaba photograph rendered with radial transparency masking on the Landing Page. |
 | `src/main.tsx` | React 19 `createRoot` entry point importing `src/index.css` and `App`. |
 | `src/index.css` | Design system CSS variables, `.sacred-pattern`, `.kaaba-transparent-edge`, `.card`, `.pill-btn`, pulse animation, and `@media print`. |
@@ -48,8 +51,8 @@
 | `src/components/KaabaLogo.tsx` | Bespoke isometric 3D vector Kaaba emblem with Rub el-Hizb star, Mizab, Hatim, Hizam, Bab al-Ka‘bah, and Hajar al-Aswad. |
 | `src/components/LandingPage.tsx` | Editorial Home page with transparent-edge Kaaba hero, "What Is Hajj?", "Why Is Hajj So Important?", stage cards, and toolkit CTA. |
 | `src/data/hajj3dScript.ts` | Stage-by-stage 3D POV sub-step choreography (`getPovCuesForStep`), vantage descriptions, actions, and synced du‘a mappings. |
-| `src/three/hajjScenes.ts` | Procedural Three.js 3D scene builders (Kiswah/marble/starfield textures, instanced pilgrim crowds, Jamarat pebble trajectories, POV camera rig). |
-| `src/components/Hajj3DViewer.tsx` | WebGL 3D POV canvas with drag-to-look-around, playback scrubber, fullscreen cinema mode, synced Arabic/transliteration HUD, and TTS voice toggle. |
+| `src/three/hajjScenes.ts` | Photorealistic Three.js curved 3D panoramic backdrop engine using real-life photography, smooth dolly/pan motion, atmospheric particles, sunset tinting, and Jamarat pebble arcs. |
+| `src/components/Hajj3DViewer.tsx` | WebGL 3D POV canvas with drag-to-look-around, playback scrubber, fullscreen cinema mode, synced Arabic/transliteration HUD, and natural neural MP3 narration. |
 | `src/components/MiqatMapVisualizer.tsx` | Interactive Hijaz SVG map comparing Madinah (`MED`) vs. Jeddah (`JED`) arrival and selectable flight corridors. |
 | `src/components/IhramPostureGuide.tsx` | SVG diagrams for Men’s Ihram (normal vs. *Idtiba‘*) and Women’s Ihram + *Mahzurat* vs. permitted checklist. |
 | `src/components/TawafSaiSimulator.tsx` | Interactive 7-circuit Kaaba Tawaf animator and 7-lap Safa/Marwah Sa‘i track simulator. |

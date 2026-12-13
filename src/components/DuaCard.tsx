@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Copy, Check, BookOpen, Volume2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Copy, Check, BookOpen, Volume2, Square } from 'lucide-react';
 import { DuaItem } from '../data/hajjData';
 
 interface DuaCardProps {
@@ -9,6 +9,17 @@ interface DuaCardProps {
 
 export const DuaCard: React.FC<DuaCardProps> = ({ dua, highlightBadge }) => {
   const [copied, setCopied] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
+  }, []);
 
   const handleCopy = () => {
     const text = `${dua.title}\n${dua.arabic}\n${dua.transliteration}\n"${dua.translation}"`;
@@ -18,12 +29,21 @@ export const DuaCard: React.FC<DuaCardProps> = ({ dua, highlightBadge }) => {
   };
 
   const handleSpeakArabic = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(dua.arabic);
-    utterance.lang = 'ar-SA';
-    utterance.rate = 0.82;
-    window.speechSynthesis.speak(utterance);
+    if (playing && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      setPlaying(false);
+      return;
+    }
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+    const audio = new Audio(`/audio/duas/${dua.id}.mp3`);
+    audioRef.current = audio;
+    audio.onended = () => setPlaying(false);
+    audio.onerror = () => setPlaying(false);
+    setPlaying(true);
+    audio.play().catch(() => setPlaying(false));
   };
 
   return (
@@ -55,12 +75,13 @@ export const DuaCard: React.FC<DuaCardProps> = ({ dua, highlightBadge }) => {
         <div style={{ display: 'flex', gap: '6px' }}>
           <button
             type="button"
-            className="pill-btn"
+            className={`pill-btn ${playing ? 'active-gold' : ''}`}
             style={{ padding: '4px 10px', fontSize: '0.74rem' }}
-            title="Listen (Browser Arabic TTS)"
+            title="Listen to natural Arabic recitation"
             onClick={handleSpeakArabic}
           >
-            <Volume2 size={13} /> Listen
+            {playing ? <Square size={12} /> : <Volume2 size={13} />}
+            {playing ? 'Stop' : 'Listen'}
           </button>
           <button
             type="button"

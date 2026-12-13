@@ -85,36 +85,48 @@ export const Hajj3DViewer: React.FC<Hajj3DViewerProps> = ({
   const currentCue = cues[Math.min(cueIndex, cues.length - 1)] || cues[0];
   const currentDua = currentCue?.duaId ? DUAS[currentCue.duaId] : undefined;
 
-  // Voice Narration (optional toggle)
-  const speakCue = (cueTitle: string, action: string, arabicText?: string) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const eng = new SpeechSynthesisUtterance(`${cueTitle}. ${action}`);
-    eng.lang = 'en-US';
-    eng.rate = 0.96;
-    window.speechSynthesis.speak(eng);
-    if (arabicText) {
-      const ar = new SpeechSynthesisUtterance(arabicText);
-      ar.lang = 'ar-SA';
-      ar.rate = 0.82;
-      window.speechSynthesis.speak(ar);
+  // Natural Neural Audio Player (replaces robotic browser TTS)
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const stopAudio = () => {
+    if (audioRef.current) {
+      audioRef.current.onended = null;
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      audioRef.current = null;
     }
+  };
+
+  const playAudioFile = (src: string, onEnd?: () => void) => {
+    stopAudio();
+    const audio = new Audio(src);
+    audioRef.current = audio;
+    if (onEnd) {
+      audio.onended = onEnd;
+    }
+    audio.play().catch(() => {
+      // Browser autoplay restriction until user interacts
+    });
+  };
+
+  const playCueNarration = (cueId: string, duaId?: string) => {
+    playAudioFile(`/audio/pov/${cueId}.mp3`, () => {
+      if (duaId && voiceOn) {
+        playAudioFile(`/audio/duas/${duaId}.mp3`);
+      }
+    });
   };
 
   useEffect(() => {
     if (!voiceOn) {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopAudio();
       return;
     }
     if (currentCue) {
-      speakCue(currentCue.title, currentCue.actionText, currentDua?.arabic);
+      playCueNarration(currentCue.id, currentCue.duaId);
     }
     return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
+      stopAudio();
     };
   }, [voiceOn, currentCue?.id]);
 
@@ -220,7 +232,8 @@ export const Hajj3DViewer: React.FC<Hajj3DViewerProps> = ({
   useEffect(() => {
     if (!sceneRef.current || !cameraRef.current || !currentCue) return;
     controllerRef.current?.dispose();
-    controllerRef.current = buildHajjScene(currentCue.sceneKey, sceneRef.current, cameraRef.current);
+    const maxAniso = rendererRef.current?.capabilities.getMaxAnisotropy() || 4;
+    controllerRef.current = buildHajjScene(currentCue.sceneKey, sceneRef.current, cameraRef.current, maxAniso);
     controllerRef.current.update(progressRef.current, elapsedRef.current, yawOffsetRef.current, pitchOffsetRef.current);
   }, [currentCue?.sceneKey]);
 
@@ -458,7 +471,7 @@ export const Hajj3DViewer: React.FC<Hajj3DViewerProps> = ({
                   </span>
                   <button
                     type="button"
-                    onClick={() => speakCue(currentCue.title, '', currentDua.arabic)}
+                    onClick={() => playAudioFile(`/audio/duas/${currentDua.id}.mp3`)}
                     style={{
                       background: 'rgba(255,255,255,0.16)',
                       border: '1px solid rgba(255,255,255,0.28)',
