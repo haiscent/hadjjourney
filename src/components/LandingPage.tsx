@@ -13,6 +13,7 @@ import {
   Bus,
   ArrowRight,
   BookOpen,
+  FileCheck2,
 } from 'lucide-react';
 import { EntryCity } from '../data/hajjData';
 import { KaabaLogo } from './KaabaLogo';
@@ -20,7 +21,7 @@ import { KaabaLogo } from './KaabaLogo';
 interface LandingPageProps {
   entryCity: EntryCity;
   onChangeEntryCity: (city: EntryCity) => void;
-  onNavigateTab: (tab: 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'toolkit' | 'contact', stepIdx?: number) => void;
+  onNavigateTab: (tab: 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'paperwork' | 'toolkit' | 'contact', stepIdx?: number) => void;
   onOpenPdf: () => void;
 }
 
@@ -484,6 +485,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               type="button"
               className="pill-btn active-gold"
+              onClick={() => onNavigateTab('paperwork')}
+            >
+              <FileCheck2 size={15} /> Docs, Visa &amp; Nusuk Guide
+            </button>
+            <button
+              type="button"
+              className="pill-btn"
+              style={{ background: 'rgba(255,255,255,0.16)', color: '#fff', borderColor: 'rgba(255,255,255,0.34)' }}
               onClick={() => onNavigateTab('toolkit')}
             >
               <Compass size={15} /> Open Pilgrim Toolkit

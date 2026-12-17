@@ -29,6 +29,7 @@ import {
   Menu,
   X,
   Wrench,
+  FileCheck2,
 } from 'lucide-react';
 import {
   DUAS,
@@ -62,11 +63,14 @@ const PdfExportModal = lazy(() =>
 const PilgrimToolkitView = lazy(() =>
   import('./components/PilgrimToolkitView').then((m) => ({ default: m.PilgrimToolkitView }))
 );
+const PaperworkAndRegistrationView = lazy(() =>
+  import('./components/PaperworkAndRegistrationView').then((m) => ({ default: m.PaperworkAndRegistrationView }))
+);
 const PocketTawafSaiCounter = lazy(() =>
   import('./components/PilgrimToolkitView').then((m) => ({ default: m.PocketTawafSaiCounter }))
 );
 
-type MainTab = 'home' | 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'toolkit' | 'contact';
+type MainTab = 'home' | 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'paperwork' | 'toolkit' | 'contact';
 
 const HASH_TO_TAB: Record<string, MainTab> = {
   '': 'home',
@@ -76,6 +80,8 @@ const HASH_TO_TAB: Record<string, MainTab> = {
   '#madinah-vs-jeddah': 'entry-compare',
   '#calendar': 'calendar',
   '#duas': 'duas',
+  '#registration': 'paperwork',
+  '#paperwork': 'paperwork',
   '#toolkit': 'toolkit',
   '#contact': 'contact',
 };
@@ -87,6 +93,7 @@ const TAB_TO_HASH: Record<MainTab, string> = {
   'entry-compare': '#madinah-vs-jeddah',
   calendar: '#calendar',
   duas: '#duas',
+  paperwork: '#registration',
   toolkit: '#toolkit',
   contact: '#contact',
 };
@@ -265,7 +272,7 @@ export function App() {
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '12px',
+            gap: '8px',
           }}
         >
           {/* Website Brand */}
@@ -299,70 +306,78 @@ export function App() {
           </button>
 
           {/* Primary Desktop Navigation Links */}
-          <nav className="desktop-nav" aria-label="Primary Navigation">
+          <nav className="desktop-nav" aria-label="Primary Navigation" style={{ gap: '3px' }}>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'home' ? 'active-gold' : ''}`}
-              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
+              style={{ padding: '4px 8px', fontSize: '0.73rem' }}
               onClick={() => setMainTab('home')}
             >
-              <Home size={13} /> Home
+              <Home size={12} /> Home
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'simulator' ? 'active-gold' : ''}`}
-              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
+              style={{ padding: '4px 8px', fontSize: '0.73rem' }}
               onClick={() => setMainTab('simulator')}
             >
-              <Compass size={13} /> Simulator
+              <Compass size={12} /> Simulator
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'real-map' ? 'active-gold' : ''}`}
-              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
+              style={{ padding: '4px 8px', fontSize: '0.73rem' }}
               onClick={() => setMainTab('real-map')}
             >
-              <MapIcon size={13} /> Geographic Map
+              <MapIcon size={12} /> Map
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'entry-compare' ? 'active-gold' : ''}`}
-              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
+              style={{ padding: '4px 8px', fontSize: '0.73rem' }}
               onClick={() => setMainTab('entry-compare')}
             >
-              <Plane size={13} /> Madinah vs. Jeddah
+              <Plane size={12} /> MED vs. JED
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'calendar' ? 'active-gold' : ''}`}
-              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
+              style={{ padding: '4px 8px', fontSize: '0.73rem' }}
               onClick={() => setMainTab('calendar')}
             >
-              <Calendar size={13} /> Calendar &amp; Nusuk
+              <Calendar size={12} /> Calendar
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'duas' ? 'active-gold' : ''}`}
-              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
+              style={{ padding: '4px 8px', fontSize: '0.73rem' }}
               onClick={() => setMainTab('duas')}
             >
-              <BookOpen size={13} /> Du‘as ({Object.keys(DUAS).length})
+              <BookOpen size={12} /> Du‘as ({Object.keys(DUAS).length})
+            </button>
+            <button
+              type="button"
+              className={`pill-btn ${mainTab === 'paperwork' ? 'active-gold' : ''}`}
+              style={{ padding: '4px 8px', fontSize: '0.73rem' }}
+              onClick={() => setMainTab('paperwork')}
+            >
+              <FileCheck2 size={12} /> Docs &amp; Visa
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'toolkit' ? 'active-gold' : ''}`}
-              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
+              style={{ padding: '4px 8px', fontSize: '0.73rem' }}
               onClick={() => setMainTab('toolkit')}
             >
-              <Wrench size={13} /> Toolkit
+              <Wrench size={12} /> Toolkit
             </button>
             <button
               type="button"
               className={`pill-btn ${mainTab === 'contact' ? 'active-gold' : ''}`}
-              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
+              style={{ padding: '4px 8px', fontSize: '0.73rem' }}
               onClick={() => setMainTab('contact')}
             >
-              <Mail size={13} /> Contact
+              <Mail size={12} /> Contact
             </button>
           </nav>
 
@@ -401,6 +416,7 @@ export function App() {
                   ['entry-compare', 'Madinah vs. Jeddah', Plane],
                   ['calendar', 'Calendar & Nusuk', Calendar],
                   ['duas', `Du‘as (${Object.keys(DUAS).length})`, BookOpen],
+                  ['paperwork', 'Docs & Visa', FileCheck2],
                   ['toolkit', 'Pilgrim Toolkit', Wrench],
                   ['contact', 'Contact', Mail],
                 ] as [MainTab, string, typeof Home][]
@@ -986,6 +1002,12 @@ export function App() {
         )}
 
         {mainTab === 'duas' && <DuaTreasuryView />}
+
+        {mainTab === 'paperwork' && (
+          <Suspense fallback={<LazyFallback label="Loading Hajj Registration, Visa & Paperwork Guide..." />}>
+            <PaperworkAndRegistrationView entryCity={entryCity} hajjType={hajjType} genderView={genderView} />
+          </Suspense>
+        )}
 
         {mainTab === 'toolkit' && (
           <Suspense fallback={<LazyFallback label="Loading Pilgrim Toolkit..." />}>

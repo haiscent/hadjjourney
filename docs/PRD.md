@@ -91,7 +91,8 @@ Must cover every stage sequentially with Hijri dates, Arabic day names, Ihram st
 
 ## 5. Implemented Companion Features (Pilgrim Toolkit) & Future Roadmap
 
-- **Implemented in v1.1 (Pilgrim Toolkit `#toolkit`):**
+- **Implemented in v1.1 (Docs & Visa `#registration` + Pilgrim Toolkit `#toolkit`):**
+  0. **Registration, Visa & Administrative Paperwork (`#registration`):** Complete channel comparison (Nusuk Direct `hajj.nusuk.sa` vs. National Quotas vs. Saudi Domestic/Iqama), 4-phase annual timeline, eWallet SAR funding rules, `localStorage`-persisted document & mandatory vaccination checklist (ACYW Meningitis, Polio, COVID-19, Flu, medical fitness exclusions), 3-tier travel agency/hotel/flight rules, and Nusuk Card / Rawdah / Adahi permit guidelines.
   1. **Live Tawaf & Sa‘i Pocket Counter:** One-thumb `0–7` counter with optional vibration feedback, `localStorage` persistence, and round-by-round du‘a/Raml/Green Lights guidance (embedded in Simulator Stages 3 & 7 and in `#toolkit`).
   2. **Interactive Packing, Document & Nusuk Checklist:** Persisted readiness list tailored dynamically to landing city (Jeddah carry-on vs. Madinah checked) and Men/Women rulings.
   3. **Fiqh “What If?” & Mistake / *Dam* Quick-Solver:** Practical troubleshooting Q&A for forgotten Ihram rules, unsure Tawaf counts, Hatim entry, menstruation rulings, and Hady alternatives.
