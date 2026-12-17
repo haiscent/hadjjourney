@@ -31,8 +31,8 @@ export const HAJJ_GEO_PLACES: HajjGeoPlace[] = [
     name: 'Al-Mas‘a (Mount Safa & Marwah)',
     arabic: 'المسعى — الصفا والمروة',
     category: 'haram',
-    lat: 21.4228,
-    lng: 39.8273,
+    lat: 21.4237,
+    lng: 39.8292,
     dayOrStage: 'Umrah & 10th Dhul Hijjah Sa‘i',
     description: 'Enclosed 450m corridor (~3.15 km total for 7 laps) starting at Safa and ending at Marwah.',
   },
@@ -455,14 +455,14 @@ export const RealHajjMap: React.FC<RealHajjMapProps> = ({ entryCity, onChangeEnt
         </div>
 
         {/* Map + Place Directory Split */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(300px, 1.45fr) minmax(250px, 1fr)', gap: '16px', alignItems: 'stretch' }}>
+        <div className="map-layout-grid">
           {/* Actual Leaflet Map */}
-          <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid var(--border)', minHeight: '470px', position: 'relative' }}>
-            <div ref={mapContainerRef} style={{ width: '100%', height: '100%', minHeight: '470px' }} />
+          <div className="map-leaflet-box">
+            <div ref={mapContainerRef} style={{ width: '100%', height: '100%', minHeight: '360px' }} />
           </div>
 
           {/* Interactive Directory of Places */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '490px' }}>
+          <div className="map-directory-box">
             <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
               {(['all', 'haram', 'mashair', 'miqat', 'airport', 'madinah'] as const).map((cat) => (
                 <button

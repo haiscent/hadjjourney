@@ -257,10 +257,22 @@ export const ContactFormView: React.FC<ContactFormViewProps> = ({ entryCity, haj
 
         <div className="card" style={{ padding: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 800, color: 'var(--bg-emerald-deep)', marginBottom: '8px' }}>
-            <ShieldCheck size={18} color="var(--gold)" /> Site Owner Setup Note
+            <ShieldCheck size={18} color="var(--gold)" /> Official Nusuk Portal &amp; Inquiry Support
           </div>
-          <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-muted)', lineHeight: 1.65 }}>
-            Because <strong>hadjjourney.com</strong> deploys as a static site on Replit, this form submits via <strong>FormSubmit</strong> directly to <code>admin@hadjjourney.com</code> with no backend server required. On your very first live submission, check <code>admin@hadjjourney.com</code> once and click FormSubmit’s activation link. (Alternatively, set <code>VITE_CONTACT_ENDPOINT</code> in Replit Secrets to use Formspree or a custom API.)
+          <p style={{ margin: '0 0 10px', fontSize: '0.84rem', color: 'var(--ink-muted)', lineHeight: 1.65 }}>
+            For official government Hajj visas, Rawdah bookings, and Mashair camp allocations, always verify through the Kingdom of Saudi Arabia’s official portal:
+          </p>
+          <a
+            href="https://www.nusuk.sa"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pill-btn active"
+            style={{ textDecoration: 'none', marginBottom: '12px', fontSize: '0.82rem' }}
+          >
+            Visit Official Nusuk Portal (nusuk.sa)
+          </a>
+          <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--ink-muted)', lineHeight: 1.6 }}>
+            When emailing <strong>hadjjourney.com</strong>, your currently selected arrival city and Nusuk context are automatically attached so our team can respond accurately.
           </p>
         </div>
       </div>

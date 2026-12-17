@@ -81,16 +81,20 @@ Must cover every stage sequentially with Hijri dates, Arabic day names, Ihram st
 
 ## 4. Non-Functional Requirements
 
-- **NFR-1 Zero Backend Requirement:** Runs 100% client-side as a static Vite React bundle; user email addresses and progress remain strictly in browser memory with no external tracking or server storage.
+- **NFR-1 Zero Backend Requirement & Local Persistence:** Runs 100% client-side as a static Vite React bundle; pilgrim preferences (`entryCity`, `hajjType`, `genderView`, `showMadhabNotes`), reviewed stages, packing checklist items, and live Tawaf/Sa‘i counter state persist locally via `localStorage` with no external server storage.
 - **NFR-2 Typography & RTL Integrity:** Uses Google Fonts `Amiri` for crisp RTL Arabic script with diacritics, `Cormorant Garamond` for headings, and `Plus Jakarta Sans` for UI text, with system font fallbacks.
-- **NFR-3 Browser Compatibility & Responsiveness:** Responsive CSS Grid and Flexbox layouts across desktop and mobile viewports; zero TypeScript strict-mode errors (`tsc -b`).
+- **NFR-3 Browser Compatibility, Accessibility & Responsiveness:** Responsive mobile drawer navigation, collapsible filter summary bar, mobile card layouts for tables, keyboard/ARIA accessibility on dialogs, scrubbers, and interactive SVG nodes; zero TypeScript strict-mode errors (`tsc -b`).
 - **NFR-4 Print & PDF Fidelity:** PDF rasterization at `2x` scale (`html2canvas`) ensures identical Arabic glyph shaping across platforms without missing font embeds.
+- **NFR-5 Field Performance & Offline PWA:** On-demand route/module code splitting (`React.lazy`), optimized WebP panoramic imagery (`<=1600px`), and a production Service Worker (`/sw.js`) + `/manifest.webmanifest` for offline reliability in Makkah, Mina, and Arafah.
 
 ---
 
-## 5. Future Roadmap (Out of Scope for v1.0.0)
+## 5. Implemented Companion Features (Pilgrim Toolkit) & Future Roadmap
 
-1. **Qari Audio Recordings:** Replace/augment Web Speech API TTS with studio-recorded MP3 audio for Talbiyah and key du‘as.
-2. **Optional Backend Mail Relay:** Add an optional serverless endpoint (e.g., Resend / Nodemailer SMTP) to email the generated PDF directly as a server-sent MIME attachment without opening a mail client.
-3. **Offline PWA Support:** Cache static assets, du‘as, and simplified vector map tiles via a Service Worker for use inside Makkah and Mina with limited cellular connectivity.
-4. **Multilingual Localization:** Add Urdu, Bahasa Indonesia/Melayu, Turkish, and French UI translations.
+- **Implemented in v1.1 (Pilgrim Toolkit `#toolkit`):**
+  1. **Live Tawaf & Sa‘i Pocket Counter:** One-thumb `0–7` counter with optional vibration feedback, `localStorage` persistence, and round-by-round du‘a/Raml/Green Lights guidance (embedded in Simulator Stages 3 & 7 and in `#toolkit`).
+  2. **Interactive Packing, Document & Nusuk Checklist:** Persisted readiness list tailored dynamically to landing city (Jeddah carry-on vs. Madinah checked) and Men/Women rulings.
+  3. **Fiqh “What If?” & Mistake / *Dam* Quick-Solver:** Practical troubleshooting Q&A for forgotten Ihram rules, unsure Tawaf counts, Hatim entry, menstruation rulings, and Hady alternatives.
+  4. **Extreme Heat Safety & Live Qiblah Finder:** Saudi emergency numbers (`911`/`997`, `937`, `1966`), heatstroke precautions (`45°C+`), and Great-Circle GPS Qiblah bearing & distance to the Holy Kaaba (`21.4225° N, 39.8262° E`).
+- **Remaining Roadmap:**
+  1. **Multilingual Localization:** Add Urdu, Bahasa Indonesia/Melayu, Turkish, and French UI translations.

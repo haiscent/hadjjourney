@@ -274,12 +274,23 @@ export const MiqatMapVisualizer: React.FC<MiqatMapVisualizerProps> = ({ entryCit
             {/* 5 Miqat clickable nodes */}
             {MIQAT_POINTS.map((m) => {
               const isSelected = m.id === activeMiqat.id;
+              const isJuhfah = m.id === 'al-juhfah';
               return (
                 <g
                   key={m.id}
                   transform={`translate(${m.x}, ${m.y})`}
-                  style={{ cursor: 'pointer' }}
+                  style={{ cursor: 'pointer', outline: 'none' }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Select Miqat ${m.name}`}
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedMiqatId(m.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedMiqatId(m.id);
+                    }
+                  }}
                 >
                   <circle
                     r={isSelected ? 9 : 6.5}
@@ -288,12 +299,13 @@ export const MiqatMapVisualizer: React.FC<MiqatMapVisualizerProps> = ({ entryCit
                     strokeWidth={isSelected ? 2.5 : 2}
                   />
                   <text
-                    x={m.id === 'al-juhfah' ? -15 : 13}
-                    y={4}
-                    textAnchor={m.id === 'al-juhfah' ? 'end' : 'start'}
+                    x={isJuhfah ? 0 : 13}
+                    y={isJuhfah ? 20 : 4}
+                    textAnchor={isJuhfah ? 'middle' : 'start'}
                     fill="#181A18"
                     fontSize="10"
                     fontWeight={isSelected ? '800' : '600'}
+                    style={{ paintOrder: 'stroke', stroke: '#FAF7F0', strokeWidth: 3.2, strokeLinejoin: 'round' }}
                   >
                     {m.name.split(' (')[0]}
                   </text>

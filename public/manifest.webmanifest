@@ -1,0 +1,21 @@
+{
+  "name": "hadjjourney.com — Complete Interactive Hajj Guide",
+  "short_name": "hadjjourney",
+  "description": "Step-by-step interactive Hajj guide, 3D POV simulator, GPS map, Arabic du‘as, offline Tawaf/Sa‘i counter, and printable PDF.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef6fc",
+  "theme_color": "#256b94",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/images/kaaba-hero.jpg",
+      "sizes": "1200x1200",
+      "type": "image/jpeg"
+    }
+  ]
+}

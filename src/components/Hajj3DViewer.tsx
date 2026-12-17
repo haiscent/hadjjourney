@@ -380,15 +380,7 @@ export const Hajj3DViewer: React.FC<Hajj3DViewerProps> = ({
 
       {/* 3D WebGL Viewport (Unobstructed Panoramic View) */}
       <div
-        style={{
-          position: 'relative',
-          width: '100%',
-          height: isCinema ? 'calc(100vh - 280px)' : '440px',
-          minHeight: '340px',
-          cursor: 'grab',
-          userSelect: 'none',
-          touchAction: 'none',
-        }}
+        className={`pov-canvas-frame ${isCinema ? 'cinema' : ''}`}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
@@ -438,7 +430,7 @@ export const Hajj3DViewer: React.FC<Hajj3DViewerProps> = ({
             display: 'grid',
             gridTemplateColumns: currentDua ? 'repeat(auto-fit, minmax(275px, 1fr))' : '1fr',
             gap: '12px',
-            alignItems: 'center',
+            alignItems: 'start',
           }}
         >
           <div style={{ fontSize: '0.83rem', display: 'flex', flexDirection: 'column', gap: '5px' }}>
@@ -477,12 +469,14 @@ export const Hajj3DViewer: React.FC<Hajj3DViewerProps> = ({
                     border: '1px solid rgba(255,255,255,0.28)',
                     color: '#fff',
                     borderRadius: '999px',
-                    padding: '3px 9px',
+                    padding: '4px 10px',
                     fontSize: '0.72rem',
                     cursor: 'pointer',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0,
                   }}
                 >
                   <Volume2 size={11} /> Recite Arabic
@@ -514,92 +508,91 @@ export const Hajj3DViewer: React.FC<Hajj3DViewerProps> = ({
           gap: '8px',
         }}
       >
-        {/* Scrubbing progress bar */}
-        <div
+        {/* Accessible Scrubbing Progress Bar */}
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={Math.round(progress * 100)}
+          aria-label="3D POV scene playback progress"
+          className="pov-scrubber"
           style={{
-            height: '5px',
-            borderRadius: '999px',
-            background: 'rgba(37, 107, 148, 0.16)',
-            overflow: 'hidden',
-            cursor: 'pointer',
+            background: `linear-gradient(90deg, #256b94 0%, #b68936 ${Math.round(progress * 100)}%, rgba(37, 107, 148, 0.16) ${Math.round(progress * 100)}%)`,
           }}
-          onClick={(e) => {
-            const rect = e.currentTarget.getBoundingClientRect();
-            const ratio = THREE.MathUtils.clamp((e.clientX - rect.left) / rect.width, 0, 1);
+          onChange={(e) => {
+            const ratio = Math.min(1, Math.max(0, Number(e.target.value) / 100));
             progressRef.current = ratio;
             setProgress(ratio);
           }}
-        >
-          <div
-            style={{
-              height: '100%',
-              width: `${Math.round(progress * 100)}%`,
-              background: 'linear-gradient(90deg, #256b94 0%, #b68936 100%)',
-              transition: 'width 60ms linear',
-            }}
-          />
-        </div>
+        />
 
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-          {/* Play / Pause & Sub-step pills */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="pill-btn active"
-              style={{ padding: '5px 12px', fontSize: '0.78rem' }}
-              onClick={() => {
-                if (!playing && progress >= 0.99) {
-                  progressRef.current = 0;
-                  setProgress(0);
-                }
-                setPlaying((p) => !p);
-              }}
-            >
-              {playing ? <Pause size={14} /> : <Play size={14} />}
-              {playing ? 'Pause' : progress >= 0.99 ? 'Replay' : 'Play POV'}
-            </button>
-
-            <button
-              type="button"
-              className="pill-btn"
-              style={{ padding: '5px 9px', fontSize: '0.78rem' }}
-              onClick={() => handleSelectCue(Math.max(0, cueIndex - 1))}
-              disabled={cueIndex === 0}
-            >
-              <ChevronLeft size={14} />
-            </button>
-
-            {cues.map((c, idx) => (
+          {/* Grouped Transport Buttons + Scrollable Sub-Step Strip */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', flex: '1 1 280px', minWidth: 0 }}>
+            <div className="pov-transport-row">
               <button
-                key={c.id}
                 type="button"
-                className={`pill-btn ${idx === cueIndex ? 'active-gold' : ''}`}
-                style={{ padding: '4px 10px', fontSize: '0.75rem' }}
-                onClick={() => handleSelectCue(idx)}
+                className="pill-btn active"
+                style={{ padding: '5px 12px', fontSize: '0.78rem' }}
+                onClick={() => {
+                  if (!playing && progress >= 0.99) {
+                    progressRef.current = 0;
+                    setProgress(0);
+                  }
+                  setPlaying((p) => !p);
+                }}
               >
-                {c.title.split(':')[0]}
+                {playing ? <Pause size={14} /> : <Play size={14} />}
+                {playing ? 'Pause' : progress >= 0.99 ? 'Replay' : 'Play POV'}
               </button>
-            ))}
 
-            <button
-              type="button"
-              className="pill-btn"
-              style={{ padding: '5px 9px', fontSize: '0.78rem' }}
-              onClick={() => handleSelectCue(Math.min(cues.length - 1, cueIndex + 1))}
-              disabled={cueIndex === cues.length - 1}
-            >
-              <ChevronRight size={14} />
-            </button>
+              <button
+                type="button"
+                className="pill-btn"
+                aria-label="Previous sub-step"
+                style={{ padding: '5px 9px', fontSize: '0.78rem' }}
+                onClick={() => handleSelectCue(Math.max(0, cueIndex - 1))}
+                disabled={cueIndex === 0}
+              >
+                <ChevronLeft size={14} />
+              </button>
 
-            <button
-              type="button"
-              className="pill-btn"
-              style={{ padding: '5px 9px', fontSize: '0.75rem' }}
-              onClick={() => handleSelectCue(0)}
-              title="Restart this stage from sub-step 1"
-            >
-              <RotateCcw size={13} />
-            </button>
+              <button
+                type="button"
+                className="pill-btn"
+                aria-label="Next sub-step"
+                style={{ padding: '5px 9px', fontSize: '0.78rem' }}
+                onClick={() => handleSelectCue(Math.min(cues.length - 1, cueIndex + 1))}
+                disabled={cueIndex === cues.length - 1}
+              >
+                <ChevronRight size={14} />
+              </button>
+
+              <button
+                type="button"
+                className="pill-btn"
+                aria-label="Restart stage from sub-step 1"
+                style={{ padding: '5px 9px', fontSize: '0.75rem' }}
+                onClick={() => handleSelectCue(0)}
+                title="Restart this stage from sub-step 1"
+              >
+                <RotateCcw size={13} />
+              </button>
+            </div>
+
+            <div className="pov-substep-strip timeline-scroll">
+              {cues.map((c, idx) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  className={`pill-btn ${idx === cueIndex ? 'active-gold' : ''}`}
+                  style={{ padding: '4px 10px', fontSize: '0.75rem', flexShrink: 0 }}
+                  onClick={() => handleSelectCue(idx)}
+                >
+                  {c.title.split(':')[0]}
+                </button>
+              ))}
+            </div>
           </div>
 
           {hasNextStage && (

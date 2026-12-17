@@ -42,6 +42,15 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
     setLastGeneratedFile(null);
   }, [entryCity, hajjType, genderView, showMadhabNotes]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const triggerDownload = (blob: Blob, filename: string) => {
@@ -106,6 +115,9 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pdf-modal-title"
       style={{
         position: 'fixed',
         inset: 0,
@@ -129,7 +141,7 @@ export const PdfExportModal: React.FC<PdfExportModalProps> = ({
             <span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--gold)' }}>
               Export Printable Guide
             </span>
-            <h3 className="font-serif-display" style={{ margin: '2px 0 0', fontSize: '1.5rem', color: 'var(--bg-emerald-deep)' }}>
+            <h3 id="pdf-modal-title" className="font-serif-display" style={{ margin: '2px 0 0', fontSize: '1.5rem', color: 'var(--bg-emerald-deep)' }}>
               On-Demand Complete Hajj PDF
             </h3>
           </div>

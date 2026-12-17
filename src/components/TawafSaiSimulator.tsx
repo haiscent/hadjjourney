@@ -301,7 +301,7 @@ export const TawafSaiSimulator: React.FC<TawafSaiSimulatorProps> = ({ mode = 'ar
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(270px, 1.15fr) minmax(240px, 1fr)', gap: '16px', alignItems: 'center' }}>
           {/* SVG Sa'i Corridor */}
           <div style={{ background: '#F6F1E3', borderRadius: '16px', border: '1px solid var(--border)', padding: '12px' }}>
-            <svg viewBox="0 0 420 240" style={{ width: '100%', height: 'auto', display: 'block' }}>
+            <svg viewBox="-12 0 444 240" style={{ width: '100%', height: 'auto', display: 'block' }}>
               {/* Mas'a Track */}
               <rect x="35" y="70" width="350" height="100" rx="16" fill="#FDFBF5" stroke="#E3DBC8" strokeWidth="2" />
 

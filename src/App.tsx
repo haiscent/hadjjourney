@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   Plane,
   Bus,
@@ -8,6 +8,8 @@ import {
   Users,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
   CheckCircle2,
   AlertTriangle,
   Scale,
@@ -24,6 +26,9 @@ import {
   Home,
   Eye,
   Layers,
+  Menu,
+  X,
+  Wrench,
 } from 'lucide-react';
 import {
   DUAS,
@@ -41,14 +46,27 @@ import { DuaCard } from './components/DuaCard';
 import { MadinahVsJeddahCompare } from './components/MadinahVsJeddahCompare';
 import { CalendarAndNusukView } from './components/CalendarAndNusukView';
 import { DuaTreasuryView } from './components/DuaTreasuryView';
-import { RealHajjMap } from './components/RealHajjMap';
-import { PdfExportModal } from './components/PdfExportModal';
 import { LandingPage } from './components/LandingPage';
 import { ContactFormView } from './components/ContactFormView';
 import { KaabaLogo } from './components/KaabaLogo';
-import { Hajj3DViewer } from './components/Hajj3DViewer';
 
-type MainTab = 'home' | 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'contact';
+const Hajj3DViewer = lazy(() =>
+  import('./components/Hajj3DViewer').then((m) => ({ default: m.Hajj3DViewer }))
+);
+const RealHajjMap = lazy(() =>
+  import('./components/RealHajjMap').then((m) => ({ default: m.RealHajjMap }))
+);
+const PdfExportModal = lazy(() =>
+  import('./components/PdfExportModal').then((m) => ({ default: m.PdfExportModal }))
+);
+const PilgrimToolkitView = lazy(() =>
+  import('./components/PilgrimToolkitView').then((m) => ({ default: m.PilgrimToolkitView }))
+);
+const PocketTawafSaiCounter = lazy(() =>
+  import('./components/PilgrimToolkitView').then((m) => ({ default: m.PocketTawafSaiCounter }))
+);
+
+type MainTab = 'home' | 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'toolkit' | 'contact';
 
 const HASH_TO_TAB: Record<string, MainTab> = {
   '': 'home',
@@ -58,6 +76,7 @@ const HASH_TO_TAB: Record<string, MainTab> = {
   '#madinah-vs-jeddah': 'entry-compare',
   '#calendar': 'calendar',
   '#duas': 'duas',
+  '#toolkit': 'toolkit',
   '#contact': 'contact',
 };
 
@@ -68,8 +87,28 @@ const TAB_TO_HASH: Record<MainTab, string> = {
   'entry-compare': '#madinah-vs-jeddah',
   calendar: '#calendar',
   duas: '#duas',
+  toolkit: '#toolkit',
   contact: '#contact',
 };
+
+function readStored<T>(key: string, fallback: T, validate?: (val: unknown) => boolean): T {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (raw === null) return fallback;
+    const parsed = JSON.parse(raw);
+    if (validate && !validate(parsed)) return fallback;
+    return parsed as T;
+  } catch {
+    return fallback;
+  }
+}
+
+const LazyFallback: React.FC<{ label?: string }> = ({ label = 'Loading module...' }) => (
+  <div className="card" style={{ padding: '28px', textAlign: 'center', color: 'var(--ink-muted)', fontSize: '0.9rem' }}>
+    {label}
+  </div>
+);
 
 declare global {
   interface Window {
@@ -85,14 +124,33 @@ function getInitialTabFromHash(): MainTab {
 
 export function App() {
   const [mainTab, setMainTab] = useState<MainTab>(getInitialTabFromHash);
-  const [entryCity, setEntryCity] = useState<EntryCity>('madinah');
-  const [hajjType, setHajjType] = useState<HajjType>('tamattu');
-  const [genderView, setGenderView] = useState<GenderView>('both');
-  const [showMadhabNotes, setShowMadhabNotes] = useState<boolean>(true);
-  const [stepIndex, setStepIndex] = useState<number>(0);
-  const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({});
+  const [entryCity, setEntryCity] = useState<EntryCity>(() =>
+    readStored<EntryCity>('hj_entry_city', 'madinah', (v) => v === 'madinah' || v === 'jeddah')
+  );
+  const [hajjType, setHajjType] = useState<HajjType>(() =>
+    readStored<HajjType>('hj_hajj_type', 'tamattu', (v) => v === 'tamattu' || v === 'qiran' || v === 'ifrad')
+  );
+  const [genderView, setGenderView] = useState<GenderView>(() =>
+    readStored<GenderView>('hj_gender_view', 'both', (v) => v === 'both' || v === 'men' || v === 'women')
+  );
+  const [showMadhabNotes, setShowMadhabNotes] = useState<boolean>(() =>
+    readStored<boolean>('hj_madhab_notes', true, (v) => typeof v === 'boolean')
+  );
+  const [stepIndex, setStepIndex] = useState<number>(() =>
+    readStored<number>(
+      'hj_step_index',
+      0,
+      (v) => typeof v === 'number' && v >= 0 && v < HAJJ_STEPS.length
+    )
+  );
+  const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>(() =>
+    readStored<Record<string, boolean>>('hj_completed_steps', {}, (v) => !!v && typeof v === 'object')
+  );
   const [pdfModalOpen, setPdfModalOpen] = useState<boolean>(false);
   const [visualPerspective, setVisualPerspective] = useState<'3d' | '2d' | 'both'>('3d');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [filtersExpanded, setFiltersExpanded] = useState<boolean>(false);
+  const timelineStripRef = useRef<HTMLDivElement | null>(null);
 
   const currentStep = HAJJ_STEPS[stepIndex];
 
@@ -122,10 +180,34 @@ export function App() {
   const completedCount = Object.values(completedSteps).filter(Boolean).length;
 
   useEffect(() => {
+    try {
+      window.localStorage.setItem('hj_entry_city', JSON.stringify(entryCity));
+      window.localStorage.setItem('hj_hajj_type', JSON.stringify(hajjType));
+      window.localStorage.setItem('hj_gender_view', JSON.stringify(genderView));
+      window.localStorage.setItem('hj_madhab_notes', JSON.stringify(showMadhabNotes));
+      window.localStorage.setItem('hj_step_index', JSON.stringify(stepIndex));
+      window.localStorage.setItem('hj_completed_steps', JSON.stringify(completedSteps));
+    } catch {
+      // ignore localStorage failures
+    }
+  }, [entryCity, hajjType, genderView, showMadhabNotes, stepIndex, completedSteps]);
+
+  useEffect(() => {
+    const strip = timelineStripRef.current;
+    if (!strip || mainTab !== 'simulator') return;
+    const activeBtn = strip.children[stepIndex] as HTMLElement | undefined;
+    if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+      activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [stepIndex, mainTab]);
+
+  useEffect(() => {
     const hash = TAB_TO_HASH[mainTab];
     if (window.location.hash !== hash && !(mainTab === 'home' && window.location.hash === '')) {
       window.history.replaceState(null, '', hash);
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setMobileMenuOpen(false);
     const pagePath = `/${hash === '#home' ? '' : hash}`;
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'page_view', {
@@ -155,6 +237,7 @@ export function App() {
     if (typeof targetStep === 'number') {
       setStepIndex(targetStep);
     }
+    setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -215,8 +298,8 @@ export function App() {
             </div>
           </button>
 
-          {/* Primary Website Navigation Links */}
-          <nav style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', alignItems: 'center' }}>
+          {/* Primary Desktop Navigation Links */}
+          <nav className="desktop-nav" aria-label="Primary Navigation">
             <button
               type="button"
               className={`pill-btn ${mainTab === 'home' ? 'active-gold' : ''}`}
@@ -267,6 +350,14 @@ export function App() {
             </button>
             <button
               type="button"
+              className={`pill-btn ${mainTab === 'toolkit' ? 'active-gold' : ''}`}
+              style={{ padding: '5px 11px', fontSize: '0.78rem' }}
+              onClick={() => setMainTab('toolkit')}
+            >
+              <Wrench size={13} /> Toolkit
+            </button>
+            <button
+              type="button"
               className={`pill-btn ${mainTab === 'contact' ? 'active-gold' : ''}`}
               style={{ padding: '5px 11px', fontSize: '0.78rem' }}
               onClick={() => setMainTab('contact')}
@@ -275,8 +366,8 @@ export function App() {
             </button>
           </nav>
 
-          {/* PDF Export Action */}
-          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          {/* Header Actions (PDF + Mobile Hamburger) */}
+          <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
             <button
               type="button"
               className="pill-btn active-gold"
@@ -285,8 +376,48 @@ export function App() {
             >
               <FileDown size={14} /> PDF Guide
             </button>
+            <button
+              type="button"
+              className="pill-btn mobile-only-btn"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              style={{ padding: '6px 10px', fontSize: '0.78rem' }}
+              onClick={() => setMobileMenuOpen((o) => !o)}
+            >
+              {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />} Menu
+            </button>
           </div>
         </div>
+
+        {/* Mobile Collapsible Navigation Drawer */}
+        {mobileMenuOpen && (
+          <nav className="mobile-nav-drawer" aria-label="Mobile Navigation">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '6px' }}>
+              {(
+                [
+                  ['home', 'Home', Home],
+                  ['simulator', '3D Simulator', Compass],
+                  ['real-map', 'Geographic Map', MapIcon],
+                  ['entry-compare', 'Madinah vs. Jeddah', Plane],
+                  ['calendar', 'Calendar & Nusuk', Calendar],
+                  ['duas', `Du‘as (${Object.keys(DUAS).length})`, BookOpen],
+                  ['toolkit', 'Pilgrim Toolkit', Wrench],
+                  ['contact', 'Contact', Mail],
+                ] as [MainTab, string, typeof Home][]
+              ).map(([tabId, label, Icon]) => (
+                <button
+                  key={tabId}
+                  type="button"
+                  className={`pill-btn ${mainTab === tabId ? 'active-gold' : ''}`}
+                  style={{ padding: '7px 10px', fontSize: '0.8rem', justifyContent: 'flex-start' }}
+                  onClick={() => setMainTab(tabId)}
+                >
+                  <Icon size={14} /> {label}
+                </button>
+              ))}
+            </div>
+          </nav>
+        )}
       </header>
 
       {/* Landing Page View */}
@@ -301,9 +432,24 @@ export function App() {
 
       {/* Pilgrim Configuration Bar (Shown on Interactive Tool Pages) */}
       {mainTab !== 'home' && (
-        <section className="sacred-pattern" style={{ color: '#fff', padding: '16px 20px', borderBottom: '2px solid var(--gold)' }}>
-          <div style={{ maxWidth: '1260px', margin: '0 auto', display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+        <section className="sacred-pattern" style={{ color: '#fff', padding: '12px 20px', borderBottom: '2px solid var(--gold)' }}>
+          <div style={{ maxWidth: '1260px', margin: '0 auto' }}>
+            <button
+              type="button"
+              className="filter-collapse-toggle"
+              aria-expanded={filtersExpanded}
+              onClick={() => setFiltersExpanded((e) => !e)}
+            >
+              <span>
+                Settings: <strong>{entryCity === 'madinah' ? 'Madinah (MED)' : 'Jeddah (JED)'}</strong> •{' '}
+                <strong>{hajjType === 'tamattu' ? 'Tamattu‘' : hajjType === 'qiran' ? 'Qiran' : 'Ifrad'}</strong> •{' '}
+                <strong>{genderView === 'both' ? 'Men & Women' : genderView === 'men' ? 'Men' : 'Women'}</strong> ({completedCount}/{HAJJ_STEPS.length})
+              </span>
+              {filtersExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+            </button>
+
+            <div className={`filter-bar-grid ${filtersExpanded ? '' : 'collapsed-mobile'}`}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--gold-bright)' }}>
                 Landing City:
               </span>
@@ -367,6 +513,7 @@ export function App() {
                 Reviewed: <strong>{completedCount}/{HAJJ_STEPS.length}</strong>
               </span>
             </div>
+            </div>
           </div>
         </section>
       )}
@@ -378,41 +525,62 @@ export function App() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
             {/* Horizontal Hijri Day Timeline */}
             <div className="card" style={{ padding: '12px 14px' }}>
-              <div className="timeline-scroll" style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '6px' }}>
-                {HAJJ_STEPS.map((s, idx) => {
-                  const isActive = idx === stepIndex;
-                  const isDone = !!completedSteps[s.id];
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      onClick={() => setStepIndex(idx)}
-                      style={{
-                        minWidth: '158px',
-                        textAlign: 'left',
-                        padding: '9px 12px',
-                        borderRadius: '12px',
-                        border: isActive ? '2px solid var(--bg-emerald-deep)' : '1px solid var(--border)',
-                        background: isActive ? 'var(--bg-emerald-deep)' : isDone ? 'var(--bg-emerald-soft)' : 'var(--bg-parchment)',
-                        color: isActive ? '#fff' : 'var(--ink)',
-                        cursor: 'pointer',
-                        transition: 'all 0.15s ease',
-                        flexShrink: 0,
-                      }}
-                    >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.7rem', fontWeight: 700, opacity: isActive ? 0.9 : 0.75 }}>
-                        <span>STEP {idx + 1}</span>
-                        {isDone && <CheckCircle2 size={13} color={isActive ? '#e2b862' : '#256b94'} />}
-                      </div>
-                      <div style={{ fontSize: '0.76rem', fontWeight: 700, color: isActive ? 'var(--gold-bright)' : 'var(--gold)', marginTop: '2px' }}>
-                        {s.hijriDate.split(' (')[0]}
-                      </div>
-                      <div style={{ fontSize: '0.82rem', fontWeight: 700, marginTop: '2px', lineHeight: 1.25 }}>
-                        {s.title.split(':')[0]}
-                      </div>
-                    </button>
-                  );
-                })}
+              <div className="timeline-nav-wrap">
+                <button
+                  type="button"
+                  className="pill-btn"
+                  aria-label="Scroll stages left"
+                  style={{ padding: '0 8px', alignSelf: 'center', height: '38px', flexShrink: 0 }}
+                  onClick={() => timelineStripRef.current?.scrollBy({ left: -240, behavior: 'smooth' })}
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <div ref={timelineStripRef} className="timeline-scroll" style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '6px', flex: 1 }}>
+                  {HAJJ_STEPS.map((s, idx) => {
+                    const isActive = idx === stepIndex;
+                    const isDone = !!completedSteps[s.id];
+                    const shortLabel = s.title.includes(': ') ? s.title.split(': ')[1] : s.title;
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setStepIndex(idx)}
+                        style={{
+                          minWidth: '166px',
+                          textAlign: 'left',
+                          padding: '9px 12px',
+                          borderRadius: '12px',
+                          border: isActive ? '2px solid var(--bg-emerald-deep)' : '1px solid var(--border)',
+                          background: isActive ? 'var(--bg-emerald-deep)' : isDone ? 'var(--bg-emerald-soft)' : 'var(--bg-parchment)',
+                          color: isActive ? '#fff' : 'var(--ink)',
+                          cursor: 'pointer',
+                          transition: 'all 0.15s ease',
+                          flexShrink: 0,
+                        }}
+                      >
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.7rem', fontWeight: 700, opacity: isActive ? 0.9 : 0.75 }}>
+                          <span>STEP {idx + 1}</span>
+                          {isDone && <CheckCircle2 size={13} color={isActive ? '#e2b862' : '#256b94'} />}
+                        </div>
+                        <div style={{ fontSize: '0.76rem', fontWeight: 700, color: isActive ? 'var(--gold-bright)' : 'var(--gold)', marginTop: '2px' }}>
+                          {s.hijriDate.split(' (')[0]}
+                        </div>
+                        <div style={{ fontSize: '0.8rem', fontWeight: 700, marginTop: '2px', lineHeight: 1.25 }}>
+                          {shortLabel}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                <button
+                  type="button"
+                  className="pill-btn"
+                  aria-label="Scroll stages right"
+                  style={{ padding: '0 8px', alignSelf: 'center', height: '38px', flexShrink: 0 }}
+                  onClick={() => timelineStripRef.current?.scrollBy({ left: 240, behavior: 'smooth' })}
+                >
+                  <ChevronRight size={16} />
+                </button>
               </div>
             </div>
 
@@ -593,16 +761,24 @@ export function App() {
             </div>
 
             {(visualPerspective === '3d' || visualPerspective === 'both') && (
-              <Hajj3DViewer
-                stepId={currentStep.id}
-                stepTitle={currentStep.title}
-                hijriDate={currentStep.hijriDate}
-                entryCity={entryCity}
-                hajjType={hajjType}
-                genderView={genderView}
-                hasNextStage={stepIndex < HAJJ_STEPS.length - 1}
-                onNextStage={() => setStepIndex((i) => Math.min(HAJJ_STEPS.length - 1, i + 1))}
-              />
+              <Suspense fallback={<LazyFallback label="Loading 3D First-Person POV Scene..." />}>
+                <Hajj3DViewer
+                  stepId={currentStep.id}
+                  stepTitle={currentStep.title}
+                  hijriDate={currentStep.hijriDate}
+                  entryCity={entryCity}
+                  hajjType={hajjType}
+                  genderView={genderView}
+                  hasNextStage={stepIndex < HAJJ_STEPS.length - 1}
+                  onNextStage={() => setStepIndex((i) => Math.min(HAJJ_STEPS.length - 1, i + 1))}
+                />
+              </Suspense>
+            )}
+
+            {(currentStep.id === 'makkah-umrah' || currentStep.id === 'day-10-nahr') && (
+              <Suspense fallback={null}>
+                <PocketTawafSaiCounter compact defaultMode="tawaf" />
+              </Suspense>
             )}
 
             {/* Interactive 2D Diagrams Matching Current Stage */}
@@ -796,7 +972,9 @@ export function App() {
         )}
 
         {mainTab === 'real-map' && (
-          <RealHajjMap entryCity={entryCity} onChangeEntryCity={setEntryCity} />
+          <Suspense fallback={<LazyFallback label="Loading Interactive Hijaz & Mashair Geographic Map..." />}>
+            <RealHajjMap entryCity={entryCity} onChangeEntryCity={setEntryCity} />
+          </Suspense>
         )}
 
         {mainTab === 'entry-compare' && (
@@ -808,6 +986,12 @@ export function App() {
         )}
 
         {mainTab === 'duas' && <DuaTreasuryView />}
+
+        {mainTab === 'toolkit' && (
+          <Suspense fallback={<LazyFallback label="Loading Pilgrim Toolkit..." />}>
+            <PilgrimToolkitView entryCity={entryCity} genderView={genderView} hajjType={hajjType} />
+          </Suspense>
+        )}
 
         {mainTab === 'contact' && (
           <ContactFormView entryCity={entryCity} hajjType={hajjType} />
@@ -827,14 +1011,18 @@ export function App() {
         </button>
       </footer>
 
-      <PdfExportModal
-        isOpen={pdfModalOpen}
-        onClose={() => setPdfModalOpen(false)}
-        entryCity={entryCity}
-        hajjType={hajjType}
-        genderView={genderView}
-        showMadhabNotes={showMadhabNotes}
-      />
+      {pdfModalOpen && (
+        <Suspense fallback={null}>
+          <PdfExportModal
+            isOpen={pdfModalOpen}
+            onClose={() => setPdfModalOpen(false)}
+            entryCity={entryCity}
+            hajjType={hajjType}
+            genderView={genderView}
+            showMadhabNotes={showMadhabNotes}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -142,8 +142,12 @@ Standard `jsPDF` built-in fonts cannot shape Arabic RTL ligatures or vowel diacr
 
 ---
 
-## 7. Build, Replit Deployment & Verification
+## 7. Performance, PWA Offline Strategy, Replit Deployment & Verification
 
+- **Code Splitting (`src/App.tsx`):** Heavy client dependencies (`Hajj3DViewer` / Three.js, `RealHajjMap` / Leaflet, `PdfExportModal` / jsPDF + `html2canvas`, and `PilgrimToolkitView`) are dynamically imported with `React.lazy` + `Suspense`, reducing initial main chunk size to `~430 kB` (`~124 kB` gzip).
+- **Image & Audio Budget:** All 15 panoramic place photos are compressed to WebP (`<=1600px`), and `public/images/kaaba-hero.jpg` is optimized for fast first paint alongside pre-recorded MP3 du‘as & POV voiceovers (`public/audio/`).
+- **Offline PWA (`public/manifest.webmanifest`, `public/sw.js`):** Registers `/sw.js` in production (`src/main.tsx`) with network-first document navigation and stale-while-revalidate asset caching for offline resilience.
+- **Pilgrim Toolkit (`src/components/PilgrimToolkitView.tsx`):** Houses the `localStorage`-backed Tawaf/Sa‘i counter (also embedded inline in Simulator Stages 3 & 7), adaptive packing checklist, heat safety/emergency contacts, Fiqh accordion, and Haversine/Great-Circle Qiblah calculator.
 - **Type Checking & Production Bundling:** `npm run build` executes `tsc -b && vite build`, emitting static assets into `dist/`.
 - **Replit Static Deployment (`.replit`):** Uses `modules = ["nodejs-20"]`, `deploymentTarget = "static"`, `build = ["npm", "run", "build"]`, and `publicDir = "dist"`.
 - **Replit Vite Host Compatibility (`vite.config.ts`):** Explicitly configures `host: '0.0.0.0'` and `allowedHosts: true` on both `server` and `preview` so Vite 6 accepts Replit preview URLs (`*.replit.dev`) and custom domain requests (`hadjjourney.com`).

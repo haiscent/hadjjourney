@@ -20,7 +20,7 @@ import { KaabaLogo } from './KaabaLogo';
 interface LandingPageProps {
   entryCity: EntryCity;
   onChangeEntryCity: (city: EntryCity) => void;
-  onNavigateTab: (tab: 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'contact', stepIdx?: number) => void;
+  onNavigateTab: (tab: 'simulator' | 'real-map' | 'entry-compare' | 'calendar' | 'duas' | 'toolkit' | 'contact', stepIdx?: number) => void;
   onOpenPdf: () => void;
 }
 
@@ -132,6 +132,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 color: 'var(--gold-bright)',
                 lineHeight: 1.7,
                 marginBottom: '6px',
+                textAlign: 'left',
               }}
             >
               وَلِلَّهِ عَلَى النَّاسِ حِجُّ الْبَيْتِ مَنِ اسْتَطَاعَ إِلَيْهِ سَبِيلًا
@@ -140,7 +141,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               “And [due] to Allah from the people is a pilgrimage to the House — for whoever is able to find thereto a way.” (Qur’an 3:97)
             </p>
 
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+            <div className="hero-badge-row" style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '12px', flexWrap: 'wrap' }}>
               <KaabaLogo size={36} />
               <span
                 style={{
@@ -483,6 +484,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               type="button"
               className="pill-btn active-gold"
+              onClick={() => onNavigateTab('toolkit')}
+            >
+              <Compass size={15} /> Open Pilgrim Toolkit
+            </button>
+            <button
+              type="button"
+              className="pill-btn"
+              style={{ background: 'rgba(255,255,255,0.16)', color: '#fff', borderColor: 'rgba(255,255,255,0.34)' }}
               onClick={onOpenPdf}
             >
               <FileDown size={15} /> Download 10-Page PDF

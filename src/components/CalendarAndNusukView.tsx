@@ -57,7 +57,7 @@ export const CalendarAndNusukView: React.FC<CalendarAndNusukViewProps> = ({ hajj
           Complete Hajj Arabic Calendar, Prayer Rules & Ihram Timeline
         </h2>
 
-        <div style={{ overflowX: 'auto' }}>
+        <div className="calendar-table-wrap">
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem' }}>
             <thead>
               <tr style={{ background: 'var(--bg-emerald-deep)', color: '#fff' }}>
@@ -84,6 +84,22 @@ export const CalendarAndNusukView: React.FC<CalendarAndNusukViewProps> = ({ hajj
             </tbody>
           </table>
         </div>
+
+        {/* Mobile Card View for Hijri Calendar */}
+        <div className="calendar-mobile-cards">
+          {CALENDAR_MATRIX.map((row) => (
+            <div key={row.day} style={{ padding: '13px', borderRadius: '12px', background: '#fff', border: '1px solid var(--border)', fontSize: '0.83rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                <span style={{ fontWeight: 800, color: 'var(--bg-emerald-deep)' }}>{row.day}</span>
+                <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', background: 'var(--bg-sand)', color: 'var(--gold)' }}>{row.location}</span>
+              </div>
+              <div style={{ fontWeight: 700, marginBottom: '5px' }}>{row.title}</div>
+              <div><strong>Ihram:</strong> {row.ihram}</div>
+              <div><strong>Salah:</strong> {row.prayers}</div>
+              <div style={{ marginTop: '4px', color: 'var(--bg-emerald-deep)', fontWeight: 600 }}>Core Rite: {row.keyRite}</div>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Tamattu vs Qiran vs Ifrad Matrix */}
@@ -105,25 +121,26 @@ export const CalendarAndNusukView: React.FC<CalendarAndNusukViewProps> = ({ hajj
                 className={`pill-btn ${hajjType === type ? 'active' : ''}`}
                 onClick={() => onChangeHajjType(type)}
               >
-                {type === 'tamattu' ? 'Tamattu‘ (Active)' : type === 'qiran' ? 'Qiran' : 'Ifrad'}
+                {type === 'tamattu' ? 'Tamattu‘' : type === 'qiran' ? 'Qiran' : 'Ifrad'}
+                {hajjType === type ? ' (Active)' : ''}
               </button>
             ))}
           </div>
         </div>
 
-        <div style={{ overflowX: 'auto' }}>
+        <div className="calendar-table-wrap">
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.84rem' }}>
             <thead>
               <tr style={{ background: 'var(--bg-sand)', color: 'var(--bg-emerald-deep)' }}>
                 <th style={{ textAlign: 'left', padding: '11px 12px' }}>Comparison Point</th>
                 <th style={{ textAlign: 'left', padding: '11px 12px', background: hajjType === 'tamattu' ? 'var(--bg-emerald-soft)' : undefined }}>
-                  Hajj al-Tamattu‘
+                  Hajj al-Tamattu‘{hajjType === 'tamattu' ? ' ★' : ''}
                 </th>
                 <th style={{ textAlign: 'left', padding: '11px 12px', background: hajjType === 'qiran' ? 'var(--bg-emerald-soft)' : undefined }}>
-                  Hajj al-Qiran
+                  Hajj al-Qiran{hajjType === 'qiran' ? ' ★' : ''}
                 </th>
                 <th style={{ textAlign: 'left', padding: '11px 12px', background: hajjType === 'ifrad' ? 'var(--bg-emerald-soft)' : undefined }}>
-                  Hajj al-Ifrad
+                  Hajj al-Ifrad{hajjType === 'ifrad' ? ' ★' : ''}
                 </th>
               </tr>
             </thead>
@@ -131,13 +148,31 @@ export const CalendarAndNusukView: React.FC<CalendarAndNusukViewProps> = ({ hajj
               {NUSUK_ROWS.map((row, idx) => (
                 <tr key={row.feature} style={{ background: idx % 2 === 0 ? '#fff' : '#FAF7F0', borderBottom: '1px solid var(--border)' }}>
                   <td style={{ padding: '11px 12px', fontWeight: 700, color: 'var(--bg-emerald-deep)' }}>{row.feature}</td>
-                  <td style={{ padding: '11px 12px', background: hajjType === 'tamattu' ? 'rgba(231, 241, 237, 0.45)' : undefined }}>{row.tamattu}</td>
-                  <td style={{ padding: '11px 12px', background: hajjType === 'qiran' ? 'rgba(231, 241, 237, 0.45)' : undefined }}>{row.qiran}</td>
-                  <td style={{ padding: '11px 12px', background: hajjType === 'ifrad' ? 'rgba(231, 241, 237, 0.45)' : undefined }}>{row.ifrad}</td>
+                  <td style={{ padding: '11px 12px', background: hajjType === 'tamattu' ? 'rgba(209, 232, 247, 0.55)' : undefined }}>{row.tamattu}</td>
+                  <td style={{ padding: '11px 12px', background: hajjType === 'qiran' ? 'rgba(209, 232, 247, 0.55)' : undefined }}>{row.qiran}</td>
+                  <td style={{ padding: '11px 12px', background: hajjType === 'ifrad' ? 'rgba(209, 232, 247, 0.55)' : undefined }}>{row.ifrad}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+        </div>
+
+        {/* Mobile Card View for Nusuk Comparison */}
+        <div className="calendar-mobile-cards">
+          {NUSUK_ROWS.map((row) => (
+            <div key={row.feature} style={{ padding: '13px', borderRadius: '12px', background: '#fff', border: '1px solid var(--border)', fontSize: '0.83rem', display: 'flex', flexDirection: 'column', gap: '5px' }}>
+              <div style={{ fontWeight: 800, color: 'var(--bg-emerald-deep)' }}>{row.feature}</div>
+              <div style={{ padding: '6px 8px', borderRadius: '8px', background: hajjType === 'tamattu' ? 'var(--bg-emerald-soft)' : 'var(--bg-sand)' }}>
+                <strong>Tamattu‘{hajjType === 'tamattu' ? ' (Active)' : ''}:</strong> {row.tamattu}
+              </div>
+              <div style={{ padding: '6px 8px', borderRadius: '8px', background: hajjType === 'qiran' ? 'var(--bg-emerald-soft)' : 'var(--bg-sand)' }}>
+                <strong>Qiran{hajjType === 'qiran' ? ' (Active)' : ''}:</strong> {row.qiran}
+              </div>
+              <div style={{ padding: '6px 8px', borderRadius: '8px', background: hajjType === 'ifrad' ? 'var(--bg-emerald-soft)' : 'var(--bg-sand)' }}>
+                <strong>Ifrad{hajjType === 'ifrad' ? ' (Active)' : ''}:</strong> {row.ifrad}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

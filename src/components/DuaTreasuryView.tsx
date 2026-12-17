@@ -56,7 +56,7 @@ export const DuaTreasuryView: React.FC = () => {
             ))}
           </div>
 
-          <div style={{ position: 'relative', minWidth: '230px' }}>
+          <div style={{ position: 'relative', flex: '1 1 250px', maxWidth: '340px' }}>
             <Search size={15} style={{ position: 'absolute', left: '11px', top: '50%', transform: 'translateY(-50%)', color: 'var(--ink-muted)' }} />
             <input
               type="text"
@@ -77,7 +77,7 @@ export const DuaTreasuryView: React.FC = () => {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '14px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '14px', alignItems: 'start' }}>
         {filtered.map((dua) => (
           <DuaCard key={dua.id} dua={dua} />
         ))}
